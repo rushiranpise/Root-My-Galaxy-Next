@@ -1339,33 +1339,23 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
                 // the already-running Shizuku session when there is one, without requiring the user
                 // to turn the global Use Shizuku setting on for an ordinary 499 payload.
                 val timerPayload = profile.isTimerPayload()
-                val uarPayload = profile.isUarPayload()
-                val shellRequired = routePolicy.policy.prefersShellTransport || timerPayload || uarPayload
-                val shizukuRequested = (AppPreferences.shizukuMode(app) || timerPayload || uarPayload) && !withoutShizuku
+                val shellRequired = routePolicy.policy.prefersShellTransport || timerPayload
+                val shizukuRequested = (AppPreferences.shizukuMode(app) || timerPayload) && !withoutShizuku
                 val shizukuAvailability = ShizukuController.availability()
                 val shizukuUsable = shizukuAvailability == ShizukuAvailability.Ready
-                // The timer and UAR payloads are stricter than the shell rule below: both were verified
-                // through Shizuku, so a pairing is not an interchangeable transport for either. Refuse
-                // before the payload is staged or started, and say which piece is missing rather than
-                // falling back to a run that would fail later.
-                val shizukuOnlyTransport = when {
-                    timerPayload -> {
-                        activeStage = RunStage.Transport
-                        if (withoutShizuku) {
-                            error(app.getString(R.string.error_timer_shizuku_required))
-                        }
-                        timerRunTransport(shizukuAvailability)
-                            ?: error(app.getString(R.string.error_timer_shizuku_required))
+                // The timer payload is stricter than the shell rule below: it was verified through
+                // Shizuku, so a pairing is not an interchangeable transport for it. Refuse before the
+                // payload is staged or started, and say which piece is missing rather than falling back
+                // to a run that would fail later in calibration.
+                val timerTransport = if (timerPayload) {
+                    activeStage = RunStage.Transport
+                    if (withoutShizuku) {
+                        error(app.getString(R.string.error_timer_shizuku_required))
                     }
-                    uarPayload -> {
-                        activeStage = RunStage.Transport
-                        if (withoutShizuku) {
-                            error(app.getString(R.string.error_uar_shizuku_required))
-                        }
-                        uarRunTransport(shizukuAvailability)
-                            ?: error(app.getString(R.string.error_uar_shizuku_required))
-                    }
-                    else -> null
+                    timerRunTransport(shizukuAvailability)
+                        ?: error(app.getString(R.string.error_timer_shizuku_required))
+                } else {
+                    null
                 }
                 // The gate has already waited for Shizuku, so a binder that is missing here is not the
                 // thing to fall back from: this run was started on the promise that it would go through
@@ -1374,7 +1364,7 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
                     error(app.getString(R.string.error_shizuku_unavailable))
                 }
                 val localAdbPaired = AdbCredentialStore.hasStoredKey(app) && AppPreferences.adbPaired(app)
-                val transport = shizukuOnlyTransport ?: chooseRunTransport(
+                val transport = timerTransport ?: chooseRunTransport(
                     shellRequired = shellRequired,
                     shizukuRequested = shizukuRequested,
                     shizukuUsable = shizukuUsable,
@@ -1836,7 +1826,6 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
     ) {
         val payload = payloads.exploit
         val timerPayload = payloads.profile.isTimerPayload()
-        val uarPayload = payloads.profile.isUarPayload()
         if (activeRunTransport == RunTransport.LocalAdb) {
             executeExploitOverLocalAdb(
                 payload,
@@ -1889,7 +1878,6 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
                     cachedP0Offset,
                     routePolicy,
                     timerPayload,
-                    uarPayload,
                     payloads.profile.flavor.managerPackage,
                 ),
             )
@@ -1905,9 +1893,6 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
             if (timerPayload) {
                 environment[TIMER_HOME_ENV] = timerAppHome()
                 environment[TIMER_PACKAGE_ENV] = payloads.profile.flavor.managerPackage
-            }
-            if (uarPayload) {
-                environment[UAR_PACKAGE_ENV] = payloads.profile.flavor.managerPackage
             }
             processBuilder.environment().putAll(environment)
             processBuilder.start()
@@ -2339,7 +2324,6 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
         cachedP0Offset: String?,
         routePolicy: ExploitRoutePolicy,
         timerPayload: Boolean,
-        uarPayload: Boolean,
         flavorPackage: String,
     ): Array<String> = buildList {
         exploitEnvironment(cachedP0Offset).forEach { (name, value) ->
@@ -2347,9 +2331,6 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
         }
         if (timerPayload) {
             add("$TIMER_PACKAGE_ENV=$flavorPackage")
-        }
-        if (uarPayload) {
-            add("$UAR_PACKAGE_ENV=$flavorPackage")
         }
         add("CVE43499_ROOT_HELPER=$helperPath")
         add("LD_PRELOAD=$payloadPath")
@@ -2988,7 +2969,6 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
         // its own default, which is the payload's name to choose rather than a staged name of ours.
         private const val TIMER_HOME_ENV = "CVE98260_HOME"
         private const val TIMER_PACKAGE_ENV = "CVE98260_KSU_PACKAGE"
-        private const val UAR_PACKAGE_ENV = "CVE143466_KSU_PACKAGE"
         private const val SHIZUKU_PAYLOAD_PATH = "/data/local/tmp/rmgnext-shizuku-payload"
         private const val SHIZUKU_KSUD_PATH = KSUD_PATH
         private const val SHIZUKU_KSUD_STAGE_PATH = KSUD_STAGE_PATH

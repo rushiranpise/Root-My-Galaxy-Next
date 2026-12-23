@@ -7516,7 +7516,7 @@ private fun TargetSelectionSheet(
     // be resolved here, or the sheet says DirtyFrag stages the timer payload and the two CVEs become
     // one choice on screen. The timer entries are still listed as normal device payloads below.
     val dirtyFragProfiles = remember(catalog.profiles) {
-        catalog.profiles.filterNot { it.isTimerPayload() || it.isUarPayload() }
+        catalog.profiles.filterNot { it.isTimerPayload() }
     }
     val catalogEntries = remember(dirtyFragProfiles, device) {
         KernelSuFlavor.entries.associateWith { dirtyFragProfiles.resolveFor(device, it) }
@@ -7791,30 +7791,8 @@ private fun TargetSelectionSheet(
                         }
                     }
                     else -> {
-                        val uarRows = rows.device.filter { it.profile.isUarPayload() }
                         val timerRows = rows.device.filter { it.profile.isTimerPayload() }
-                        val payloadRows = rows.device.filterNot {
-                            it.profile.isTimerPayload() || it.profile.isUarPayload()
-                        }
-                        if (uarRows.isNotEmpty()) {
-                            item(key = SHEET_UAR_GROUP_KEY) {
-                                PayloadGroupHeader(
-                                    title = UarVulnerability.CVE,
-                                    detail = stringResource(R.string.payload_group_uar),
-                                )
-                            }
-                            items(uarRows, key = { it.key }) { choice ->
-                                DevicePayloadRow(
-                                    profile = choice.profile,
-                                    selected = selectedKey == choice.key,
-                                    device = device,
-                                    onSelect = {
-                                        clickHaptic(view)
-                                        selectedKey = choice.key
-                                    },
-                                )
-                            }
-                        }
+                        val payloadRows = rows.device.filterNot { it.profile.isTimerPayload() }
                         if (timerRows.isNotEmpty()) {
                             item(key = SHEET_TIMER_GROUP_KEY) {
                                 PayloadGroupHeader(
@@ -7923,7 +7901,6 @@ private fun TargetSelectionSheet(
  * `when`, and a list can no more hold two of them than it can hold two device groups.
  */
 private const val SHEET_UNIVERSAL_GROUP_KEY = "sheet:universal-group"
-private const val SHEET_UAR_GROUP_KEY = "sheet:uar-group"
 private const val SHEET_TIMER_GROUP_KEY = "sheet:timer-group"
 private const val SHEET_DEVICE_GROUP_KEY = "sheet:device-group"
 private const val SHEET_STATE_KEY = "sheet:state"

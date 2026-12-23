@@ -8,8 +8,8 @@ kernel combinations, and an independent fork of
 [Root My Galaxy](https://github.com/BuSung-dev/Root-My-Galaxy) by BuSung-dev. It keeps that
 app's device feed, payload contract and KernelSU-first approach, and adds to it: KernelSU-Next,
 ReSukiSU and KernelSU-Next+SUSFS payload flavours beside KernelSU, a choice of manager versions,
-payloads for CVE-2026-43499, CVE-2026-98260 and CVE-2026-143466 in separate groups, kernel
-vulnerability cards for CVE-2026-43499 and CVE-2026-98260, four ways to root an unattended boot (the payload flow, its timer variant, the
+payloads for both CVE-2026-43499 and CVE-2026-98260 in separate groups, kernel vulnerability cards for
+both payload bugs, four ways to root an unattended boot (the payload flow, its timer variant, the
 system-uid helper, and a chain that needs neither), wireless ADB pairing as a shell transport, Shizuku started at
 boot, a logs tab, filterable run history, and the repair actions once the kernel is loaded.
 
@@ -73,11 +73,10 @@ The sheet also carries a search box, by device, model or kernel, and a **Show on
 that is remembered with a dozen sources configured it can hold every device its catalogs know, and
 the row being looked for is found by name long before it is found by scrolling.
 
-Rows whose exploit is **CVE-2026-143466** or **CVE-2026-98260** are grouped under their own CVEs
-ahead of the legacy device rows. They are payload runs, not DirtyFrag targets: the UAR payload is
-Shizuku-only and stages its engine and root helper for that domain, and the timer payload needs a
-shell and is verified only through Shizuku. Both run through Shizuku rather than a pairing or the
-app's own process, and their history and notification name their own CVE rather than 43499.
+Rows whose exploit is **CVE-2026-98260** are grouped under that CVE ahead of the legacy device rows.
+They are payload runs, not DirtyFrag targets: the timer payload needs a shell and is verified only
+through Shizuku, so it runs through Shizuku rather than a pairing or the app's own process, and its
+history and notification name 98260 rather than 43499.
 
 Below the payload rows the same sheet lists **Dirty Frag**, the chain that needs nothing installed first:
 one row per KernelSU per payload tier, six of them, each named by the exploit and its CVE rather than
@@ -155,11 +154,10 @@ inert, since starting one over another is what [the one-run-at-a-time rule](#one
 
 **History** is every run with its log, its stage and the payload source that served it, exportable as a
 zip. Each row names the exploit the run used: **CVE-2026-43499** for a legacy payload run,
-**CVE-2026-98260** for a timer payload run, **CVE-2026-143466** for a UAR payload run, and
-**Dirty Frag (CVE-2026-43284)** for a chain run, from the flow the run wrote into its own record. An
-entry written before the record carried a flow shows no name rather than a guessed one; a timer or UAR
-entry written after that field existed but before its kind did is named from its profile id, because
-that is still what the file says it ran. A filter row above the list narrows it by result success, root only, failed and the chips are
+**CVE-2026-98260** for a timer payload run, and **Dirty Frag (CVE-2026-43284)** for a chain run, from
+the flow the run wrote into its own record. An entry written before the record carried a flow shows no
+name rather than a guessed one; a timer entry written after that field existed but before the timer kind
+did is named from its profile id, because that is still what the file says it ran. A filter row above the list narrows it by result success, root only, failed and the chips are
 built from the history itself, so a result nothing has ever produced is not offered. Deleting asks
 nothing and offers an **Undo** instead, because the log is on this phone and the entries are captured
 before they go.
@@ -318,40 +316,33 @@ that never asked for it.
 ## Payload CVEs
 
 <details>
-<summary>The three payload CVEs, the DirtyFrag chain beside them, and why the app never treats one as another.</summary>
+<summary>The two payload CVEs, the DirtyFrag chain beside them, and why the app never treats one as another.</summary>
 
 
-The app can root a supported phone through three payload bugs, and they are separate targets rather than
+The app can root a supported phone through two payload bugs, and they are separate targets rather than
 versions of one another:
 
 | CVE | what runs | where it is offered |
 |---|---|---|
 | **CVE-2026-43499** | the legacy payload flow, with a device-specific exploit from the feed | the device group in the payload sheet |
 | **CVE-2026-98260** | the timer payload flow, with the same steps, a different exploit, and Shizuku as its only transport | its own **CVE-2026-98260** group above the device group |
-| **CVE-2026-143466** | the UAR payload flow, with the same steps, the IPV6_ADDRFORM exploit, and Shizuku as its only transport | its own **CVE-2026-143466** group above the timer and device groups |
 | **CVE-2026-43284** | the DirtyFrag chain, with the exploit compiled into the app and a daemon from the feed | the **Dirty Frag (CVE-2026-43284)** rows below the device group |
 
-A timer or UAR payload is still a payload run, not a DirtyFrag run: it shares the payload flow's steps
-and its record shape, differs in the exploit it downloads, the CVE its record and notification name,
-and (for the timer) its own working directory, and runs only through Shizuku. A feed row carrying
-CVE-2026-98260 or CVE-2026-143466 is never resolved as a DirtyFrag device target. The payload sheet
-groups those rows under their own CVE, and the run history names the CVE the run actually used, so a
-timer or UAR run does not read as 43499 and a DirtyFrag run does not read as either payload bug.
+A timer payload is still a payload run, not a DirtyFrag run: it shares the payload flow's steps and
+its record shape, differs in the exploit it downloads, the CVE its record and notification name, and
+its own working directory, and runs only through Shizuku. A feed row carrying CVE-2026-98260 is never resolved
+as a DirtyFrag device target. The payload sheet groups those rows under their own CVE, and the run
+history names the CVE the run actually used, so a timer run does not read as 43499 and a DirtyFrag run
+does not read as either payload bug.
 
-The Home screen keeps the payload cards apart too. The **CVE-2026-43499** card can run the probe
+The Home screen keeps the two payload CVEs apart too. The **CVE-2026-43499** card can run the probe
 that measures the rtmutex bug. The **CVE-2026-98260** card is
 a version-table reading only: it says whether the kernel is at or above the fixed release, and points
 at the payload sheet rather than claiming a measured result. Neither card runs automatically, and neither
-is shown on a phone already rooted in this boot. **CVE-2026-143466** has no Home card and no separate boot
-gate; its payloads are offered only in the payload sheet.
+is shown on a phone already rooted in this boot.
 
-The current feed targets for CVE-2026-98260 cover the SM-S938U1 on the DDZJB kernel. The current feed
-targets for CVE-2026-143466 cover the four December S25 builds: SM-S938U1 (S938U1UESEDZL3), SM-S938B
-(S938BXXSEDZL1), SM-S9380 (S9380ZHSFDZL1) and SM-S936B (S936BXXSEDZL1). Support still comes from the
-payload sources, so another model or build needs a feed entry like any other target. CVE-2026-143466
-(Use-After-Rebirth) was discovered by Hyunwoo Kim (@v4bel); the Android port uses xplicit-dev's
-template (RebirthRoot / CVE-2026-143204). Links and the port record are in `THIRD-PARTY.md` and in
-`docs/CVE-2026-143466.md` in the payload repository.
+The current feed targets for CVE-2026-98260 cover the SM-S938U1 on the DDZJB kernel. Support still comes
+from the payload sources, so another model or build needs a feed entry like any other target.
 
 </details>
 
@@ -1223,10 +1214,9 @@ on is exactly the phone where the chain's own word is not the verdict.
 What it leaves is the daemon at `/data/adb/ksud` and that `su`; the module it loaded is in RAM, so the
 next boot needs the chain again, which is what its boot gate below is for. A run of this flow is named by
 the exploit and its CVE, **Dirty Frag (CVE-2026-43284)**, in the history row it writes, under its
-notification, and over its rows in the payload sheet; a legacy payload run is named **CVE-2026-43499**,
-a timer payload run is named **CVE-2026-98260**, and a UAR payload run is named **CVE-2026-143466** in
-the same places. One name per flow, read from the flow itself, so a record and the screen it is opened
-from cannot describe the same run differently.
+notification, and over its rows in the payload sheet; a legacy payload run is named **CVE-2026-43499**
+and a timer payload run is named **CVE-2026-98260** in the same places. One name per flow, read from the
+flow itself, so a record and the screen it is opened from cannot describe the same run differently.
 
 </details>
 
@@ -1247,8 +1237,6 @@ than companions, because each one decides what a boot with no root does:
 | Auto root via timer | the cached CVE-2026-98260 payload, through the same code the install screen drives | a verified 98260 payload cached, *Install KernelSU* on, and Shizuku running with this app's permission at boot |
 | Auto root via helper | the system-uid helper, asked to reroot | Shizuku running when the boot happens, and the helper installed |
 | Auto root via Dirty Frag | the chain, from this app alone | a daemon staged by an earlier run, or the feed when none has been |
-
-CVE-2026-143466 has no boot gate of its own: its payloads are manual Shizuku runs from the sheet.
 
 Coming on, each switch turns the other three off, and stops a gate that is already waiting rather than
 only the next boot. The Dirty Frag gate stages the daemon the phone already has, recorded when it was

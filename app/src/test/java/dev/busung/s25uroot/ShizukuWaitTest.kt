@@ -177,15 +177,6 @@ class ShizukuWaitTest {
     }
 
     @Test
-    fun `a cached UAR payload needs a shell`() {
-        // The UAR payload is Shizuku-only, and its cache descriptor answers the same way the timer's
-        // does when the feed's optional cve field is absent: from the profile id.
-        val uar = payload().copy(profileId = "pa3q-S938U1UESEDZL3-cve-2026-143466-ksun")
-        assertTrue(bootPayloadNeedsShell(preferAttempted = true, attempted = uar, cached = null))
-        assertTrue(bootPayloadNeedsShell(preferAttempted = false, attempted = null, cached = uar))
-    }
-
-    @Test
     fun `a device with no payload at all keeps the wait`() {
         // The conservative default, and what keeps this from reaching a boot nobody can describe: no cache
         // and no attempt means the old behaviour, which is to wait and then say what happened.

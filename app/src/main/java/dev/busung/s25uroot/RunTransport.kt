@@ -65,16 +65,6 @@ internal fun timerRunTransport(availability: ShizukuAvailability): RunTransport?
     if (availability == ShizukuAvailability.Ready) RunTransport.Shizuku else null
 
 /**
- * The CVE-2026-143466 (UAR) payload's transport: Shizuku, or nothing.
- *
- * The UAR payload was verified through the Shizuku shell and stages its engine and root helper for that
- * domain, so neither a pairing nor the app's own process is an interchangeable transport. A caller
- * refuses before staging when Shizuku is not both running and allowed to be used.
- */
-internal fun uarRunTransport(availability: ShizukuAvailability): RunTransport? =
-    if (availability == ShizukuAvailability.Ready) RunTransport.Shizuku else null
-
-/**
  * What a run does about Shizuku when it asked for it and Shizuku is not there yet.
  *
  * A separate question from [chooseRunTransport], asked in a different place and by a different kind of
