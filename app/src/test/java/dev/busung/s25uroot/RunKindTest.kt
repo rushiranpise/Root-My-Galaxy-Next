@@ -36,6 +36,7 @@ class RunKindTest {
         assertEquals(RunKind.Payload, RunKind.fromName("KernelSU"))
         assertEquals(RunKind.Universal, RunKind.fromName("Universal"))
         assertEquals(RunKind.Timer, RunKind.fromName("Timer"))
+        assertEquals(RunKind.Uar, RunKind.fromName("Uar"))
         assertEquals(RunKind.Payload, RunKind.fromName("Payload"))
     }
 
@@ -162,6 +163,7 @@ class RunKindTest {
         // layout.
         assertEquals("CVE-2026-43499", RunKind.Payload.flowName)
         assertEquals("CVE-2026-98260", RunKind.Timer.flowName)
+        assertEquals("CVE-2026-143466", RunKind.Uar.flowName)
         assertEquals("DirtyFrag (CVE-2026-43284)", RunKind.Universal.flowName)
 
         // Distinct, which is the point of naming them at all: the payload flows' runs look identical on the
@@ -174,10 +176,12 @@ class RunKindTest {
         )
 
         // And each name carries the number this repository states, rather than a copy of it: the payloads' from
-        // the files that document their bugs ([KernelVulnerability] and [TimerVulnerability]), the DirtyFrag
-        // one from the constant the helper's own bridge is held to by UniversalRootContractTest.
+        // the files that document their bugs ([KernelVulnerability], [TimerVulnerability] and
+        // [UarVulnerability]), the DirtyFrag one from the constant the helper's own bridge is held to by
+        // UniversalRootContractTest.
         assertTrue(RunKind.Payload.flowName.contains(KernelVulnerability.CVE))
         assertTrue(RunKind.Timer.flowName.contains(TimerVulnerability.CVE))
+        assertTrue(RunKind.Uar.flowName.contains(UarVulnerability.CVE))
         assertTrue(RunKind.Universal.flowName.contains(UniversalRootRun.CVE))
         assertTrue(RunKind.Universal.flowName.contains(UniversalRootRun.EXPLOIT_NAME))
     }
@@ -203,6 +207,71 @@ class RunKindTest {
             "DirtyFrag (CVE-2026-43284)",
             timer.copy(kind = RunKind.Universal).flowName,
         )
+    }
+
+    @Test
+    fun `a UAR profile resolves to its own kind and exploit file`() {
+        val profile = TargetProfile(
+            profileId = "pa3q-S938U1UESEDZL3-cve-2026-143466-ksu",
+            displayName = "Galaxy S25 Ultra (US) | S938U1UESEDZL3 | CVE-2026-143466 | KernelSU 3.3.1",
+            models = setOf("SM-S938U1"),
+            kernelVersions = setOf("6.6.127-android15-8-p51d15ae-abogkiS938USQSEDZL3-4k"),
+            exploit = RemoteArtifact("https://example.invalid/cve-2026-143466-app.so", 1),
+            kernelSu = RemoteArtifact("https://example.invalid/ksud", 1),
+            cve = UarVulnerability.CVE,
+        )
+        assertTrue(profile.isUarPayload())
+        assertEquals("cve-2026-143466-app.so", profile.exploitFileName())
+        assertEquals(RunKind.Uar, RunKind.forPayload(profile))
+        // The feed field is optional; an older or hand-written entry still names the bug in its id.
+        val byId = profile.copy(cve = null)
+        assertTrue(byId.isUarPayload())
+        assertEquals("cve-2026-143466-app.so", byId.exploitFileName())
+        assertEquals(RunKind.Uar, RunKind.forPayload(byId))
+    }
+
+    @Test
+    fun `a UAR record written before the UAR kind is still named 143466`() {
+        val uar = InstallHistoryEntry(
+            id = "uar",
+            startedAtMillis = 0,
+            completedAtMillis = null,
+            result = InstallRunResult.Succeeded,
+            log = "",
+            profileId = "pa3q-S938U1UESEDZL3-cve-2026-143466-ksu",
+            kind = RunKind.Payload,
+        )
+        assertEquals(UarVulnerability.CVE, uar.flowName)
+        assertEquals(UarVulnerability.CVE, uar.copy(kind = RunKind.Uar).flowName)
+        assertEquals(KernelVulnerability.CVE, uar.copy(profileId = "pa3q-S938U1UESEDZL3-ksu").flowName)
+    }
+
+    @Test
+    fun `the payload sheet gives UAR its own group and keeps it out of DirtyFrag`() {
+        val main = source("MainActivity.kt")
+        assertTrue(
+            "the DirtyFrag catalog resolver still takes UAR rows as DirtyFrag targets",
+            main.contains("catalog.profiles.filterNot { it.isTimerPayload() || it.isUarPayload() }"),
+        )
+        assertTrue(
+            "the payload sheet no longer has a group for CVE-2026-143466",
+            main.contains("SHEET_UAR_GROUP_KEY") &&
+                main.contains("R.string.payload_group_uar") &&
+                main.contains("val uarRows = rows.device.filter { it.profile.isUarPayload() }"),
+        )
+    }
+
+    @Test
+    fun `a UAR run is Shizuku-only and passes its manager package`() {
+        val viewModel = source("InstallViewModel.kt")
+        assertTrue(viewModel.contains("uarRunTransport(shizukuAvailability)"))
+        assertTrue(viewModel.contains("error_uar_shizuku_required"))
+        assertTrue(viewModel.contains("CVE143466_KSU_PACKAGE"))
+        assertTrue(
+            "the UAR payload is not kept out of the app-process environment",
+            viewModel.contains("if (uarPayload) {\n                environment[UAR_PACKAGE_ENV]"),
+        )
+        assertTrue(source("RunTransport.kt").contains("internal fun uarRunTransport("))
     }
 
     @Test

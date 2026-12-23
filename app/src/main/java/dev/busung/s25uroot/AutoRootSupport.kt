@@ -65,9 +65,11 @@ internal fun bootPayloadNeedsShell(
     cached: CachedPayload?,
 ): Boolean {
     val selected = (if (preferAttempted) attempted else null) ?: cached ?: return true
-    // The timer payload calibrates through tracefs, which needs the shell's readtracefs group. The
-    // cached descriptor predates the feed's optional cve field, so its profile id is the answer.
-    return selected.profileId.contains(TimerVulnerability.CVE, ignoreCase = true)
+    // The timer payload calibrates through tracefs, which needs the shell's readtracefs group. The UAR
+    // payload is Shizuku-only and stages its engine and helper for that domain. The cached descriptor
+    // predates the feed's optional cve field, so its profile id is the answer for both.
+    return selected.profileId.contains(TimerVulnerability.CVE, ignoreCase = true) ||
+        selected.profileId.contains(UarVulnerability.CVE, ignoreCase = true)
 }
 
 /**

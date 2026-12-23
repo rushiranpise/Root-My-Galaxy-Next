@@ -20,6 +20,15 @@ class RunTransportTest {
     }
 
     @Test
+    fun `the UAR payload only runs through a ready Shizuku`() {
+        // The UAR port stages its engine and root helper for the Shizuku shell, so a pairing and the
+        // app's own process are not substitutes here either.
+        assertEquals(RunTransport.Shizuku, uarRunTransport(ShizukuAvailability.Ready))
+        assertNull(uarRunTransport(ShizukuAvailability.NotRunning))
+        assertNull(uarRunTransport(ShizukuAvailability.WithoutPermission))
+    }
+
+    @Test
     fun `a shell-only payload with no Shizuku uses a stored pairing`() {
         assertEquals(
             RunTransport.LocalAdb,

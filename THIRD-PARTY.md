@@ -162,6 +162,27 @@ Also no license. One file, and it is the JNI bridge whose package name cannot ch
 from the kernel's own headers, because the module this one replaces hardcodes the byte it writes and we
 derive the offset per kernel instead. Its provenance notes are in that directory's own README.
 
+## CVE-2026-143466 UAR port (payload repository)
+
+No UAR engine code is vendored into this app repository. The Android engine and supervisor live in
+`Root-My-Galaxy-Payloads/src/targets/*/cve143466/`, and this section records where they came from.
+
+- **CVE-2026-143466 / Use-After-Rebirth (UAR)** was discovered and reported by Hyunwoo Kim
+  ([@v4bel](https://github.com/V4bel)). Upstream research and Ubuntu PoC:
+  <https://github.com/V4bel/UAR>. oss-security report:
+  <https://www.openwall.com/lists/oss-security/2026/12/09/12>. CVE record:
+  <https://www.cve.org/CVERecord?id=CVE-2026-143466>. Upstream fix: commit `31c5ea8a3296`.
+- **Android/AArch64 adaptation and template:** xplicit-dev,
+  <https://github.com/xplicit-dev/RebirthRoot> and the CVE-2026-143204 Android template. The
+  `uar_143466_lpe.c` engine in the payload repository is adapted from that template for the four
+  December S25 builds; the root helper, supervisor and target values are this project's.
+- **Public Android ARM64 research draft:**
+  <https://github.com/ylh440104/UAR-Android-CVE-2026-143466>.
+- At the time the template was assembled, neither `V4bel/UAR` nor the public Android research draft
+  included a root `LICENSE` file. No license is asserted here for the upstream-derived engine; confirm
+  the applicable terms with the upstream authors before redistributing it. The app-side flow, credits
+  and the payload repository's helper, supervisor and documentation are Apache-2.0.
+
 ## If either project ever grants a license
 
 Replace this file's first paragraph and the header on each ported file with that license's terms. Until
