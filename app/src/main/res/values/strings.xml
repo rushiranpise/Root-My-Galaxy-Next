@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Root My Galaxy Next</string>
+    <string name="app_name">RootMyGalaxy++</string>
     <string name="nav_overview">Home</string>
     <string name="nav_history">History</string>
     <string name="nav_logs">Logs</string>
@@ -523,8 +523,8 @@
     <string name="guide_kernel_answer_meaning">The app says whether any payload could ever work on this phone.</string>
     <string name="kernel_check_needs_restart">Reboot the phone to clear it.</string>
     <string name="kernel_check_failed">The test could not run on this phone.</string>
-    <string name="about_title">About Root My Galaxy Next</string>
-    <string name="about_description">Information about Root My Galaxy Next</string>
+    <string name="about_title">About RootMyGalaxy++</string>
+    <string name="about_description">Information about RootMyGalaxy++</string>
     <string name="about_body">Root supported Samsung Galaxy phones using a kernel exploit.</string>
 
     <string name="install_title">Install</string>
@@ -736,7 +736,7 @@
     <string name="repo_response_too_large">The server response was too large</string>
     <string name="repo_api_limited">GitHub rate limit reached; try again in a few minutes</string>
     <string name="open_github">Open GitHub</string>
-    <string name="github_card_title">Explore Root My Galaxy Next</string>
+    <string name="github_card_title">Explore RootMyGalaxy++</string>
     <string name="github_card_description">View the source code and usage instructions.</string>
     <string name="action_continue">Continue anyway</string>
     <string name="action_next">Next</string>
@@ -1034,7 +1034,7 @@
     <string name="reboot_confirm_body">The phone will Reboot into %1$s and will not return to this screen on its own.
 
 Hold Power and Volume Down together for 7 seconds to Reboot it from there.</string>
-    <string name="recovery_shell_unavailable">KernelSU is running, but this app has no root access. Give Root My Galaxy Next root permission in KernelSU, or start Shizuku, then try again.</string>
+    <string name="recovery_shell_unavailable">KernelSU is running, but this app has no root access. Give RootMyGalaxy++ root permission in KernelSU, or start Shizuku, then try again.</string>
     <string name="recovery_shizuku_needs_root">Shizuku is running, but this action needs root, and Shizuku does not have it. Load KernelSU first, or run the install again.</string>
     <string name="recovery_scheduled">Scheduled. Android will reboot shortly.</string>
     <string name="recovery_reboot_scheduled">Scheduled. The phone will reboot without root.</string>
