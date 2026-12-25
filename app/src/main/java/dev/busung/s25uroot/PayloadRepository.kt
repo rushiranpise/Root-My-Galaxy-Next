@@ -78,9 +78,12 @@ internal fun allowedMutableRawPrefixes(source: PayloadSource): List<String> = li
  * manifest named somewhere this app will not fetch from, which the caller reports as such.
  */
 internal fun pinnedArtifactUrl(source: PayloadSource, url: String, commit: String): String? {
-    val prefix = allowedMutableRawPrefixes(source).firstOrNull(url::startsWith) ?: return null
-    return mutableRawPrefix(source.repository, commit) + url.removePrefix(prefix)
+    val parts = url.substringAfter("://", "").split("/", limit = 5)
+    if (parts.size < 5) return null
+    return mutableRawPrefix(source.repository, commit) + parts[4]
 }
+
+
 
 /** A revision a source can be pinned to, as a picker lists it. */
 data class SourceRevision(
