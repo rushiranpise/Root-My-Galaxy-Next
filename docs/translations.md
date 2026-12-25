@@ -1,7 +1,7 @@
 # Translations
 
 The app's strings live in [`app/src/main/res/values/strings.xml`](../app/src/main/res/values/strings.xml),
-and translations come from Crowdin. The project is **Root-My-Galaxy-Next**, source language `en`,
+and translations come from Crowdin. The project is **RootMyGalaxyPlusPlus**, source language `en`,
 mapped by [`crowdin.yml`](../crowdin.yml).
 
 The eleven languages the app already carries — German, French, Japanese, Korean, Portuguese
