@@ -56,10 +56,10 @@ import kotlinx.coroutines.withContext
  * by the user's own setting and run by the boot receiver; a second starter racing it would be two servers
  * asked for, and the routes that work are the ones that service already knows about.
  *
- * **What it does after a success is the part that makes the *next* boot work.** The daemon's own `late-load`
+ * **What it does after a success is the part that makes the *plusplus* boot work.** The daemon's own `late-load`
  * renames `/data/local/tmp/.ksud-stage` onto `/data/adb/ksud` and so *consumes* it, and the app writes that
  * file as root - which a boot with no root cannot do. So the moment root is live in this boot is the moment to
- * write it again, and that is done here, once, best-effort: without it the next boot would start the helper
+ * write it again, and that is done here, once, best-effort: without it the plusplus boot would start the helper
  * and the helper's daemon would abort on a missing stage file, which reads as the exploit having failed.
  */
 class DfrBootService : Service() {
@@ -265,7 +265,7 @@ class DfrBootService : Service() {
             // has to be told it rather than left to guess between three installed managers.
             flavor = AppPreferences.kernelsuFlavor(this),
             // And the D2 fix's switch - the other of the two moments the helper can be told it. This boot
-            // is starting the helper anyway, so the value it will read on the *next* boot's locked-boot
+            // is starting the helper anyway, so the value it will read on the *plusplus* boot's locked-boot
             // receiver is set here, and a phone whose owner never opens the app again keeps it.
             dmcFix = AppPreferences.dmcFix(this),
         )
@@ -286,12 +286,12 @@ class DfrBootService : Service() {
         if (awaitRoot()) {
             // Root is live in this boot: the daemon that was just loaded consumed the stage file it needs
             // to be late-loaded again, so it is written back now - while there is a root shell to write it
-            // with. A failure here is logged and not reported: the phone is rooted, and the next boot's
+            // with. A failure here is logged and not reported: the phone is rooted, and the plusplus boot's
             // problem is not this notification's to fail over.
             val staged = DfrInstall.stageDaemon(this)
             AppLog.info(
                 AppLogTags.BOOT,
-                "Reroot at boot succeeded; the stage file for the next boot was " +
+                "Reroot at boot succeeded; the stage file for the plusplus boot was " +
                     if (staged?.ok == true) "written again" else "not written",
             )
             // And the restart this boot's load needs to take effect, on the terms the app's own run offers

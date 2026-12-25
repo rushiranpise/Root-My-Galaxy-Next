@@ -29,7 +29,7 @@ class RunLimitsTest {
      * This is the regression the upstream baseline found the hard way: a ninety-second watchdog over a
      * payload whose root helper is deliberately quiet killed healthy runs, and the value it settled on is
      * the run's own ceiling. A shorter default here would be that bug returning, so it is pinned rather
-     * than left to whoever edits the constant next.
+     * than left to whoever edits the constant plusplus.
      */
     @Test
     fun `the shipped silence limit sits at the whole-run ceiling`() {

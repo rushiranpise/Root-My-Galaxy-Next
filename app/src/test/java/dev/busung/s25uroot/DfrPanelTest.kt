@@ -67,7 +67,7 @@ class DfrPanelTest {
         assertTrue(
             "the state is read and then not handed to the screen's reading, so the panel has nothing to " +
                 "show for it",
-            ui.contains("DfrReading(DfrFlow.next(state), probe, injected, build, stage)"),
+            ui.contains("DfrReading(DfrFlow.plusplus(state), probe, injected, build, stage)"),
         )
     }
 

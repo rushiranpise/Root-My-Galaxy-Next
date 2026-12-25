@@ -31,12 +31,12 @@ enum class AppThemeMode(val storedValue: String) {
 }
 
 /**
- * The three gates that would root the next boot, as one value.
+ * The three gates that would root the plusplus boot, as one value.
  *
  * Read and written together by the one action that has to take all of them away: the recovery screen's
  * reboot-and-unroot clears whatever would bring root back before a reboot it is about to perform, and has to
  * put back exactly what was there if that reboot is refused. As a set rather than three flags because the
- * question that action asks is "would the next boot root itself", and because a gate added later must not be
+ * question that action asks is "would the plusplus boot root itself", and because a gate added later must not be
  * able to miss it. That is also why the restore is not three setter calls: each setter turns the other two
  * off, so a phone that carried two flags would silently lose one under a button that promised not to.
  */
@@ -45,7 +45,7 @@ internal data class RootGates(
     val helper: Boolean,
     val universal: Boolean,
 ) {
-    /** Whether any gate would root the next boot. */
+    /** Whether any gate would root the plusplus boot. */
     val any: Boolean get() = payload || helper || universal
 
     companion object {
@@ -353,7 +353,7 @@ object AppPreferences {
     /**
      * The package the app should open for [flavor], when the user named one.
      *
-     * Stored because a manager's package cannot always be known ahead of time: KernelSU-Next's
+     * Stored because a manager's package cannot always be known ahead of time: KernelSU-PlusPlus's
      * spoofed build rewrites its own to three random words on every release, so the only thing that
      * can address it is a choice made on the phone that has it installed.
      */
@@ -540,7 +540,7 @@ object AppPreferences {
     }
 
     /**
-     * Arms one retry of the install for the *next* boot, or forgets one.
+     * Arms one retry of the install for the *plusplus* boot, or forgets one.
      *
      * Stored as the boot it was armed in rather than as a flag, because the whole promise is "after a
      * reboot": a run that was armed while the phone was up must not be started by the same kernel boot,
@@ -575,7 +575,7 @@ object AppPreferences {
      * What the last universal run resolved: which KernelSU, and which payload tier.
      *
      * Written when a universal run resolves its payload and read by whatever wants to run it again - a retry
-     * armed for the next boot, and the arming itself. It is stored rather than passed along because the two
+     * armed for the plusplus boot, and the arming itself. It is stored rather than passed along because the two
      * are not in the same process, or even the same boot: the run that resolved it is over by the time the
      * retry runs.
      *

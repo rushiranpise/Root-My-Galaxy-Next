@@ -92,7 +92,7 @@ internal const val ADB_DIRECTORY = "/data/adb"
  * with this one - so the two strings are held together by a test that reads both sources rather than by
  * either side being able to see the other.
  */
-internal const val SYSTEM_STAGED_DAEMON = "$SYSTEM_DIRECTORY/rmgnext-ksud"
+internal const val SYSTEM_STAGED_DAEMON = "$SYSTEM_DIRECTORY/rmgplusplus-ksud"
 
 /**
  * The second copy of that daemon, for the one reader that cannot reach the first.
@@ -106,7 +106,7 @@ internal const val SYSTEM_STAGED_DAEMON = "$SYSTEM_DIRECTORY/rmgnext-ksud"
  * The same path as `KsudStage.STAGED_BY_THE_APP` in the `:dfr` module, held there the way
  * [SYSTEM_STAGED_DAEMON] is held against `KsudStage.DEST` - by a test that reads both sources.
  */
-internal const val SYSTEM_HELPER_DAEMON = "$SYSTEM_DIRECTORY/rmgnext-ksud.src"
+internal const val SYSTEM_HELPER_DAEMON = "$SYSTEM_DIRECTORY/rmgplusplus-ksud.src"
 
 /** The daemon DFReroot stages, which is its own name for its own flow. */
 internal const val DFREROOT_STAGED_DAEMON = "$SYSTEM_DIRECTORY/dfreroot-ksud"

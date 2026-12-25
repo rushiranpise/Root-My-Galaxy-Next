@@ -10,7 +10,7 @@ import android.os.Process
  *
  * Both are broadcasts rather than service calls, and both are deliberately tiny: this runs in the app's own
  * process with a time budget the framework decides, so nothing here hashes, walks a directory or downloads.
- * The stop is a record the run reads at its next tick; the copy is a file read of a log the run is already
+ * The stop is a record the run reads at its plusplus tick; the copy is a file read of a log the run is already
  * writing.
  */
 class RunActionReceiver : BroadcastReceiver() {

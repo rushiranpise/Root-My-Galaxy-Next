@@ -397,7 +397,7 @@ internal object StagedResidue {
         StagedPath("/data/local/tmp/ksud-s25u-kdp", ResidueRole.Daemon),
         StagedPath("/data/local/tmp/.ksud-stage", ResidueRole.Daemon),
         StagedPath("/data/local/tmp/temp_su.sock", ResidueRole.Socket),
-        StagedPath("/data/local/tmp/rmgnext-helper", ResidueRole.Helper),
+        StagedPath("/data/local/tmp/rmgplusplus-helper", ResidueRole.Helper),
         // The one entry here that is named from the code that writes it rather than typed out beside it:
         // this path is a shell-readable copy of the helper APK, and the reason it may not drift is that
         // the install that reads it and the list that reports it would otherwise disagree silently.
@@ -405,28 +405,28 @@ internal object StagedResidue {
         // Named from the code that writes it, like the line above: the install that reads this file and
         // the list that reports it would otherwise be able to disagree, silently, about one path.
         StagedPath(ManagerInstall.SHELL_APK_PATH, ResidueRole.ManagerApk),
-        StagedPath("/data/local/tmp/rmgnext-shizuku-payload", ResidueRole.Payload),
-        StagedPath("/data/local/tmp/rmgnext-shizuku-exploit.log", ResidueRole.Log),
-        StagedPath("/data/local/tmp/rmgnext-ksud-helper", ResidueRole.Helper),
-        StagedPath("/data/local/tmp/rmgnext-payload", ResidueRole.Payload),
-        StagedPath("/data/local/tmp/rmgnext-exploit.log", ResidueRole.Log),
-        StagedPath("/data/local/tmp/rmgnext-restart-zygote.sh", ResidueRole.Script),
-        StagedPath("/data/local/tmp/rmgnext-restart-zygote.log", ResidueRole.Log),
-        StagedPath("/data/local/tmp/.rmgnext-restart-zygote-accepted", ResidueRole.Marker),
-        StagedPath("/data/local/tmp/rmgnext-soft-reboot-keeper.sh", ResidueRole.Script),
-        StagedPath("/data/local/tmp/rmgnext-soft-reboot.log", ResidueRole.Log),
-        StagedPath("/data/local/tmp/rmgnext-soft-reboot-ksud.log", ResidueRole.Log),
-        StagedPath("/data/local/tmp/.rmgnext-soft-reboot-owner", ResidueRole.Marker),
-        StagedPath("/data/local/tmp/.rmgnext-soft-reboot-accepted", ResidueRole.Marker),
-        StagedPath("/data/local/tmp/rmgnext-reboot.sh", ResidueRole.Script),
-        StagedPath("/data/local/tmp/rmgnext-reboot.log", ResidueRole.Log),
-        StagedPath("/data/local/tmp/.rmgnext-reboot-accepted", ResidueRole.Marker),
-        StagedPath("/data/local/tmp/.rmgnext-reboot-wipe", ResidueRole.Report),
-        StagedPath("/data/local/tmp/rmgnext-reload-modules.sh", ResidueRole.Script),
-        StagedPath("/data/local/tmp/rmgnext-reload-modules.log", ResidueRole.Log),
-        StagedPath("/data/local/tmp/rmgnext-reload-modules-ksud.log", ResidueRole.Log),
-        StagedPath("/data/local/tmp/.rmgnext-reload-modules-owner", ResidueRole.Marker),
-        StagedPath("/data/local/tmp/.rmgnext-reload-modules-accepted", ResidueRole.Marker),
+        StagedPath("/data/local/tmp/rmgplusplus-shizuku-payload", ResidueRole.Payload),
+        StagedPath("/data/local/tmp/rmgplusplus-shizuku-exploit.log", ResidueRole.Log),
+        StagedPath("/data/local/tmp/rmgplusplus-ksud-helper", ResidueRole.Helper),
+        StagedPath("/data/local/tmp/rmgplusplus-payload", ResidueRole.Payload),
+        StagedPath("/data/local/tmp/rmgplusplus-exploit.log", ResidueRole.Log),
+        StagedPath("/data/local/tmp/rmgplusplus-restart-zygote.sh", ResidueRole.Script),
+        StagedPath("/data/local/tmp/rmgplusplus-restart-zygote.log", ResidueRole.Log),
+        StagedPath("/data/local/tmp/.rmgplusplus-restart-zygote-accepted", ResidueRole.Marker),
+        StagedPath("/data/local/tmp/rmgplusplus-soft-reboot-keeper.sh", ResidueRole.Script),
+        StagedPath("/data/local/tmp/rmgplusplus-soft-reboot.log", ResidueRole.Log),
+        StagedPath("/data/local/tmp/rmgplusplus-soft-reboot-ksud.log", ResidueRole.Log),
+        StagedPath("/data/local/tmp/.rmgplusplus-soft-reboot-owner", ResidueRole.Marker),
+        StagedPath("/data/local/tmp/.rmgplusplus-soft-reboot-accepted", ResidueRole.Marker),
+        StagedPath("/data/local/tmp/rmgplusplus-reboot.sh", ResidueRole.Script),
+        StagedPath("/data/local/tmp/rmgplusplus-reboot.log", ResidueRole.Log),
+        StagedPath("/data/local/tmp/.rmgplusplus-reboot-accepted", ResidueRole.Marker),
+        StagedPath("/data/local/tmp/.rmgplusplus-reboot-wipe", ResidueRole.Report),
+        StagedPath("/data/local/tmp/rmgplusplus-reload-modules.sh", ResidueRole.Script),
+        StagedPath("/data/local/tmp/rmgplusplus-reload-modules.log", ResidueRole.Log),
+        StagedPath("/data/local/tmp/rmgplusplus-reload-modules-ksud.log", ResidueRole.Log),
+        StagedPath("/data/local/tmp/.rmgplusplus-reload-modules-owner", ResidueRole.Marker),
+        StagedPath("/data/local/tmp/.rmgplusplus-reload-modules-accepted", ResidueRole.Marker),
     )
 
     /**
@@ -506,9 +506,9 @@ internal object StagedResidue {
      *   hands the exploit one of those panics the kernel. Measured on the phone this was written from as
      *   four reboots in twenty minutes, every one of them from a run whose own staged copy was gone.
      *
-     * Neither is precious for its own sake - the next run writes both again - and that is exactly why
+     * Neither is precious for its own sake - the plusplus run writes both again - and that is exactly why
      * losing one costs a boot instead of nothing. A boot that has armed the exploit cannot start a run
-     * again, so the run that follows this app's next stage is the *payload's* retry, which reads what was
+     * again, so the run that follows this app's plusplus stage is the *payload's* retry, which reads what was
      * left here and can re-stage nothing. Deleting one of these is therefore not cleaning up: it is
      * choosing which of the phone's boots will be spent on a failure that looks like the exploit's.
      *

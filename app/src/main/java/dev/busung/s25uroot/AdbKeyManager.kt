@@ -38,7 +38,7 @@ import org.bouncycastle.operator.jcajce.JcaContentSignerBuilder
  * Wireless debugging will not let a client in without a key it knows, so the app has to be its own
  * device - the same thing `~/.android/adbkey` is on a computer. Generating it once and keeping it in
  * app-private storage is what makes a pairing survive; a key regenerated each launch would pair, work
- * for a minute, and then be refused as an unknown client on the next connection.
+ * for a minute, and then be refused as an unknown client on the plusplus connection.
  *
  * The TLS client certificate is self-signed from that same key, which is what adbd expects: it does
  * not validate the chain, it compares the key against the ones it has been paired with.

@@ -39,14 +39,14 @@ class DfrProbeTest {
     @Test
     fun `an installed package reports its uid, and the system uid is read as one`() {
         // The shape the device printed for a package running as android.uid.system.
-        val probe = DfrProbe.parse(output("package:dev.rushiranpise.rmgnext.helper uid:1000"))
+        val probe = DfrProbe.parse(output("package:dev.rushiranpise.rmgplusplus.helper uid:1000"))
         assertEquals(DfrProbe(installed = true, isSystemUid = true, armed = false), probe)
     }
 
     @Test
     fun `a uid that merely begins with 1000 is an ordinary app`() {
         // `uid:10005` is a real uid on this device, and this is the reason the read is anchored.
-        val probe = DfrProbe.parse(output("package:dev.rushiranpise.rmgnext uid:10555"))
+        val probe = DfrProbe.parse(output("package:dev.rushiranpise.rmgplusplus uid:10555"))
         assertEquals(DfrProbe(installed = true, isSystemUid = false, armed = false), probe)
     }
 

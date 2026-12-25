@@ -203,7 +203,7 @@ class DfrCleanUpTest {
      */
     @Test
     fun `the removal and the restart are one command, and a failed removal restarts nothing`() {
-        val command = DfrInstall.removalAndRestartCommand("/data/app/rmgnext/base.apk")
+        val command = DfrInstall.removalAndRestartCommand("/data/app/rmgplusplus/base.apk")
         val removal = command.indexOf("--uninstall")
         val restart = command.indexOf("soft-reboot")
         assertTrue("the command does not remove the key", removal >= 0)

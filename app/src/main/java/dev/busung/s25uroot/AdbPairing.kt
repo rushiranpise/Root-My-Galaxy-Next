@@ -357,7 +357,7 @@ object AdbPairing {
      *
      * An unreadable setting is not the same as a disabled one, so a device this app cannot read is
      * read through root instead of being reported as off - and only a device that answers neither way
-     * is treated as off, because the caller's next move (turn it on) is the right one then anyway.
+     * is treated as off, because the caller's plusplus move (turn it on) is the right one then anyway.
      */
     fun isWirelessAdbEnabled(context: Context): Boolean = wirelessAdbEnabledState(context) ?: false
 
@@ -423,7 +423,7 @@ object AdbPairing {
      * The same two routes [tryEnableWirelessAdb] has, and for the same two devices: the setting directly
      * where `WRITE_SECURE_SETTINGS` was granted, a root shell `settings put` where it was not. The
      * reading afterwards is what decides the answer, because a device can ignore the write - and the
-     * whole point of asking is that a device which ignored it will ask for the code again next week.
+     * whole point of asking is that a device which ignored it will ask for the code again plusplus week.
      *
      * `adb_enabled` is written alongside it: it is the switch that has to be on before any host can be
      * authorized at all, including the cable session [GRANT_COMMAND] is meant to be pasted into.

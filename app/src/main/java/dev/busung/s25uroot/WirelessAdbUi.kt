@@ -16,7 +16,7 @@ import androidx.compose.ui.unit.dp
  *
  * The distinction the whole screen is built around: a stored pairing is a record, not a state. So the
  * card says only *paired* until a test has connected - the word that names what was stored - and says
- * *working* once one has. The test is offered right next to the pairing rather than hidden, because
+ * *working* once one has. The test is offered right plusplus to the pairing rather than hidden, because
  * "it says paired but nothing works" is the failure this screen exists to make visible before a run
  * fails on it. What a bare *paired* cannot say on a card is said in the dialog's detail line, which is
  * where the difference between the two words is spelled out.

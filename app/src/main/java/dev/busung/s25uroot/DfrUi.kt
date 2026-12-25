@@ -113,15 +113,15 @@ internal fun DfrInstallDialog(onDismiss: () -> Unit) {
     fun refresh() {
         busy = true
         scope.launch {
-            val next = withContext(Dispatchers.IO) {
+            val plusplus = withContext(Dispatchers.IO) {
                 DfrApk.discardPickedCopy(context)
                 val helper = DfrApk.bundled(context)
                 bundledApk = helper.file
                 helperRefusal = helper.availability.takeIf { it != DfrHelperAvailability.Ready }
                 readState(context, helper.availability, helper.file)
             }
-            reading = next
-            readFailed = next == null
+            reading = plusplus
+            readFailed = plusplus == null
             // The *verified* payload and not the descriptor: the helper loads the daemon out of those
             // bytes, so a cache that was forgotten or tampered with has to answer here exactly as the
             // staging itself would - and that reading verifies the artifacts rather than trusting a file
@@ -235,7 +235,7 @@ internal fun DfrInstallDialog(onDismiss: () -> Unit) {
         val staged = stageDaemon()
         // The flavour goes with it, because the helper's manager row and its one action are about the
         // KernelSU this phone is set to run - which is this side's fact. Opening the helper by hand and
-        // getting a manager row about a flavour the next run would not load would be worse than no row.
+        // getting a manager row about a flavour the plusplus run would not load would be worse than no row.
         // And the window's colours go with it, so the screen that opens is drawn in the one the person
         // was already looking at: the helper cannot see this app's scheme, and its own theme is the
         // platform's. [HelperTint.value] is null if no screen has drawn yet, which is not a case this
@@ -323,7 +323,7 @@ internal fun DfrInstallDialog(onDismiss: () -> Unit) {
         //
         // Each record is cleared by its own half of the undo and by nothing else - see
         // [DfrCleanUpOutcome]. A half that did not land, including both halves on a phone with no root
-        // shell, leaves its record, so the next reading of this screen shows that step rather than the
+        // shell, leaves its record, so the plusplus reading of this screen shows that step rather than the
         // first one.
         // Through the shell the command belongs to, so the half of a clean-up that does not need root can
         // land on a phone that has none: a phone that has not been rerooted yet can still have this app's
@@ -494,10 +494,10 @@ internal fun DfrInstallDialog(onDismiss: () -> Unit) {
                         stringResource(if (probe.armed) R.string.dfr_yes else R.string.dfr_no),
                     )
                 }
-                // The daemon the next boot and the next run both need, in this panel for the same reason
+                // The daemon the plusplus boot and the plusplus run both need, in this panel for the same reason
                 // the helper's builds are: what a press prints is what *its* staging attempt did, and the
                 // state it started from is what a reader argues with. It also says the one thing no
-                // action's output can - whether the file the next boot's late-load reads is already in
+                // action's output can - whether the file the plusplus boot's late-load reads is already in
                 // place, and when it is not, why. The words are the Settings readout's own, from the same
                 // enum, so the two screens cannot come to different accounts of one file.
                 val stage = reading?.stage?.let { stage ->
@@ -508,7 +508,7 @@ internal fun DfrInstallDialog(onDismiss: () -> Unit) {
                     )
                 }
                 // The readings in the order the step list is argued from - what the phone is, which
-                // build's helper is on it, what the next boot's late-load will find - and then whatever
+                // build's helper is on it, what the plusplus boot's late-load will find - and then whatever
                 // the press printed. The panel is shown when there is any of them: what a press printed
                 // is not the only evidence this screen has, and waiting for one before saying what the
                 // helper is would hide the readings behind an action nobody has taken yet.
@@ -552,7 +552,7 @@ internal fun DfrInstallDialog(onDismiss: () -> Unit) {
             // [AppDialogActions] for the rows and the fills.
             //
             // The set is also what reports progress: only the answer the step the phone is on is waiting
-            // for is [AppActionRole.Priority], so "press this next" is answered by the fill before any
+            // for is [AppActionRole.Priority], so "press this plusplus" is answered by the fill before any
             // label is read. Two answers are outside that rule on purpose - the clean-up is
             // [AppActionRole.Destructive] whatever the step is, because it is the one press here that
             // takes the flow off the phone, and the inject is disabled rather than quiet while the reading
@@ -773,7 +773,7 @@ private class DfrReading(
      */
     val build: StageTwoBuildReading,
     /**
-     * What the next boot's late-load would find, or null when no shell was opened to ask.
+     * What the plusplus boot's late-load would find, or null when no shell was opened to ask.
      *
      * Null means the same here as it does for [probe], and it is deliberately not a reading of its own:
      * the refusal path never reaches this question, and a panel line saying "no shell answered" about a
@@ -784,7 +784,7 @@ private class DfrReading(
 )
 
 /**
- * Measures the phone and asks the flow what is next, or null when no shell answered at all - root or the
+ * Measures the phone and asks the flow what is plusplus, or null when no shell answered at all - root or the
  * plain one Shizuku offers, since every reading here is a thing the `shell` user may do itself.
  *
  * The probe, the inject check and the daemon's state are separate commands because they are separate
@@ -801,7 +801,7 @@ private fun readState(
     // shell answers at all - which is exactly the device a mis-built APK gets tried on.
     if (helper != DfrHelperAvailability.Ready) {
         return DfrReading(
-            step = DfrFlow.next(DfrFlow.refusalState(helper)),
+            step = DfrFlow.plusplus(DfrFlow.refusalState(helper)),
             probe = null,
             injected = null,
             build = DfrInstall.readStageTwoBuild(context, bundled),
@@ -852,7 +852,7 @@ private fun readState(
             // about two files rather than about the phone, so a report of the flow that says "the helper
             // was stale" without the numbers cannot be argued with.
             "helper=${build.verdict}(${build.installed}/${build.bundled}) " +
-            "-> ${DfrFlow.next(state)}",
+            "-> ${DfrFlow.plusplus(state)}",
     )
-    return DfrReading(DfrFlow.next(state), probe, injected, build, stage)
+    return DfrReading(DfrFlow.plusplus(state), probe, injected, build, stage)
 }

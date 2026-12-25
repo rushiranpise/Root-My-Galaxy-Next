@@ -108,7 +108,7 @@
     <string name="github_card_title">Khám phá Root My Galaxy</string>
     <string name="github_card_description">Xem mã nguồn và hướng dẫn sử dụng.</string>
     <string name="action_continue">Vẫn tiếp tục</string>
-    <string name="action_next">Tiếp theo</string>
+    <string name="action_plusplus">Tiếp theo</string>
     <string name="advanced">Nâng cao</string>
     <string name="shizuku_mode">Sử dụng Shizuku</string>
     <string name="shizuku_mode_description">Dùng Shizuku để chạy payload. Điều này có thể cải thiện độ tin cậy.</string>

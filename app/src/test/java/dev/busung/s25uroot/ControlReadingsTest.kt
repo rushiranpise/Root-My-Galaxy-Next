@@ -27,7 +27,7 @@ class ControlReadingsTest {
         // module would not carry. None of that makes it not loaded.
         assertTrue(parseModuleList("kernelsu 172032 0 - Live 0x0000000000000000 (O)\n"))
         assertTrue(parseModuleList("kernelsu\t172032\t0\t-\tLive\t0x0000000000000000\t(O)"))
-        assertFalse(parseModuleList("kernelsu_next 172032 0 - Live 0x0 (O)\n"))
+        assertFalse(parseModuleList("kernelsu_plusplus 172032 0 - Live 0x0 (O)\n"))
         assertFalse(parseModuleList("something_kernelsu 12 0 - Live 0x0\n"))
         assertFalse(parseModuleList(""))
     }

@@ -10,8 +10,8 @@ import org.junit.Test
  * The flavour is a fact about the KernelSU a payload stages, and one function writes it.
  *
  * It used to be a setting standing beside the payload, and the two could disagree: set to KernelSU
- * while a KernelSU-Next payload resolved for this phone, the app would offer and look for official
- * KernelSU's manager - `me.weishu.kernelsu`, against a kernel whose only manager is `com.rifsxd.ksunext`
+ * while a KernelSU-PlusPlus payload resolved for this phone, the app would offer and look for official
+ * KernelSU's manager - `me.weishu.kernelsu`, against a kernel whose only manager is `com.rifsxd.ksuplusplus`
  * - and list tiann's releases for a daemon none of them are built against. Nothing on the screen said so.
  *
  * The fix is that the disagreement no longer exists: `rememberResolvedPayload` sets the flavour from the
@@ -118,7 +118,7 @@ class PayloadDecidesFlavorTest {
     @Test
     fun `the overview reports the manager of that flavour and of no other`() {
         // One row per project was a comparison nobody can act on: the flavour is what the resolved payload
-        // loads, so the other projects' managers are apps the next run will never open, and listing them
+        // loads, so the other projects' managers are apps the plusplus run will never open, and listing them
         // made the card ask a question with no answer on it.
         val body = readinessCard()
         assertTrue(
@@ -157,7 +157,7 @@ class PayloadDecidesFlavorTest {
         )
         assertFalse(
             "tapping the flavour row does something again. What it shows is derived, so a tap can only " +
-                "offer the sheet where a payload is picked - a choice about the next run, which belongs " +
+                "offer the sheet where a payload is picked - a choice about the plusplus run, which belongs " +
                 "where that run is started",
             row.contains("onClick"),
         )

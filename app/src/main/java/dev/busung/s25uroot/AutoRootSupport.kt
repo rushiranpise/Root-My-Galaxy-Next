@@ -70,7 +70,7 @@ internal fun bootPayloadNeedsShell(
  *
  * Asked when the notification's skip is tapped, and the answer is not "always": the retry has to be the
  * one that *asked for this boot*. A retry armed while this boot is already running is a request for the
- * next one - it was armed in this boot, which is exactly what makes it wait - and clearing it would take
+ * plusplus one - it was armed in this boot, which is exactly what makes it wait - and clearing it would take
  * back something the user just asked for, under a button that says the opposite.
  *
  * An unreadable boot id takes nothing back. The two ids are what the question is made of, and without one
@@ -341,7 +341,7 @@ internal object AutoRootSupport {
         )
     }
 
-    /** Forgets the boot-scoped bookkeeping, so the next boot is treated as a fresh one. */
+    /** Forgets the boot-scoped bookkeeping, so the plusplus boot is treated as a fresh one. */
     @Synchronized
     fun reset(context: Context) {
         context.getSharedPreferences(STATE, Context.MODE_PRIVATE).edit().clear().commit()

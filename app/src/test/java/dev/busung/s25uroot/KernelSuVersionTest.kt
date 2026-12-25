@@ -25,7 +25,7 @@ class KernelSuVersionTest {
         assertEquals("3.3.0", parseKsudVersion("ksud 3.3.0 (uapi: 3)"))
         // And the bare FULL_VERSION when something prints it without the name.
         assertEquals("3.3.0", parseKsudVersion("3.3.0 (uapi: 3)"))
-        assertEquals("3.3.0", parseKsudVersion("KernelSU-Next 3.3.0 (uapi: 4)"))
+        assertEquals("3.3.0", parseKsudVersion("KernelSU-PlusPlus 3.3.0 (uapi: 4)"))
     }
 
     /** The `uapi` number is a protocol, not a version, and it is what must not be mistaken for one. */

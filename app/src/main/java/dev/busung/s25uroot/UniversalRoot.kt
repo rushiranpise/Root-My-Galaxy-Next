@@ -69,7 +69,7 @@ object UniversalRoot {
      * [packageName] is the manager package the daemon is told to serve, and it is per
      * KernelSU: the daemon grants root to whatever this names. It is a parameter rather
      * than a literal in the native code because the chain is one library for every
-     * flavour now - a compiled-in `me.weishu.kernelsu` meant a KernelSU-Next run handed
+     * flavour now - a compiled-in `me.weishu.kernelsu` meant a KernelSU-PlusPlus run handed
      * its daemon the wrong manager's name, and clap accepts it because to clap the value
      * is opaque, so nothing failed loudly. Since the privileged half moved into the
      * module, this travels *through* it: the shellcode passes `package_name=<manager>`

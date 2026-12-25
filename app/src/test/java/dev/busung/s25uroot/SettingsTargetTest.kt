@@ -33,14 +33,14 @@ class SettingsTargetTest {
     @Test
     fun `the search starts at the top, moves a row at a time, and stops at the end`() {
         // Nothing composed yet: the first look is at the top of the list.
-        assertEquals(0, nextScrollSearchStep(visibleLastIndex = null, totalItems = 30))
-        assertEquals(9, nextScrollSearchStep(visibleLastIndex = 8, totalItems = 30))
+        assertEquals(0, plusplusScrollSearchStep(visibleLastIndex = null, totalItems = 30))
+        assertEquals(9, plusplusScrollSearchStep(visibleLastIndex = 8, totalItems = 30))
         // The last row has been looked at, so there is nothing left to search.
-        assertNull(nextScrollSearchStep(visibleLastIndex = 29, totalItems = 30))
-        assertNull(nextScrollSearchStep(visibleLastIndex = 30, totalItems = 30))
+        assertNull(plusplusScrollSearchStep(visibleLastIndex = 29, totalItems = 30))
+        assertNull(plusplusScrollSearchStep(visibleLastIndex = 30, totalItems = 30))
         // An empty list is not a place to look.
-        assertNull(nextScrollSearchStep(visibleLastIndex = null, totalItems = 0))
-        assertNull(nextScrollSearchStep(visibleLastIndex = 0, totalItems = 0))
+        assertNull(plusplusScrollSearchStep(visibleLastIndex = null, totalItems = 0))
+        assertNull(plusplusScrollSearchStep(visibleLastIndex = 0, totalItems = 0))
     }
 
     @Test

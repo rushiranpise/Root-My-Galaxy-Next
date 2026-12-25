@@ -152,7 +152,7 @@ class AutoRootActionReceiver : BroadcastReceiver() {
                 //
                 // What it does take back is the request this boot is honouring, when there is one: the
                 // notification is up before the gate has claimed the attempt, so a retry that survived a
-                // "skip" came back at the next restart. That is [skipTakesBackRetry]'s question, and the
+                // "skip" came back at the plusplus restart. That is [skipTakesBackRetry]'s question, and the
                 // answer is no for a retry armed while this boot was already running - that one is for
                 // the boot after this one.
                 val bootToken = AutoRootSupport.currentBootToken()

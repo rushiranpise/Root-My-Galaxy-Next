@@ -61,7 +61,7 @@ enum class InstallPhase {
      * The user stopped the run.
      *
      * Its own phase rather than [Failed], because nothing here failed and the difference is what the
-     * screen should say next: a failure is the app's account of what went wrong, and this is the record
+     * screen should say plusplus: a failure is the app's account of what went wrong, and this is the record
      * of a decision the user made. The log says which stage was interrupted, because "stopped during the
      * exploit" and "stopped while downloading" leave the device in very different states.
      */
@@ -215,13 +215,13 @@ private data class CommandResult(val code: Int, val output: String)
  */
 internal class PublishClaim {
 
-    private val next = java.util.concurrent.atomic.AtomicInteger(0)
+    private val plusplus = java.util.concurrent.atomic.AtomicInteger(0)
 
     /** Takes ownership of the screen, invalidating every claim handed out before this one. */
-    fun claim(): Int = next.incrementAndGet()
+    fun claim(): Int = plusplus.incrementAndGet()
 
     /** Whether [token] is still the claim that owns the screen. */
-    fun holds(token: Int): Boolean = next.get() == token
+    fun holds(token: Int): Boolean = plusplus.get() == token
 }
 
 /**
@@ -657,16 +657,16 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
             appendLog("[*] ${plan.description}")
             // The tier's own trade-off, said before the run rather than discovered from a log afterwards.
             plan.caveat?.let { appendLog("note: $it") }
-            // The app's record of which KernelSU the next run stages. This is the one writer of the flavour -
+            // The app's record of which KernelSU the plusplus run stages. This is the one writer of the flavour -
             // the same file, and the same two writes, that the device tier reaches through
             // [rememberResolvedPayload] - so the manager installed below, the release the manager rows offer
             // and the module root put back on boot all follow the daemon that is actually staged.
             rememberResolvedKernelSu(app, plan.flavor, plan.version)
             // What this run is, written down before a byte is fetched: it is what an armed retry repeats on the
-            // next boot, and by then this process is gone and often this boot with it.
+            // plusplus boot, and by then this process is gone and often this boot with it.
             // The plan's own tier rather than the one that was asked for, because the device tier falls back
             // to the generic daemon on a phone no source has an entry for - and a record that said "device"
-            // while a generic daemon is staged would be refused by the next boot's own check, which reads the
+            // while a generic daemon is staged would be refused by the plusplus boot's own check, which reads the
             // record to decide whether the daemon it finds is the one this run chose.
             AppPreferences.setUniversalPlan(app, UniversalPlan(plan.flavor, plan.tier))
             // And the same answer kept in memory for the run's own retry, which is asked for while this screen
@@ -934,7 +934,7 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
             // run over the one the person asked for.
             val stillHeld = mutableState.value.transportPrompt != null
             // Running, not merely started: the outcome says a binder was seen, and this asks the same
-            // question the next run will ask, so a start that only almost worked is still a question.
+            // question the plusplus run will ask, so a start that only almost worked is still a question.
             if (outcome.started && ShizukuController.isRunning()) {
                 AppLog.info(
                     RUN_LOG_TAG,
@@ -1006,7 +1006,7 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
     }
 
     /**
-     * Arms one retry for the next boot and asks the phone to reboot into it.
+     * Arms one retry for the plusplus boot and asks the phone to reboot into it.
      *
      * Returns whether the reboot was actually requested. The arming happens first and is committed to
      * disk, because the reboot can beat an asynchronous write and take the decision with it - and
@@ -1024,9 +1024,9 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
         AppLog.warn(
             RUN_LOG_TAG,
             if (requested) {
-                "Retry armed for the next boot, restart requested"
+                "Retry armed for the plusplus boot, restart requested"
             } else {
-                "Retry armed for the next boot, but the restart was refused"
+                "Retry armed for the plusplus boot, but the restart was refused"
             },
         )
         return requested
@@ -1079,7 +1079,7 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
     }
 
     /**
-     * Arms the universal root's retry for the next boot, and asks for the restart.
+     * Arms the universal root's retry for the plusplus boot, and asks for the restart.
      *
      * [armRetryAfterReboot]'s counterpart for the other flow, and separate from it because the two arms are not
      * interchangeable: that one arms the payload flow's boot gate, which resolves a cached payload and a
@@ -1102,9 +1102,9 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
         AppLog.warn(
             RUN_LOG_TAG,
             if (requested) {
-                "Universal retry armed for the next boot: ${plan.flavor.label}, ${plan.tier.name} payload"
+                "Universal retry armed for the plusplus boot: ${plan.flavor.label}, ${plan.tier.name} payload"
             } else {
-                "Universal retry armed for the next boot, but the restart was refused"
+                "Universal retry armed for the plusplus boot, but the restart was refused"
             },
         )
         return requested
@@ -1165,7 +1165,7 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
             )
             // Reported as a failure rather than as silence, because nothing else on the screen would say
             // why the tap did nothing - and as a failure *without* a history entry: no attempt was made, so
-            // there is nothing to record, and the next run's history is not this one's.
+            // there is nothing to record, and the plusplus run's history is not this one's.
             mutableState.value = InstallUiState(
                 phase = InstallPhase.Failed,
                 message = app.getString(R.string.status_run_in_flight),
@@ -1221,7 +1221,7 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
         payloadTerminationUnconfirmed = false
         runIsUnattended = unattended
         // A stop written by an earlier run's notification is not this run's: the request names a process,
-        // and one left in place would stop the next run on its first tick.
+        // and one left in place would stop the plusplus run on its first tick.
         RunStopSignal.clear(app)
         installJob = viewModelScope.launch(Dispatchers.IO) {
 
@@ -1449,7 +1449,7 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
 
                 // Before the exploit, because the record exists for the runs that fail during it: a
                 // record written after would only ever describe runs that did not need one. Best-effort,
-                // but said out loud - a missing record is what makes the next retry fall back to the
+                // but said out loud - a missing record is what makes the plusplus retry fall back to the
                 // cached payload instead of the one that failed.
                 if (payloads.origin == PayloadOrigin.Downloaded) {
                     runCatching { AttemptedPayloadStore.save(app, payloads) }
@@ -1507,7 +1507,7 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
                 }
 
                 // While the run still holds the root it just obtained: the permission below cannot be
-                // given any other way on the device, and the Shizuku start is what makes the next run
+                // given any other way on the device, and the Shizuku start is what makes the plusplus run
                 // possible without a cable. Neither can fail the install.
                 runCatching { PermissionGrant.writeSecureSettings(app) }
                     .onSuccess { outcome -> appendLog(outcome.logLine(app)) }
@@ -1619,7 +1619,7 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
                 val pipeEvidence = if (stage == RunStage.Exploit) PipeBudget.evidenceIn(log) else null
                 if (pipeEvidence != null) {
                     appendLog(app.getString(R.string.log_pipe_budget, pipeEvidence))
-                    // Recorded for the boot, because the budget is the boot's: the next run refuses
+                    // Recorded for the boot, because the budget is the boot's: the plusplus run refuses
                     // before it stages anything rather than spending another attempt on a boot that
                     // cannot take one. A restart ends the record by changing the token.
                     currentBootToken()?.let { token -> PipeBudget.rememberSpent(app, token) }
@@ -2077,7 +2077,7 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
         val readings = firstLook.withModuleList(
             if (firstLook.moduleLoaded == null && firstLook.proofs.isEmpty()) moduleListAsRoot() else null,
         )
-        // Said every time, not only on a refusal: the readings are how the next person to read the
+        // Said every time, not only on a refusal: the readings are how the plusplus person to read the
         // log tells an unusable load from a check that could not see a healthy one.
         appendLog(app.getString(R.string.log_ksu_control_readings, readings.summary()))
         // The readings outrank the payload's code rather than the other way round. That code reports
@@ -2094,7 +2094,7 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
             )
 
             // The load landed and its own probe could not say so. Kept as a load, and said out loud,
-            // because the receipt below is what makes the manager worth opening and the next run
+            // because the receipt below is what makes the manager worth opening and the plusplus run
             // refuse a second load for a boot that already has one.
             LoadVerdict.ConfirmedDespitePayload -> appendLog(
                 app.getString(
@@ -2118,14 +2118,14 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
         AppPreferences.setLoadedFlavor(app, payloads.profile.flavor, AutoRootSupport.currentBootToken())
         storeInstallReceipt()
         // The load is done, and a manager that was open while it happened is still showing what it read
-        // before it. Stopping it is what makes the next open report the module this run just loaded,
+        // before it. Stopping it is what makes the plusplus open report the module this run just loaded,
         // rather than the "KernelSU not installed" its own stale read produces.
         val refreshed = KernelSuManagerRefresh.afterLoad(app, flavor = payloads.profile.flavor)
         refreshed.forEach { packageName ->
             appendLog(app.getString(R.string.log_manager_refreshed, packageName))
         }
-        // The last thing the run does, and the one that makes the *next* boot work: the late-load above
-        // renamed the daemon out of the stage file, so nothing is left there for the next run - or for the
+        // The last thing the run does, and the one that makes the *plusplus* boot work: the late-load above
+        // renamed the daemon out of the stage file, so nothing is left there for the plusplus run - or for the
         // system-uid helper after a reboot, which is the case that reads as the exploit having failed on a
         // phone whose only problem is a file nobody rewrote.
         //
@@ -2148,20 +2148,20 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
         }.getOrNull()
         if (restaged != null && restaged.code == 0) {
             appendLog(
-                listOf(app.getString(R.string.log_ksu_stage_for_next_boot), restaged.output)
+                listOf(app.getString(R.string.log_ksu_stage_for_plusplus_boot), restaged.output)
                     .filter(String::isNotBlank)
                     .joinToString("\n"),
             )
         } else {
             appendLog(
                 listOf(
-                    app.getString(R.string.log_ksu_stage_for_next_boot_failed),
+                    app.getString(R.string.log_ksu_stage_for_plusplus_boot_failed),
                     restaged?.output.orEmpty(),
                 ).filter(String::isNotBlank).joinToString("\n"),
             )
             AppLog.warn(
                 AppLogTags.KERNEL_SU,
-                "The KernelSU daemon was not written back for the next boot: a reboot without root would " +
+                "The KernelSU daemon was not written back for the plusplus boot: a reboot without root would " +
                     "have nothing to late-load",
             )
         }
@@ -2204,7 +2204,7 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
      * Records the offset a run's own output reported, for every later run in the same boot.
      *
      * The payload prints it on the `slide-kaslr-ok` line once it has won the leak, and it is the one
-     * number a run can pass to the next one: the p0 stage is a lottery that can take many attempts, and
+     * number a run can pass to the plusplus one: the p0 stage is a lottery that can take many attempts, and
      * winning it once is enough for every later run on this boot. Reading the payload's own line back
      * is the only way the app can know the number - it cannot compute one and has nothing else to trust.
      *
@@ -2626,7 +2626,7 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
      *
      * The same ending as [stopRun], reached the other way: the flag is set first, because the cancellation
      * handler reads it to tell "stopped" from "broke", and the exception is what actually cancels - thrown
-     * from inside the run rather than from a `cancel()` call, so it arrives at the next tick of whatever wait
+     * from inside the run rather than from a `cancel()` call, so it arrives at the plusplus tick of whatever wait
      * the run is in rather than at the first suspension point of some other coroutine.
      *
      * Called from the two waits that can last minutes: the boot settle and the exploit's own poll loop.
@@ -2825,14 +2825,14 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
         /**
          * Where a wireless run stages its helper, payload and log, all under the shell's own directory.
          *
-         * The `rmgnext-` prefix is the fork's own generation of names. Both installs share one
+         * The `rmgplusplus-` prefix is the fork's own generation of names. Both installs share one
          * `/data/local/tmp`, and the names this app is free to choose are chosen apart from the ones the
          * app it came from writes - [StagedResidue] is the whole picture, and the residue screen reads
          * it.
          */
-        private const val ADB_HELPER_PATH = "/data/local/tmp/rmgnext-ksud-helper"
-        private const val ADB_PAYLOAD_PATH = "/data/local/tmp/rmgnext-payload"
-        private const val ADB_LOG_PATH = "/data/local/tmp/rmgnext-exploit.log"
+        private const val ADB_HELPER_PATH = "/data/local/tmp/rmgplusplus-ksud-helper"
+        private const val ADB_PAYLOAD_PATH = "/data/local/tmp/rmgplusplus-payload"
+        private const val ADB_LOG_PATH = "/data/local/tmp/rmgplusplus-exploit.log"
 
         /**
          * The exploit's environment, spelled once, and identical to the official app's.
@@ -2868,7 +2868,7 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
          *
          * Read from the DFR side rather than spelled out again, because the second caller of this name made
          * the difference visible: what is staged here is *consumed* by the late-load below, and what puts it
-         * back for the next boot is that side's own staging. Two spellings would be two files, each of which
+         * back for the plusplus boot is that side's own staging. Two spellings would be two files, each of which
          * looks correct on its own.
          */
         private const val KSUD_STAGE_PATH = DfrInstall.DAEMON_STAGE_PATH
@@ -2902,9 +2902,9 @@ class InstallViewModel(application: Application) : AndroidViewModel(application)
         private const val RECEIPT_VERIFIED = "verified"
         private const val P0_OFFSET_MAX = 0x1f0000L
         private const val P0_OFFSET_MASK = 0xffffL
-        private const val SHIZUKU_LOG_PATH = "/data/local/tmp/rmgnext-shizuku-exploit.log"
-        private const val SHIZUKU_HELPER_PATH = "/data/local/tmp/rmgnext-helper"
-        private const val SHIZUKU_PAYLOAD_PATH = "/data/local/tmp/rmgnext-shizuku-payload"
+        private const val SHIZUKU_LOG_PATH = "/data/local/tmp/rmgplusplus-shizuku-exploit.log"
+        private const val SHIZUKU_HELPER_PATH = "/data/local/tmp/rmgplusplus-helper"
+        private const val SHIZUKU_PAYLOAD_PATH = "/data/local/tmp/rmgplusplus-shizuku-payload"
         private const val SHIZUKU_KSUD_PATH = KSUD_PATH
         private const val SHIZUKU_KSUD_STAGE_PATH = KSUD_STAGE_PATH
 

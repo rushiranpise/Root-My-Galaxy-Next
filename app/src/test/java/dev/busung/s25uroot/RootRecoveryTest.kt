@@ -6,13 +6,13 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 private const val BOOT = "0f2a4c6e-1b2d-4f6a-8c0e-2d4f6a8c0e2d"
-private const val ACCEPTED = "/data/local/tmp/.rmgnext-restart-zygote-accepted"
+private const val ACCEPTED = "/data/local/tmp/.rmgplusplus-restart-zygote-accepted"
 // Where the app's own data directory puts the report, spelled out rather than read from a Context:
 // what these tests check is that the script writes and reads back the path it is handed.
-private const val REPORT = "/data/user/0/dev.rushiranpise.rmgnext/files/framework-restart-report"
+private const val REPORT = "/data/user/0/dev.rushiranpise.rmgplusplus/files/framework-restart-report"
 
 /** Where a reboot-and-unroot leaves its account of the wipe, the one action that publishes one. */
-private const val SUMMARY = "/data/local/tmp/.rmgnext-reboot-wipe"
+private const val SUMMARY = "/data/local/tmp/.rmgplusplus-reboot-wipe"
 
 
 class RootRecoveryTest {
@@ -252,7 +252,7 @@ class RootRecoveryTest {
         val script = RootRecovery.softRebootScript(BOOT, ACCEPTED)
 
         assertTrue(script.contains("another-soft-reboot-owns-this-boot"))
-        assertTrue(script.contains("LOCK='/data/local/tmp/.rmgnext-soft-reboot-owner'"))
+        assertTrue(script.contains("LOCK='/data/local/tmp/.rmgplusplus-soft-reboot-owner'"))
     }
 
     @Test
@@ -488,10 +488,10 @@ class RootRecoveryTest {
         val script = RootRecovery.reloadModulesScript(BOOT, ACCEPTED)
 
         assertTrue(script.contains("another-reload-owns-this-boot"))
-        assertTrue(script.contains("LOCK='/data/local/tmp/.rmgnext-reload-modules-owner'"))
+        assertTrue(script.contains("LOCK='/data/local/tmp/.rmgplusplus-reload-modules-owner'"))
         // Its own lock: a reload and a soft reboot are different actions and must not exclude each
         // other by sharing one owner file.
-        assertFalse(script.contains(".rmgnext-soft-reboot-owner"))
+        assertFalse(script.contains(".rmgplusplus-soft-reboot-owner"))
     }
 
     @Test

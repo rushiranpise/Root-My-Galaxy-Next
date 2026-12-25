@@ -109,10 +109,10 @@ class SupportManifestTest {
             """
             {"schemaVersion":3,"payloads":[{
               "payloadId":"pa3q-S938USQSCCZF9-ksun340",
-              "displayName":"Galaxy S25 Ultra | KernelSU-Next 3.4.0 (test)",
+              "displayName":"Galaxy S25 Ultra | KernelSU-PlusPlus 3.4.0 (test)",
               "models":["SM-S938U1"],
               "kernelVersions":["6.6.98"],
-              "flavor":"kernelsu-next",
+              "flavor":"kernelsu-plusplus",
               "exploit":{"url":"https://example.invalid/exploit.so","size":4096},
               "kernelsu":{"url":"https://example.invalid/ksud","size":8192,"version":"v3.4.0"}
             }]}
@@ -188,16 +188,16 @@ class SupportManifestTest {
             """
             {"schemaVersion":3,"payloads":[{
               "payloadId":"pa3q-S938USQSCCZF9-ksun340",
-              "displayName":"Galaxy S25 Ultra | KernelSU-Next 3.4.0 (test)",
+              "displayName":"Galaxy S25 Ultra | KernelSU-PlusPlus 3.4.0 (test)",
               "models":["SM-S938U1"],
               "kernelVersions":["6.6.98"],
-              "flavor":"kernelsu-next",
+              "flavor":"kernelsu-plusplus",
               "exploit":{"url":"https://example.invalid/exploit.so","size":4096},
-              "kernelsu":{"url":"https://example.invalid/ksud-next","size":8192}
+              "kernelsu":{"url":"https://example.invalid/ksud-plusplus","size":8192}
             }]}
             """.trimIndent().toByteArray(),
         )
-        assertEquals(KernelSuFlavor.KernelSuNext, declared.targets.single().flavor)
+        assertEquals(KernelSuFlavor.KernelSuPlusPlus, declared.targets.single().flavor)
 
         // The third project, and the one whose entry is easiest to get wrong: its id shares a
         // substring with KernelSU's, so a parser that matched loosely would file it under the wrong

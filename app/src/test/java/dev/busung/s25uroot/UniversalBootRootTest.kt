@@ -22,7 +22,7 @@ import org.junit.Test
  */
 class UniversalBootRootTest {
 
-    private val armed = UniversalPlan(KernelSuFlavor.KernelSuNext, PayloadTier.Generic)
+    private val armed = UniversalPlan(KernelSuFlavor.KernelSuPlusPlus, PayloadTier.Generic)
     private val recorded = UniversalPlan(KernelSuFlavor.ReSukiSU, PayloadTier.Device)
 
     @Test
@@ -73,11 +73,11 @@ class UniversalBootRootTest {
             // Both refusals name what differs rather than saying "wrong daemon": the sentence is the only
             // account a boot run has, since nobody is watching it happen.
             val otherFlavor =
-                universalCacheRefusalReason(staged, KernelSuFlavor.KernelSuNext, PayloadTier.Device, file)
+                universalCacheRefusalReason(staged, KernelSuFlavor.KernelSuPlusPlus, PayloadTier.Device, file)
             assertNotNull(otherFlavor)
             assertTrue(
                 "the refusal for another flavour does not name it: $otherFlavor",
-                otherFlavor!!.contains(KernelSuFlavor.KernelSuNext.label),
+                otherFlavor!!.contains(KernelSuFlavor.KernelSuPlusPlus.label),
             )
             val otherTier = universalCacheRefusalReason(staged, KernelSuFlavor.KernelSu, PayloadTier.Generic, file)
             assertNotNull(otherTier)

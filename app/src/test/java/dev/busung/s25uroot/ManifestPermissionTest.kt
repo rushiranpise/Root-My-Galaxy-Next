@@ -37,7 +37,7 @@ class ManifestPermissionTest {
     /**
      * A foreground service type is a permission of its own on every supported API level.
      *
-     * The type is written in the manifest next to the service that uses it, so this is read from the
+     * The type is written in the manifest plusplus to the service that uses it, so this is read from the
      * manifest alone - the mismatch it catches is two lines in the same file disagreeing.
      */
     @Test

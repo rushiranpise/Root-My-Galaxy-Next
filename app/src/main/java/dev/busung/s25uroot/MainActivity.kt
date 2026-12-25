@@ -487,7 +487,7 @@ class MainActivity : ComponentActivity() {
                     // app was opened again.
                     onPayloadFlavorResolved = { flavor -> kernelsuFlavor = flavor },
                     // Stored per flavour, so naming one for KernelSU does not name one for
-                    // KernelSU-Next as well - they are different projects with different versions.
+                    // KernelSU-PlusPlus as well - they are different projects with different versions.
                     onManagerVersionChanged = { version ->
                         AppPreferences.setManagerVersion(this, kernelsuFlavor, version)
                     },
@@ -509,7 +509,7 @@ class MainActivity : ComponentActivity() {
                             rerootAtBoot = false
                             universalBootRoot = false
                         }
-                        // Either way a gate that is already waiting has to be reached, not just the next
+                        // Either way a gate that is already waiting has to be reached, not just the plusplus
                         // boot: a foreground service left running would install - or start the helper -
                         // anyway. Turning this one on stops the helper's gate, which is the alternative it
                         // just replaced; turning it off stops this gate.
@@ -544,7 +544,7 @@ class MainActivity : ComponentActivity() {
                             rerootAtBoot = false
                         }
                         // And the same reach: a gate that is already waiting has to be reached, not just the
-                        // next boot. Turning this one on stops the helper's gate as well, because that is one
+                        // plusplus boot. Turning this one on stops the helper's gate as well, because that is one
                         // of the two alternatives it just replaced - and the install gate's service is the one
                         // the chain's own branch runs in, so it is stopped either way.
                         if (enabled) DfrBootService.stop(this)
@@ -552,7 +552,7 @@ class MainActivity : ComponentActivity() {
                     },
                     // Nothing else moves with the D2 fix's switch: it is not a boot gate, so it neither
                     // takes the other gate's place nor stops a service. What it becomes is the value the
-                    // helper reads at the next boot - which is why it is passed on every launch that can
+                    // helper reads at the plusplus boot - which is why it is passed on every launch that can
                     // carry it rather than acted on here.
                     onDmcFixChanged = { enabled ->
                         AppPreferences.setDmcFix(this, enabled)
@@ -771,7 +771,7 @@ class MainActivity : ComponentActivity() {
      * The payload the armed retry would run, or null when there is no retry or nothing was recorded.
      *
      * Read only while a retry is armed: the record outlives the retry it was made for, and showing a
-     * payload on a screen with no retry on it would imply the next boot was about to run something.
+     * payload on a screen with no retry on it would imply the plusplus boot was about to run something.
      */
     private fun readArmedRetryPayload(): CachedPayload? =
         if (AppPreferences.retryArmed(this)) AttemptedPayloadStore.describe(this) else null
@@ -785,7 +785,7 @@ class MainActivity : ComponentActivity() {
      * theirs to take - it is just a tap now, and the screen says what it is for.
      *
      * Consumed before the install starts, so a process death mid-run cannot leave an armed retry that
-     * would start another one on the next launch.
+     * would start another one on the plusplus launch.
      */
     private fun startArmedRetry() {
         AppPreferences.setRetryAfterReboot(this, null)
@@ -794,7 +794,7 @@ class MainActivity : ComponentActivity() {
         openInstaller()
     }
 
-    /** Takes the retry back, which is the only way to stop it running at the next boot. */
+    /** Takes the retry back, which is the only way to stop it running at the plusplus boot. */
     private fun cancelArmedRetry() {
         AppPreferences.setRetryAfterReboot(this, null)
         armedRetry = null
@@ -955,7 +955,7 @@ private fun RootApp(
     LaunchedEffect(openedRunEntry) {
         if (openedRunEntry != null) selectedPage = AppPage.History
     }
-    // The choice the sheet's Next settled, waiting for the one confirmation both kinds of run get. A nullable
+    // The choice the sheet's PlusPlus settled, waiting for the one confirmation both kinds of run get. A nullable
     // choice rather than a flag plus the selection it refers to: that shape is a dialog that can be drawn about
     // one run while starting another, and this one cannot be, because the subject and the trigger are the same
     // value.
@@ -1210,7 +1210,7 @@ private fun RootApp(
         }
     }
     // Not asked for at all while a run is in flight: an automatic check the user did not request is the
-    // last thing that should reach the network next to an exploit, and the card can wait for the run.
+    // last thing that should reach the network plusplus to an exploit, and the card can wait for the run.
     LaunchedEffect(Unit) { if (!installState.busy) checkForUpdate() }
 
     if (updateRefusedDuringRun) {
@@ -1255,7 +1255,7 @@ private fun RootApp(
             // Two kinds of row, two ways on from here, and the difference is real rather than a
             // screen's preference: one runs the payload flow through the helper, and the other runs
             // the chain that needs no helper, no temporary root and no Shizuku at all.
-            onNext = { choice ->
+            onPlusPlus = { choice ->
                 showTargetPicker = false
                 when (choice) {
                     is PayloadChoice.Device -> {
@@ -1512,19 +1512,19 @@ private fun RootApp(
     val density = LocalDensity.current
 
     // The other half of what that tick is for: an app that has root is an app that can put the daemon back
-    // where the next boot's late-load will look for it. That file is *consumed* by every late-load - a run's
+    // where the plusplus boot's late-load will look for it. That file is *consumed* by every late-load - a run's
     // and the system-uid helper's - so a phone that has root now and is restarted later can find nothing
     // left to arm the exploit with, and what the helper says when it finds nothing is that the exploit
     // failed. Nothing is asked of a phone without root, and an app that already armed this boot copies
-    // nothing: see [DfrInstall.armStageForNextBoot] for the check that makes that true.
+    // nothing: see [DfrInstall.armStageForPlusPlusBoot] for the check that makes that true.
     LaunchedEffect(resumeTick) {
         withContext(Dispatchers.IO) {
-            if (DfrInstall.armStageForNextBoot(context) == DfrStageArming.Failed) {
-                // Said, because it is the one outcome here that the next boot cannot recover from on its
+            if (DfrInstall.armStageForPlusPlusBoot(context) == DfrStageArming.Failed) {
+                // Said, because it is the one outcome here that the plusplus boot cannot recover from on its
                 // own: silently, the phone would simply be unrerootable after a restart.
                 AppLog.warn(
                     AppLogTags.KERNEL_SU,
-                    "The KernelSU daemon is not staged for the next boot: a reboot without root would " +
+                    "The KernelSU daemon is not staged for the plusplus boot: a reboot without root would " +
                         "have nothing to late-load",
                 )
             }
@@ -1853,7 +1853,7 @@ private fun OverviewPage(
      *
      * Handed in rather than read again here, because it is the same value the Settings screen's flavour
      * row shows and the same one the run's transport uses: one reading of a fact about the payload, so a
-     * page cannot report on a manager the next run would never open.
+     * page cannot report on a manager the plusplus run would never open.
      */
     kernelsuFlavor: KernelSuFlavor,
     onDismissUpdateCard: () -> Unit,
@@ -2023,7 +2023,7 @@ private fun OverviewPage(
             !updateCardDismissed &&
             updateStatus.info != null &&
             // While a run is in flight the card is off the screen rather than unresponsive: an offer to
-            // update is not something to weigh next to a run, and a dimmed button would only invite a tap
+            // update is not something to weigh plusplus to a run, and a dimmed button would only invite a tap
             // that cannot be honoured.
             !installState.busy
         ) {
@@ -2090,7 +2090,7 @@ private fun OverviewPage(
             }
         }
         // Above the readiness card, and above everything else that is only information: this one is
-        // waiting on a decision, and it changes what the next boot does.
+        // waiting on a decision, and it changes what the plusplus boot does.
         if (armedRetry != null && !installState.busy) {
             item {
                 ArmedRetryCard(
@@ -2723,7 +2723,7 @@ private fun ArmedRetryCard(
                             if (retry.afterReboot) {
                                 R.string.retry_armed_pending_title
                             } else {
-                                R.string.retry_armed_next_boot_title
+                                R.string.retry_armed_plusplus_boot_title
                             },
                         ),
                         style = MaterialTheme.typography.titleSmall,
@@ -2733,7 +2733,7 @@ private fun ArmedRetryCard(
                             if (retry.afterReboot) {
                                 R.string.retry_armed_pending_body
                             } else {
-                                R.string.retry_armed_next_boot_body
+                                R.string.retry_armed_plusplus_boot_body
                             },
                         ),
                         style = MaterialTheme.typography.bodySmall,
@@ -2762,7 +2762,7 @@ private fun ArmedRetryCard(
             }
             // A set of answers rather than two buttons pushed to one end, so this card's pair is laid out
             // by the same rule every dialog's is - see [AppDialogActions]. Starting is offered only for an
-            // attempt that is waiting for the next boot; there is nothing to start otherwise, and a card
+            // attempt that is waiting for the plusplus boot; there is nothing to start otherwise, and a card
             // that is only reporting an armed retry has one answer.
             AppDialogActions(
                 buildList {
@@ -3628,7 +3628,7 @@ private fun HistoryPage(
     // closes every unfinished entry it thinks was interrupted, so a record can read failed while the process
     // that owns it is still writing it - and a screen that stopped following on the verdict alone would stop
     // on a run that is happening. The follow ends when neither says so, and the reload that shows the run's
-    // own next line is what puts the verdict back.
+    // own plusplus line is what puts the verdict back.
     LaunchedEffect(selectedHistoryId, selectedEntryResult(history, selectedHistoryId)) {
         while (true) {
             val claim = RunInFlight.holder(context)?.entryId
@@ -5040,7 +5040,7 @@ private fun SettingsPage(
                             color = MaterialTheme.colorScheme.error,
                         )
                     }
-                    // The reading the picker exists for, next to the picker: it is the one version
+                    // The reading the picker exists for, plusplus to the picker: it is the one version
                     // that is certainly right, and naming it is what turns "which do I install" into
                     // one tap. Offered only when it is not the version already offered, because that
                     // one is the row the list below leads with.
@@ -5281,10 +5281,10 @@ private fun SettingsPage(
     val indexRows = remember(openSections) { SettingsSection.indexRows(openSections) }
     /** Opens or closes one section, and stores it so the page comes back the way it was left. */
     val setSectionOpen: (SettingsSection, Boolean) -> Unit = { section, open ->
-        val next = if (open) closedSections - section else closedSections + section
-        if (next != closedSections) {
-            closedSections = next
-            AppPreferences.setClosedSettingsSections(context, next)
+        val plusplus = if (open) closedSections - section else closedSections + section
+        if (plusplus != closedSections) {
+            closedSections = plusplus
+            AppPreferences.setClosedSettingsSections(context, plusplus)
         }
     }
     val toggleSection: (SettingsSection) -> Unit = { section ->
@@ -5660,7 +5660,7 @@ private fun SettingsPage(
                     // The preference is the user's intent and is left alone when Shizuku cannot honour
                     // it; what changes here is that the row stops describing an unusable preference as
                     // if it were working. Read live, so a permission revoked in the Shizuku app - which
-                    // this app gets no callback for - shows up here rather than at the next run.
+                    // this app gets no callback for - shows up here rather than at the plusplus run.
                     description = stringResource(
                         when {
                             !shizukuMode -> R.string.shizuku_mode_description
@@ -5771,7 +5771,7 @@ private fun SettingsPage(
                         if (enabled) onRequestNotificationPermission()
                         onShizukuBootModeChanged(enabled)
                         // The setting is only worth having if it works on this device, so switching
-                        // it on proves it there and then instead of at the next reboot.
+                        // it on proves it there and then instead of at the plusplus reboot.
                         if (enabled) startShizuku()
                     },
                 )
@@ -5840,7 +5840,7 @@ private fun SettingsPage(
                             showWirelessAdbDialog = false
                         },
                         onOpenDeveloperOptions = {
-                            // Closed first: the screen this opens is where the user has to be next, and
+                            // Closed first: the screen this opens is where the user has to be plusplus, and
                             // a dialog left behind it would be in the way on the way back.
                             showWirelessAdbDialog = false
                             if (!DeveloperOptions.open(context)) {
@@ -5885,7 +5885,7 @@ private fun SettingsPage(
                 // written by [rememberResolvedPayload] whenever a payload becomes the one a run would
                 // use - so it cannot disagree with the kernel that is about to be loaded, which is the
                 // state a separate switch used to be able to reach: official KernelSU's manager offered
-                // for a KernelSU-Next kernel. The override is the payload sheet, where the rows say
+                // for a KernelSU-PlusPlus kernel. The override is the payload sheet, where the rows say
                 // which KernelSU each candidate stages.
                 // Re-read when the flavour changes, because the marker below is exactly the state a
                 // change produces.
@@ -5896,7 +5896,7 @@ private fun SettingsPage(
                     description = stringResource(R.string.settings_ksu_flavor_from_payload),
                     // The flavour sits in the band every other row puts its setting in, so it lands on
                     // their centre line instead of riding up beside the title. That band is measured
-                    // before the text column next to it, which is why these two descriptions are one
+                    // before the text column plusplus to it, which is why these two descriptions are one
                     // line long: anything longer wraps into a second line at half the card's width, and
                     // reads as a row that overflowed rather than one that fits.
                     value = kernelsuFlavor.label,
@@ -5909,13 +5909,13 @@ private fun SettingsPage(
                         ?.let { stringResource(R.string.settings_ksu_flavor_pending, it.label) },
                     position = SettingsCardPosition.Top,
                     // It is a readout, so it takes no tap. The only thing one could do here is open the
-                    // sheet where a payload is picked, and that is a choice about the *next* run: it is
+                    // sheet where a payload is picked, and that is a choice about the *plusplus* run: it is
                     // made where that run is started rather than under the value it would change.
                 )
-                // The other half of what the flavour decides, next to it because it is the same subject:
-                // which daemon the next boot's late-load will find. That file is *consumed* by every run -
+                // The other half of what the flavour decides, plusplus to it because it is the same subject:
+                // which daemon the plusplus boot's late-load will find. That file is *consumed* by every run -
                 // a payload's late-load and the system-uid helper's both rename it away - so a phone that
-                // has just run something has nothing armed until the next thing holding root writes it
+                // has just run something has nothing armed until the plusplus thing holding root writes it
                 // back, and the reboot that follows is the boot this row is about. Read through a shell
                 // and off the main thread, on the same terms as the readings card above.
                 var daemonStage by remember { mutableStateOf<DfrStageReading?>(null) }
@@ -5940,7 +5940,7 @@ private fun SettingsPage(
                 )
                 // The version this app offers, which is the KernelSU the payload for this device loads
                 // when the user has named nothing - so a manager installed from this row is the one
-                // built against the daemon the next run stages.
+                // built against the daemon the plusplus run stages.
                 val managerOffer = offeredManager(context, kernelsuFlavor)
                 val offeredManagerVersion = managerOffer.version
                 // Re-read on the way back from anywhere, because the usual way a manager arrives is
@@ -5964,7 +5964,7 @@ private fun SettingsPage(
                     versionPairDisplay(managerVersion, runningKernelSu?.daemon)
                 }
                 // The KernelSU the resolved payload declares, against the one this boot is running.
-                // The offer below takes its number from the payload, which is right for the *next* run
+                // The offer below takes its number from the payload, which is right for the *plusplus* run
                 // - so where the phone has already moved past it, the row has to say so rather than
                 // present a release that mismatches the boot the moment it is installed.
                 val payloadKernel = payloadKernelReading(
@@ -6084,7 +6084,7 @@ private fun SettingsPage(
                     ),
                     value = offeredManagerVersion,
                     // Where the two disagree the offer is still the payload's version - that is what the
-                    // next run will load - but it is not presented as unremarkable, and a phone that has
+                    // plusplus run will load - but it is not presented as unremarkable, and a phone that has
                     // moved past the payload gets the one tap that stops the offer pointing back at it.
                     notice = payloadDriftNotice(payloadKernel),
                     noticeIcon = if (payloadKernel.state == PayloadKernelState.Behind) {
@@ -6213,7 +6213,7 @@ private fun SettingsPage(
                         showDfrInstall = true
                     },
                 )
-                // Under the flow rather than next to root on boot, because what it starts *is* the
+                // Under the flow rather than plusplus to root on boot, because what it starts *is* the
                 // flow's helper: the two rows above are about installing it, and this is the only thing
                 // that ever starts it with nobody watching. Its icon is the circle of arrows rather
                 // than root on boot's bolt - the bolt row means "this app loads KernelSU by itself",
@@ -6757,7 +6757,7 @@ private fun StagedResidueDialog(
                         // The fourth entry, and the odd one out: not a directory, not on the device, and
                         // not deleted through a shell. It is last because it is the one nothing outside
                         // this app can see, and it is in this list at all because what it holds changes
-                        // what the next run does - see [P0Cache].
+                        // what the plusplus run does - see [P0Cache].
                         item(key = "p0cache") {
                             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                 P0CacheHeading(
@@ -7369,7 +7369,7 @@ private fun tempEntrySizeLabel(context: Context, entry: TempEntry): String = whe
     else -> StagedResidue.sizeLabel(entry.reading.sizeBytes)
 }
 
-/** One such entry as a line of the copied list, which is pasted next to a report rather than read. */
+/** One such entry as a line of the copied list, which is pasted plusplus to a report rather than read. */
 private fun tempEntryLine(context: Context, entry: TempEntry): String {
     val at = entry.reading as? ResidueReading.Present
     return "${entry.name}\t${tempEntrySizeLabel(context, entry)}\t" +
@@ -7384,7 +7384,7 @@ private fun TargetSelectionSheet(
     catalog: TargetCatalogUiState,
     onDismiss: () -> Unit,
     onRetry: () -> Unit,
-    onNext: (PayloadChoice) -> Unit,
+    onPlusPlus: (PayloadChoice) -> Unit,
 ) {
     val context = LocalContext.current
     // Read once and written on every change: the answer is a standing preference, not a question for
@@ -7399,7 +7399,7 @@ private fun TargetSelectionSheet(
     var flavorFilter by remember { mutableStateOf<KernelSuFlavor?>(null) }
     // The picked row, by [PayloadChoice.key]. One selection for both groups, because the sheet is one list to
     // the person reading it: a payload a source published and the chain that needs no payload are two ways to
-    // root this phone, and the Next below starts whichever one is picked.
+    // root this phone, and the PlusPlus below starts whichever one is picked.
     var selectedKey by remember { mutableStateOf<String?>(null) }
     val view = LocalView.current
     // What a device-tier row would stage, resolved from the catalog this sheet already holds by the same call
@@ -7510,7 +7510,7 @@ private fun TargetSelectionSheet(
 
             // The flavour, beside the other two ways of narrowing: what a candidate stages decides which
             // manager is built against it and which module root on boot puts back, so "show me the
-            // KernelSU-Next payloads" is the question somebody arrives with. Any is the default so the
+            // KernelSU-PlusPlus payloads" is the question somebody arrives with. Any is the default so the
             // sheet opens on everything the sources carry.
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -7643,7 +7643,7 @@ private fun TargetSelectionSheet(
                         ) {
                             // The most specific cause, named: a flavour with no payload for this phone is a
                             // different answer from a search that matches nothing, and the two want
-                            // different next steps from the person reading.
+                            // different plusplus steps from the person reading.
                             Text(
                                 text = if (rows.isEmpty) {
                                     when {
@@ -7742,7 +7742,7 @@ private fun TargetSelectionSheet(
                         onDismiss()
                     },
                     AppAction(
-                        label = R.string.action_next,
+                        label = R.string.action_plusplus,
                         role = AppActionRole.Priority,
                         enabled = selected != null,
                     ) {
@@ -7750,7 +7750,7 @@ private fun TargetSelectionSheet(
                         // Whichever kind is picked, this screen's part is over here: a device payload goes to
                         // the run-plan confirmation, and a universal row to the run itself, which resolves
                         // its own payload and refuses before it downloads if it cannot have it.
-                        selected?.let(onNext)
+                        selected?.let(onPlusPlus)
                     },
                 ),
             )
@@ -7773,7 +7773,7 @@ private const val SHEET_STATE_KEY = "sheet:state"
  *
  * The sheet's title says "choose a payload", and this list holds two kinds of thing that answer it: what the
  * sources published for a device, and the chain that needs nothing installed. A reader who cannot see which
- * rows are which cannot use the choice - the two produce runs that look alike on the next screen - so each
+ * rows are which cannot use the choice - the two produce runs that look alike on the plusplus screen - so each
  * group says what it is before its first row.
  */
 @Composable
@@ -8526,7 +8526,7 @@ private fun routeLabelRes(route: SlideRoute): Int = when (route) {
 }
 
 /**
- * One row of the plan: its name, its value, and the hairline that separates it from the next.
+ * One row of the plan: its name, its value, and the hairline that separates it from the plusplus.
  *
  * The line is what makes this a list rather than a paragraph. Fourteen label-and-value pairs stacked
  * with nothing between them read as one block, and the pair a reader is looking for is the one they
@@ -9564,7 +9564,7 @@ private fun SourceCoverageBlock(
  * A section with room for more than a screen is the case this exists for: once its heading has scrolled away,
  * nothing on the screen says whose cards these are - and on this page every section is made of the same kind
  * of card, so the answer cannot be read off the rows themselves. An **open** section's heading is therefore a
- * sticky header: it stays put while its own cards pass beneath it, and the next section's heading pushes it
+ * sticky header: it stays put while its own cards pass beneath it, and the plusplus section's heading pushes it
  * away as that one arrives.
  *
  * A **closed** section's heading is an ordinary row of the index card, and deliberately so. A sticky header
@@ -9700,7 +9700,7 @@ private fun SettingsSectionHeader(
  *
  * The gap above is deliberately **smaller** than the one below. Both are between rounded cards and nothing
  * else distinguishes them, so at equal gaps the page would read as a column of unrelated cards: the near pair
- * is the heading and what it opened, and the far pair is the start of the next section.
+ * is the heading and what it opened, and the far pair is the start of the plusplus section.
  *
  * Both gaps are paid here rather than by the rows they separate, because this item scrolls away with its own
  * content: the gap below it is gone by the time the heading after it pins, which is what lets that heading sit
@@ -9789,7 +9789,7 @@ private val SETTINGS_CARD_SEAM = 2.dp
 /**
  * The gap between two cards, which is what a card's first row is padded by.
  *
- * Together with the seam this is the 14dp the app has always left between one group and the next; the page's
+ * Together with the seam this is the 14dp the app has always left between one group and the plusplus; the page's
  * arrangement is the seam, so a gap is paid by whichever row starts a card.
  */
 private val SETTINGS_BLOCK_GAP = 12.dp
@@ -9830,7 +9830,7 @@ private val SHIZUKU_START_LOG_MAX_HEIGHT = 220.dp
  *
  * One wording for both places it appears, so the row and the dialog cannot describe the same pair of
  * numbers differently - and so the two states keep their different sentences rather than collapsing
- * into a generic warning: a payload ahead of the boot lands on the next run, while one behind it is the
+ * into a generic warning: a payload ahead of the boot lands on the plusplus run, while one behind it is the
  * app offering a release this phone has already passed.
  */
 @Composable

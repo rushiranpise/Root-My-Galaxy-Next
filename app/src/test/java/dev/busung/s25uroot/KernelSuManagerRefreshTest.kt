@@ -20,7 +20,7 @@ class KernelSuManagerRefreshTest {
 
     @Test
     fun `the package name is quoted everywhere it is used`() {
-        // The name comes off the device, not from this app: KernelSU-Next's spoofed manager build
+        // The name comes off the device, not from this app: KernelSU-PlusPlus's spoofed manager build
         // rewrites its own package to three random words, so a name with a shell character in it is a
         // name this app has to survive rather than one it can rule out. Both uses are quoted - the
         // `pidof` and the `force-stop` - and the check is that nothing of the name survives outside

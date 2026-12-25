@@ -11,7 +11,7 @@ import org.junit.Test
  * This is the whole class of bug that this file has already had once. The values were read off the **backup**
  * instead of the original: the backup is created first and is a fresh file, and a fresh file in a root process
  * is `root:root 0644` - so the phone's real `system:system 0660 u:object_r:system_data_file:s0` came back
- * `root:root 0644`, and the next boot is PMS reading a file it cannot use. One identifier apart, and nothing
+ * `root:root 0644`, and the plusplus boot is PMS reading a file it cannot use. One identifier apart, and nothing
  * about it is visible in a diff: both forms stat something, both succeed, and the only difference is on a
  * device after a reboot.
  *
@@ -67,7 +67,7 @@ class PackagesXmlWriteOrderTest {
         val body = source.substring(definition, source.indexOf("\n    private fun applyPerms"))
         assertTrue(
             "a permission mismatch on packages.xml is only logged, so a run can report success over a file " +
-                "the next boot cannot use",
+                "the plusplus boot cannot use",
             body.contains("throw RuntimeException"),
         )
     }

@@ -137,7 +137,7 @@ class AdbPairingService : Service() {
             title = getString(R.string.adb_pair_success_title)
             text = getString(R.string.adb_pair_success_text)
             // A device that already has KernelSU can use the transport this pairing just created, so
-            // the one setting that depends on it is applied here rather than at the next reboot.
+            // the one setting that depends on it is applied here rather than at the plusplus reboot.
             if (runCatching { RootStatusProbe.isActive() }.getOrDefault(false) &&
                 AppPreferences.shizukuBootMode(this)
             ) {

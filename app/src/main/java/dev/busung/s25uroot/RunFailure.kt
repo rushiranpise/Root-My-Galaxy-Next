@@ -46,7 +46,7 @@ sealed interface FailureStage {
          * The stage a stored name is, searching both vocabularies.
          *
          * By name rather than by position: the two enumerations are different lengths, and a record written by
-         * one build has to be read back by the next. A name in neither is a record from a build that had a
+         * one build has to be read back by the plusplus. A name in neither is a record from a build that had a
          * step this one does not, which reads as "no stage" rather than as a guess.
          */
         fun fromName(name: String?): FailureStage? = name?.let { sought ->
@@ -114,7 +114,7 @@ data class RunFailure(
     /**
      * Why a retry in this boot cannot be offered, when it cannot.
      *
-     * Carried on the failure because it changes what can be offered next, and it is a fact about the
+     * Carried on the failure because it changes what can be offered plusplus, and it is a fact about the
      * run rather than about its message: an attempt in this boot either would put a second payload on
      * top of one that may still be running, or would be refused the pipe pages the exploit needs. The
      * two have the same consequence - the only answer that clears the boot is a restart - and naming
@@ -145,7 +145,7 @@ data class RunFailure(
  *
  * Each carries the notice the screen shows, because the screen's question is "why is there no retry
  * here?" and the answer differs: one is a payload that may still be writing to the kernel, the other
- * is a budget the kernel has already given away until the next boot.
+ * is a budget the kernel has already given away until the plusplus boot.
  */
 enum class InBootRetryBlock(@StringRes val notice: Int) {
     /** The payload could not be confirmed stopped, so a retry would be a second payload. */

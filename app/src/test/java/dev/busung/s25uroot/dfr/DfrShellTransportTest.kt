@@ -130,7 +130,7 @@ class DfrShellTransportTest {
         // The third action the `shell` user holds, and the reason this is not a write like the inject: what
         // decides whether an APK is accepted under android.uid.system is Package Manager's signature test
         // against that user's list, and it does not care who asked. What a wrong answer would look like -
-        // a helper installed as an ordinary app - is caught by the uid the next reading reports, with the
+        // a helper installed as an ordinary app - is caught by the uid the plusplus reading reports, with the
         // flow's own remove step as the way back.
         val body = declaration(installSource(), "internal fun installStageTwo(")
         assertTrue(
@@ -246,20 +246,20 @@ class DfrShellTransportTest {
         ?: throw AssertionError("$relativeToApp was not found from ${File(".").absolutePath}")
 
     /**
-     * One declaration's own text: the function at [signature], up to the next thing declared beside it.
+     * One declaration's own text: the function at [signature], up to the plusplus thing declared beside it.
      *
-     * The boundary is the next declaration at the same indentation rather than the function's closing brace,
+     * The boundary is the plusplus declaration at the same indentation rather than the function's closing brace,
      * because several of these are expression-bodied one-liners: a search for the first `{` after one of those
-     * runs on into the next function and reports about code the assertion was never about. It is also not
-     * simply "the next line that is not indented further", because a signature wrapped over several lines
-     * ends with a line at the declaration's own indentation. See [nextDeclaration].
+     * runs on into the plusplus function and reports about code the assertion was never about. It is also not
+     * simply "the plusplus line that is not indented further", because a signature wrapped over several lines
+     * ends with a line at the declaration's own indentation. See [plusplusDeclaration].
      */
     private fun declaration(source: String, signature: String): String {
         val start = source.indexOf(signature)
         assertTrue("$signature was not found in the source", start >= 0)
         val lineStart = source.lastIndexOf('\n', start).let { if (it < 0) 0 else it + 1 }
         val indent = source.substring(lineStart, start).takeWhile { it == ' ' || it == '\t' }
-        val end = nextDeclaration(source, start + signature.length, indent) ?: throw AssertionError(
+        val end = plusplusDeclaration(source, start + signature.length, indent) ?: throw AssertionError(
             "no declaration follows $signature, so this slice would have run to the end of the file - and " +
                 "every assertion made about it could then pass by reading somebody else's code",
         )
@@ -270,11 +270,11 @@ class DfrShellTransportTest {
 /**
  * Where the first declaration at [indent] after [from] begins, or null when there is none.
  *
- * A line at that indentation *that reads like a declaration*, which is stricter than "the next line that is
+ * A line at that indentation *that reads like a declaration*, which is stricter than "the plusplus line that is
  * not indented further" and has to be: a signature wrapped over several lines ends with a line at the same
  * indentation, and the loose rule stops there and hands back half a signature.
  */
-private fun nextDeclaration(source: String, from: Int, indent: String): Int? {
+private fun plusplusDeclaration(source: String, from: Int, indent: String): Int? {
     val pattern = Regex(
         "\n" + Regex.escape(indent) +
             "(?:@|/\\*\\*|(?:internal |private |public )?(?:fun|val|var|const|object|class|enum|data) )",

@@ -16,7 +16,7 @@ import org.w3c.dom.Element
  * `packages.xml` with JAXP and writing one back - need no Android at all. So the whole decision the
  * injector makes can be checked here, against a fixture shaped like the device's real file
  * (`<cert index="N" flags="2"/>` inside `<pastSigs>`, one foreign entry already present, a key table
- * indexed by encounter order), rather than discovered on a phone whose next boot depends on it.
+ * indexed by encounter order), rather than discovered on a phone whose plusplus boot depends on it.
  *
  * This is the reason porting their installer is worth anything to us: DFReroot's own flow only ever
  * demonstrates itself by rebooting into a modified packages.xml. Here a wrong edit fails a test.
@@ -187,7 +187,7 @@ class DfrPackagesXmlTest {
     @Test
     fun `a hex value in a decimal attribute aborts the rewrite`() {
         // INT_HEX wire types surface as hex strings from the string layer and PMS's decimal parseInt
-        // would reject them on the next read, so the guard has to stop the write rather than write it.
+        // would reject them on the plusplus read, so the guard has to stop the write rather than write it.
         val hexed = fixture().replace("userId=\"1000\"", "userId=\"0x3e8\"")
         val error = runCatching { PackagesXml.buildPatchedXml(parse(hexed), ours, listOf(DfrInstall.TARGET), StringBuilder()) }
             .exceptionOrNull()
@@ -212,8 +212,8 @@ class DfrPackagesXmlTest {
         // own rescue copy and never make one of its own - the same rule as the daemon path.
         assertNotEquals("the backup is named where the other install names its own", ".bak-df-installer", PackagesXml.BACKUP_SUFFIX)
         assertNotEquals("the staged copy is named where the other install names its own", ".new-df-installer", PackagesXml.TEMP_SUFFIX)
-        assertTrue(PackagesXml.BACKUP_SUFFIX, PackagesXml.BACKUP_SUFFIX.contains("rmgnext"))
-        assertTrue(PackagesXml.TEMP_SUFFIX, PackagesXml.TEMP_SUFFIX.contains("rmgnext"))
+        assertTrue(PackagesXml.BACKUP_SUFFIX, PackagesXml.BACKUP_SUFFIX.contains("rmgplusplus"))
+        assertTrue(PackagesXml.TEMP_SUFFIX, PackagesXml.TEMP_SUFFIX.contains("rmgplusplus"))
     }
 
     @Test

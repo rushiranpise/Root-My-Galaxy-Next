@@ -20,7 +20,7 @@ import java.util.concurrent.TimeUnit
  *
  * Absence is reported as absence, never as success: an app that is not the granted manager cannot run
  * `su` at all, and that is indistinguishable from a device with no root - which is the safe way round,
- * because the caller's next step is an install that needs the same allowance anyway.
+ * because the caller's plusplus step is an install that needs the same allowance anyway.
  */
 internal object SuProbe {
 

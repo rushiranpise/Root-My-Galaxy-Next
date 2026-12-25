@@ -11,7 +11,7 @@ import org.junit.Test
  *
  * The file the daemon's own `late-load` renames onto `/data/adb/ksud` is *consumed* by every run that uses
  * it - a payload's and the system-uid helper's - and nothing puts it back on its own. So the sequence
- * "root now, restart" leaves the next boot with a helper that starts, looks for a daemon, finds none and
+ * "root now, restart" leaves the plusplus boot with a helper that starts, looks for a daemon, finds none and
  * aborts with `Failed to stage ksud`, which reads as the exploit having failed. Two things have to hold for
  * that not to happen: the app has to re-stage the file wherever it knows it has root, and it has to be able
  * to ask whether that is even needed without paying for a copy every time it is asked.
@@ -46,7 +46,7 @@ class DfrStageArmingTest {
 
     @Test
     fun `an answer nobody could place is never reported as armed`() {
-        // The one direction of that mistake the next boot cannot recover from on its own: the file the
+        // The one direction of that mistake the plusplus boot cannot recover from on its own: the file the
         // late-load needs is not there and the row says it is, so the restart nothing explains is the one
         // nobody looks into.
         assertEquals(DfrStageReading.Unreadable, DfrInstall.stageReadingOf(null))
@@ -83,7 +83,7 @@ class DfrStageArmingTest {
         val body = declaration(installSource(), "fun readDaemonStage(")
         assertTrue(
             "the stage file is read through root only, so the phone this reading is for - a boot with no " +
-                "root - is the one that cannot be told whether its next restart has a daemon to load",
+                "root - is the one that cannot be told whether its plusplus restart has a daemon to load",
             body.contains("runOnEitherShell("),
         )
         assertTrue(
@@ -94,7 +94,7 @@ class DfrStageArmingTest {
         )
         assertTrue(
             "the reading no longer asks the question the arming asks, so what the row says and what the " +
-                "next write does can come apart",
+                "plusplus write does can come apart",
             body.contains("stageArmedCommand("),
         )
     }
@@ -123,7 +123,7 @@ class DfrStageArmingTest {
         val command = DfrInstall.stageArmedCommand(payloadSha256 = "a".repeat(64))
         assertTrue(
             "the check no longer looks at the file the late-load renames, which is the only one whose " +
-                "absence stops the next boot",
+                "absence stops the plusplus boot",
             command.contains(DfrInstall.DAEMON_STAGE_PATH),
         )
         assertFalse(
@@ -176,7 +176,7 @@ class DfrStageArmingTest {
 
     @Test
     fun `arming is asked of the phone, and refused before anything is run when it has no root`() {
-        val body = declaration(installSource(), "fun armStageForNextBoot(")
+        val body = declaration(installSource(), "fun armStageForPlusPlusBoot(")
         assertTrue(
             "the re-arming no longer asks whether the phone has root, so a phone without one is made to " +
                 "wait on a root shell it cannot have before every command it has is refused",
@@ -190,7 +190,7 @@ class DfrStageArmingTest {
 
     @Test
     fun `the check runs before the staging, so a phone that is already armed copies nothing`() {
-        val body = declaration(installSource(), "fun armStageForNextBoot(")
+        val body = declaration(installSource(), "fun armStageForPlusPlusBoot(")
         val check = body.indexOf("stageArmedCommand")
         val staged = body.indexOf("stageDaemonAs")
         assertTrue("the re-arming no longer checks first", check >= 0)
@@ -203,7 +203,7 @@ class DfrStageArmingTest {
         assertTrue("the outcome of the staging is no longer reported at all", body.contains("DfrStageArming.Armed"))
         assertTrue(
             "a phone with no root is no longer distinguished from one whose write failed, so every return " +
-                "to the foreground on an unrooted phone logs a warning about the next boot",
+                "to the foreground on an unrooted phone logs a warning about the plusplus boot",
             body.contains("DfrStageArming.NoRoot"),
         )
         assertTrue("a failed write is no longer reported as one", body.contains("DfrStageArming.Failed"))
@@ -217,7 +217,7 @@ class DfrStageArmingTest {
         // transport its own module handling above uses.
         val body = declaration(viewModelSource(), "private suspend fun installKernelSu(")
         assertTrue(
-            "the run no longer writes the daemon back, so the next boot has nothing to late-load",
+            "the run no longer writes the daemon back, so the plusplus boot has nothing to late-load",
             body.contains("DfrInstall.stageDaemonCommand("),
         )
         assertTrue(
@@ -232,7 +232,7 @@ class DfrStageArmingTest {
         assertFalse(
             "the run asks the app's own root shell for the staging, which on a first install is a grant " +
                 "this app has not been given",
-            body.contains("DfrInstall.stageDaemon(") || body.contains("DfrInstall.armStageForNextBoot("),
+            body.contains("DfrInstall.stageDaemon(") || body.contains("DfrInstall.armStageForPlusPlusBoot("),
         )
         assertTrue(
             "the daemon is written back before the load was confirmed, so it is written on runs that " +
@@ -247,17 +247,17 @@ class DfrStageArmingTest {
         assertTrue(
             "no return to the foreground arms the stage file, so a phone rooted by a hand-run or by the " +
                 "helper is left with whatever the last run left behind it",
-            shell.contains("DfrInstall.armStageForNextBoot(context)"),
+            shell.contains("DfrInstall.armStageForPlusPlusBoot(context)"),
         )
         assertTrue(
             "the arming runs on the main thread, where the root reading behind it can start a process and " +
                 "a five-megabyte copy can be a frozen frame",
-            shell.indexOf("withContext(Dispatchers.IO)") < shell.indexOf("DfrInstall.armStageForNextBoot"),
+            shell.indexOf("withContext(Dispatchers.IO)") < shell.indexOf("DfrInstall.armStageForPlusPlusBoot"),
         )
         // Only the failure, and the shell is where that matters: this runs on every return to the
         // foreground, so a line for the armed phone and a line for the unrooted one would both be noise.
         assertTrue(
-            "the one outcome the next boot cannot recover from on its own is not reported",
+            "the one outcome the plusplus boot cannot recover from on its own is not reported",
             shell.contains("DfrStageArming.Failed"),
         )
         assertFalse(
@@ -270,7 +270,7 @@ class DfrStageArmingTest {
         assertEquals(
             "the stage is armed from more than one place in the shell",
             1,
-            Regex("DfrInstall\\.armStageForNextBoot\\(context\\)").findAll(shellSource()).count(),
+            Regex("DfrInstall\\.armStageForPlusPlusBoot\\(context\\)").findAll(shellSource()).count(),
         )
     }
 
@@ -311,11 +311,11 @@ class DfrStageArmingTest {
     }
 
     /**
-     * One declaration's own text: the function at [signature], up to the next thing declared beside it.
+     * One declaration's own text: the function at [signature], up to the plusplus thing declared beside it.
      *
-     * The boundary is the next declaration at the same indentation rather than the closing brace, because
+     * The boundary is the plusplus declaration at the same indentation rather than the closing brace, because
      * several of these are expression-bodied one-liners: a search for the first `{` after one of those runs
-     * on into the next function and reports about code the assertion was never about.
+     * on into the plusplus function and reports about code the assertion was never about.
      */
     private fun declaration(source: String, signature: String): String {
         val start = source.indexOf(signature)

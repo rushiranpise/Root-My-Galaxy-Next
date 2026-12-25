@@ -14,7 +14,7 @@ import java.io.File
  *
  * So the restart's detached child stays behind and asks the phone what replaced the framework, and
  * writes down what it found where the app can read it without a shell - the app's own files directory,
- * which root may write and the app may read. The app reads that record when it next runs.
+ * which root may write and the app may read. The app reads that record when it plusplus runs.
  */
 internal enum class FrameworkReturn {
     /** A new system_server: the framework really was replaced. */
@@ -315,7 +315,7 @@ internal object ZygoteRestartReport {
     /**
      * The record in the words the user reads, one line per fact.
      *
-     * Here rather than at the screen for the same reason the refusal tokens' sentences are next to the
+     * Here rather than at the screen for the same reason the refusal tokens' sentences are plusplus to the
      * scripts: the log line and the card are the same account of the same event, and two copies of it
      * would be two accounts the day one was edited.
      */

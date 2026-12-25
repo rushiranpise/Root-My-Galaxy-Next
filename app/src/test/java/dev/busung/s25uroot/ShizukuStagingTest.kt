@@ -51,7 +51,7 @@ class ShizukuStagingTest {
     fun publishingCleansUpAfterItselfOnEveryExit() {
         val script = publishCommand(quotedPath, quotedTemp, "644", expectedBytes = 1)
 
-        // A temp file left behind in /data/local/tmp is one more file the next run has to reason
+        // A temp file left behind in /data/local/tmp is one more file the plusplus run has to reason
         // about, and the trap is what covers the failure paths that exit before the move.
         assertTrue(script.contains("trap 'rm -f $quotedTemp' EXIT HUP INT TERM"))
         assertTrue(script.startsWith("set -e"))
@@ -242,7 +242,7 @@ class ShizukuStagingTest {
     ).firstOrNull(File::isFile)?.readText()
         ?: throw AssertionError("$relativeToApp was not found from ${File(".").absolutePath}")
 
-    /** One declaration's own text: the function at [signature], up to the next member at its own indent. */
+    /** One declaration's own text: the function at [signature], up to the plusplus member at its own indent. */
     private fun declaration(source: String, signature: String): String {
         val start = source.indexOf(signature)
         assertTrue("$signature was not found, so this test read nothing of it", start >= 0)

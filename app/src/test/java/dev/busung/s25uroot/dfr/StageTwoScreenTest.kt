@@ -15,7 +15,7 @@ import org.junit.Test
  *
  * The second is where the readings live. The list of files a run needs is the screen's answer to "can I press
  * this", so it belongs under the buttons it decides; the log is the run's own output, and a summary printed
- * into it is a summary nobody reads next to the exploit's own reporting.
+ * into it is a summary nobody reads plusplus to the exploit's own reporting.
  */
 class StageTwoScreenTest {
 

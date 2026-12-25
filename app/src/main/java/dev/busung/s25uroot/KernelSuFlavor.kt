@@ -7,12 +7,12 @@ import org.json.JSONObject
 /**
  * Which KernelSU the app installs and drives.
  *
- * KernelSU, KernelSU-Next and ReSukiSU are separate projects with separate kernels, separate managers
+ * KernelSU, KernelSU-PlusPlus and ReSukiSU are separate projects with separate kernels, separate managers
  * and separate daemons, and no two of them can be in the kernel at once: each hooks the same syscall
  * paths, so a boot carries one of them or neither. That is why this is stored for the app rather than
  * passed to one run, and why changing it has to wait for a restart.
  *
- * The ids are the feed's own. A payload entry declares `"flavor": "kernelsu-next"`, and this decides
+ * The ids are the feed's own. A payload entry declares `"flavor": "kernelsu-plusplus"`, and this decides
  * whether a run may use that entry. An entry that says nothing is [Default], which is what keeps every
  * manifest written before flavours existed readable.
  */
@@ -35,7 +35,7 @@ enum class KernelSuFlavor(
      * payloads stage when the feed is silent about which KernelSU that is.
      *
      * The three are not the same number: this project's KernelSU payloads are built from 3.3.1, the
-     * newest release tiann/KernelSU has published, KernelSU-Next's pins 3.4.2, and BakaSU's - the flavour
+     * newest release tiann/KernelSU has published, KernelSU-PlusPlus's pins 3.4.2, and BakaSU's - the flavour
      * this app still calls `resukisu`, because that is the id its feed entries and preferences use - is
      * the pre-release its own payload was built against.
      *
@@ -75,14 +75,14 @@ enum class KernelSuFlavor(
         defaultManagerAsset = "KernelSU_v3.3.1_32680-release.apk",
         summaryRes = R.string.flavor_kernelsu_summary,
     ),
-    KernelSuNext(
-        id = "kernelsu-next",
-        label = "KernelSU-Next",
-        managerPackage = "com.rifsxd.ksunext",
-        repository = "KernelSU-Next/KernelSU-Next",
+    KernelSuPlusPlus(
+        id = "kernelsu-plusplus",
+        label = "KernelSU-PlusPlus",
+        managerPackage = "com.rifsxd.ksuplusplus",
+        repository = "KernelSU-PlusPlus/KernelSU-PlusPlus",
         defaultManagerVersion = "3.4.2",
-        defaultManagerAsset = "KernelSU_Next_v3.4.2_33355-release.apk",
-        summaryRes = R.string.flavor_kernelsu_next_summary,
+        defaultManagerAsset = "KernelSU_PlusPlus_v3.4.2_33355-release.apk",
+        summaryRes = R.string.flavor_kernelsu_plusplus_summary,
     ),
     ReSukiSU(
         id = "resukisu",

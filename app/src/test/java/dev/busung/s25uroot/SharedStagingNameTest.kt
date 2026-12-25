@@ -23,10 +23,10 @@ import org.junit.Test
  * either app's: the payload's own loader reads the daemon at `ksud-s25u-kdp` and the stage copy at
  * `.ksud-stage`, so both installs must use them and neither may rename them.
  *
- * ## What this file covers, and what is next door
+ * ## What this file covers, and what is plusplus door
  *
  * The staging half: nothing this app writes may be a name the other install also writes. The sweep half
- * - that the names left alone are exactly the ones written down here - is [StagingSweepTest]'s, next to
+ * - that the names left alone are exactly the ones written down here - is [StagingSweepTest]'s, plusplus to
  * the code that decides it, and the identity half is [InstallIdentityTest]'s.
  */
 class SharedStagingNameTest {
@@ -138,7 +138,7 @@ class SharedStagingNameTest {
     private companion object {
 
         /** The prefix this fork's own staged names carry. */
-        const val FORK_PREFIX = "rmgnext-"
+        const val FORK_PREFIX = "rmgplusplus-"
 
         /**
          * What the app this fork came from stages, read off its own staging code.

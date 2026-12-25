@@ -147,7 +147,7 @@ class DmcBootTest {
         )
         assertTrue(
             "the screen no longer says whether the fix is armed, so `Odin allowed` right now and `Odin " +
-                "allowed after the next reboot` would read the same",
+                "allowed after the plusplus reboot` would read the same",
             screen.contains("DmcGate.enabled(this)"),
         )
         assertTrue(

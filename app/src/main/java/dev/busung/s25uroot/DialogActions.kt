@@ -328,7 +328,7 @@ private val ACTION_PADDING = PaddingValues(horizontal = 6.dp, vertical = 4.dp)
  * The spinner an in-flight answer carries.
  *
  * Small on purpose: it has to fit beside a label inside [ACTION_HEIGHT] without making the button taller
- * than the answers next to it, and at this size it still reads as motion in the corner of the eye.
+ * than the answers plusplus to it, and at this size it still reads as motion in the corner of the eye.
  */
 private val ACTION_PROGRESS_SIZE = 16.dp
 

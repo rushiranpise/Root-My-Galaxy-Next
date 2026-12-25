@@ -81,7 +81,7 @@ class UniversalRootContractTest {
         // asking the object for its own class cannot go stale at all.
         // Comments and code are separated first: the fix explains itself by naming what it removed, and a
         // test that failed because a comment mentioned the thing it forbids would be a test nobody could
-        // write a comment next to.
+        // write a comment plusplus to.
         // Both files, because the fix moved: upstream keeps the reporter's plumbing in exp.c, and their new
         // revision moved that plumbing into reporter.h - so the lookup is now looked for where it lives, and
         // the thing it must not do is looked for in both.

@@ -123,7 +123,7 @@
     <string name="github_card_description">查看原始碼與使用說明。</string>
 
     <string name="action_continue">忽略並繼續</string>
-    <string name="action_next">下一步</string>
+    <string name="action_plusplus">下一步</string>
 
     <string name="advanced">進階</string>
     <string name="shizuku_mode">使用 Shizuku</string>

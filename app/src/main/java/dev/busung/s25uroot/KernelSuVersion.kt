@@ -147,7 +147,7 @@ internal enum class PayloadKernelState {
     /** The payload declares the release this boot is running. */
     Same,
 
-    /** The payload declares a newer release than this boot runs: it arrives with the next run. */
+    /** The payload declares a newer release than this boot runs: it arrives with the plusplus run. */
     Ahead,
 
     /** This boot runs a newer release than the payload declares. */
@@ -177,7 +177,7 @@ internal data class PayloadKernelReading(
 /**
  * The KernelSU a payload declares, read against the one this boot is running.
  *
- * The boot's own version is the one the app cannot offer instead: the payload decides what the *next*
+ * The boot's own version is the one the app cannot offer instead: the payload decides what the *plusplus*
  * run loads, so its release is the right number to install - except where the phone is already ahead of
  * it, and this is the check that says so. Where either side is missing or carries no release the answer
  * is [PayloadKernelState.Unknown]: a version pair invented on a reading that did not happen would be a

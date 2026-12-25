@@ -79,7 +79,7 @@ class OfflinePayloadStoreTest {
         // run to read the app's own setting instead - and the setting can have been changed since,
         // which is how a payload built for one KernelSU ends up installing the other one's daemon.
         val original = cached().copy(
-            flavor = KernelSuFlavor.KernelSuNext,
+            flavor = KernelSuFlavor.KernelSuPlusPlus,
             sourceId = "rushiranpise-Root-My-Galaxy-Payloads",
             sourceLabel = "Root-My-Galaxy-Payloads",
             sourceCommit = "9f8e7d6c5b4a39281706f5e4d3c2b1a09f8e7d6c",
@@ -88,8 +88,8 @@ class OfflinePayloadStoreTest {
         val parsed = CachedPayload.parse(original.toJson())
         val profile = parsed.profile()
 
-        assertEquals(KernelSuFlavor.KernelSuNext, parsed.flavor)
-        assertEquals(KernelSuFlavor.KernelSuNext, profile.flavor)
+        assertEquals(KernelSuFlavor.KernelSuPlusPlus, parsed.flavor)
+        assertEquals(KernelSuFlavor.KernelSuPlusPlus, profile.flavor)
         // The plan shows this pair, which is the whole reason it is cached: a cached run can still say
         // where its payload came from and at which revision.
         assertEquals("Root-My-Galaxy-Payloads", profile.sourceLabel)
@@ -103,7 +103,7 @@ class OfflinePayloadStoreTest {
         // cache rather than about whatever the feed says today - and a dropped version would send the
         // offer back to the flavour's own release, which may be another line entirely.
         val parsed = CachedPayload.parse(
-            cached().copy(flavor = KernelSuFlavor.KernelSuNext, kernelSuVersion = "3.4.0").toJson(),
+            cached().copy(flavor = KernelSuFlavor.KernelSuPlusPlus, kernelSuVersion = "3.4.0").toJson(),
         )
 
         assertEquals("3.4.0", parsed.kernelSuVersion)

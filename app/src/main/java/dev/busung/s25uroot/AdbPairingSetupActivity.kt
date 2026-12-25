@@ -21,7 +21,7 @@ import kotlinx.coroutines.withContext
  * can be stale in a way nothing on this side can see: the device may have discarded this app from its
  * paired-device list, while the key and the flag are still on disk. Retrying then looks like a no-op,
  * because a service that trusts the flag has nothing to do. Asking for a re-pair clears the flag
- * first, so the next pairing starts from the device's own state rather than from the app's record of
+ * first, so the plusplus pairing starts from the device's own state rather than from the app's record of
  * it.
  */
 class AdbPairingSetupActivity : ComponentActivity() {

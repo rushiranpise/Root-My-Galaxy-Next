@@ -8,8 +8,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 private const val BOOT = "0f2a4c6e-1b2d-4f6a-8c0e-2d4f6a8c0e2d"
-private const val ACCEPTED = "/data/local/tmp/.rmgnext-reboot-accepted"
-private const val SUMMARY = "/data/local/tmp/.rmgnext-reboot-wipe"
+private const val ACCEPTED = "/data/local/tmp/.rmgplusplus-reboot-accepted"
+private const val SUMMARY = "/data/local/tmp/.rmgplusplus-reboot-wipe"
 
 /**
  * The one action that unroots *and* cleans up.
@@ -269,7 +269,7 @@ class RebootUnrootWipeTest {
     // --- the gates this action takes away ---------------------------------------------------------------
 
     @Test
-    fun `every gate that would root the next boot is cleared`() {
+    fun `every gate that would root the plusplus boot is cleared`() {
         // The action's promise is that the phone comes back unrooted, and it used to clear only the payload
         // gate: a phone whose root was armed by the helper's gate or by the chain's gate ran this action,
         // rebooted, and came back rooted. Held against the source rather than by running it, because the three

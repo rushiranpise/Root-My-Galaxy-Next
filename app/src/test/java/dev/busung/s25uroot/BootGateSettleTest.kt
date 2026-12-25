@@ -48,7 +48,7 @@ class BootGateSettleTest {
     fun `neither boot gate reads the manual run's floor`() {
         // The one mistake this arrangement can make: an unattended gate reading the setting a person tunes
         // for a manual run, so turning automation on and finding it too slow quietly rewrites what a manual
-        // run does next. The manual value is a different decision about a different watcher.
+        // run does plusplus. The manual value is a different decision about a different watcher.
         BOOT_GATES.forEach { service ->
             assertFalse(
                 "$service must not read the manual settle, which is a delay a person is watching",
@@ -68,7 +68,7 @@ class BootGateSettleTest {
         val settle = source.indexOf("awaitSettledFloor()")
         val launch = source.indexOf("decision.startsTheHelper() -> startTheHelper(")
         // The end of the settle's own branch: the re-read has to be inside it, and before anything is
-        // launched. Bounded by the next thing the gate does rather than by the launch line, because a
+        // launched. Bounded by the plusplus thing the gate does rather than by the launch line, because a
         // re-read that only happened after the shell wait would be a decision taken on a stale phone.
         val branchEnd = source.indexOf("DfrBootDecision.NoShell", settle)
         assertTrue("the settle has to be guarded by the decision to act", guarded >= 0)

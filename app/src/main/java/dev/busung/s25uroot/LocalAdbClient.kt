@@ -144,11 +144,11 @@ class LocalAdbClient(
     }
 
     /**
-     * The next complete message, blocking forever when [timeoutMs] is zero.
+     * The plusplus complete message, blocking forever when [timeoutMs] is zero.
      *
      * A message is never split across a timeout: the poll either sees a whole one or none.
      */
-    private fun nextMessage(timeoutMs: Long = 0): AdbMessage {
+    private fun plusplusMessage(timeoutMs: Long = 0): AdbMessage {
         val message = if (timeoutMs <= 0) {
             messageQueue.take()
         } else {
@@ -164,7 +164,7 @@ class LocalAdbClient(
      *
      * The transport is one multiplexed stream feeding one queue, but only one operation runs at a
      * time. When an operation ends it sends CLSE and returns, while adbd's last replies can arrive
-     * afterwards: those sit in the queue and the next operation consumes them, shifting its whole
+     * afterwards: those sit in the queue and the plusplus operation consumes them, shifting its whole
      * message sequence by one - which looks like an OKAY appearing where only WRTE or CLSE is valid.
      */
     private fun drainStaleMessages(context: String) {
@@ -206,12 +206,12 @@ class LocalAdbClient(
         val escaped = command.replace("'", "'\\''")
         val wrapped = "sh -c '( $escaped ); rc=${'$'}?; echo $SHELL_EXIT_MARKER${'$'}rc'"
         write(A_OPEN, localId, 0, "shell:$wrapped")
-        var message = nextMessage(IDLE_TIMEOUT_MS)
+        var message = plusplusMessage(IDLE_TIMEOUT_MS)
         val output = StringBuilder()
 
         when (message.command) {
             A_OKAY -> while (true) {
-                message = nextMessage(IDLE_TIMEOUT_MS)
+                message = plusplusMessage(IDLE_TIMEOUT_MS)
                 val remoteId = message.arg0
                 when (message.command) {
                     A_WRTE -> {
@@ -254,7 +254,7 @@ class LocalAdbClient(
         val localId = 1
         drainStaleMessages("shellStreaming")
         write(A_OPEN, localId, 0, "shell:$command")
-        var message = nextMessage(IDLE_TIMEOUT_MS)
+        var message = plusplusMessage(IDLE_TIMEOUT_MS)
         val output = StringBuilder()
         val deadline = System.currentTimeMillis() + overallTimeoutMs
         var lastOutputAt = System.currentTimeMillis()
@@ -275,7 +275,7 @@ class LocalAdbClient(
                     break
                 }
                 message = try {
-                    nextMessage(STREAM_POLL_MILLIS)
+                    plusplusMessage(STREAM_POLL_MILLIS)
                 } catch (_: SocketTimeoutException) {
                     continue
                 }
@@ -314,7 +314,7 @@ class LocalAdbClient(
         val localId = 1
         drainStaleMessages("push")
         write(A_OPEN, localId, 0, "sync:")
-        var message = nextMessage(IDLE_TIMEOUT_MS)
+        var message = plusplusMessage(IDLE_TIMEOUT_MS)
         if (message.command != A_OKAY) {
             error("Failed to open sync: ${commandName(message.command)}")
         }
@@ -348,7 +348,7 @@ class LocalAdbClient(
         // consumed by writeSync is replayed from the pending slot rather than lost.
         var sawResult = false
         while (!sawResult) {
-            message = pendingMessage ?: nextMessage(IDLE_TIMEOUT_MS)
+            message = pendingMessage ?: plusplusMessage(IDLE_TIMEOUT_MS)
             pendingMessage = null
             when (message.command) {
                 A_WRTE -> {
@@ -382,7 +382,7 @@ class LocalAdbClient(
         writeBytes(A_WRTE, localId, remoteId, payload)
         // adbd acks each write, and may interleave sync data before the ack.
         repeat(MAX_INTERLEAVED_MESSAGES) {
-            val ack = nextMessage()
+            val ack = plusplusMessage()
             when (ack.command) {
                 A_OKAY -> return
                 A_WRTE -> {

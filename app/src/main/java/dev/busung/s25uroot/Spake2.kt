@@ -56,7 +56,7 @@ class Spake2(private val password: ByteArray) {
 
         // x = 64 random bytes reduced mod L, with the cofactor cleared by multiplying by 8.
         val randBytes = ByteArray(64)
-        random.nextBytes(randBytes)
+        random.plusplusBytes(randBytes)
         val scalar = BigInteger(1, randBytes.reversedArray()).mod(groupOrder).shiftLeft(3)
         x = bigToLittleEndian32(scalar)
 

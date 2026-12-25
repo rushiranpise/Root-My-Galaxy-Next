@@ -52,14 +52,14 @@
     <string name="residue_scope_adb_body">KernelSU\'s own folder: its service and your modules. Shown for reference, and never deleted from here.</string>
     <string name="residue_scope_clean">Nothing there. The %1$d paths this app writes in this directory are all absent.</string>
     <string name="residue_scope_p0">p0_cache</string>
-    <string name="residue_scope_p0_body">Not a file on the phone: it is saved inside the app. It holds a memory offset a run found, and the next run on this boot reuses it.</string>
+    <string name="residue_scope_p0_body">Not a file on the phone: it is saved inside the app. It holds a memory offset a run found, and the plusplus run on this boot reuses it.</string>
     <string name="residue_p0_summary_none">Nothing cached.</string>
     <string name="residue_p0_summary_this_boot">%1$s \u00b7 found this boot, %2$s</string>
     <string name="residue_p0_summary_other_boot">%1$s \u00b7 from an earlier boot, not used, %2$s</string>
     <string name="residue_p0_delete">Clear saved offset</string>
-    <string name="residue_p0_cleared">Offset cleared. The next run will search for it again.</string>
+    <string name="residue_p0_cleared">Offset cleared. The plusplus run will search for it again.</string>
     <string name="residue_p0_clear_skipped">Nothing was cleared: a run is in progress, and it writes the offset back when it ends.</string>
-    <string name="residue_log_p0_cleared">Preparing files: cleared the cached p0 offset, so the next run on this boot searches for it again</string>
+    <string name="residue_log_p0_cleared">Preparing files: cleared the cached p0 offset, so the plusplus run on this boot searches for it again</string>
     <string name="residue_log_p0_clear_skipped">Preparing files: asked for the cached p0 offset to be cleared and did not run, a run is running in another process</string>
     <string name="residue_scope_clean_listed">The directory is empty.</string>
     <string name="residue_scope_unlisted">This folder could not be listed. Only the files the app writes could be checked.</string>
@@ -149,7 +149,7 @@
     <string name="log_run_in_flight">[!] Not started: another run is already using this device.</string>
     <string name="status_run_stopped">Stopped</string>
     <string name="phase_stopped">The install stopped at the step shown above. Stopping it does not undo changes already made.</string>
-    <string name="log_run_stopped">[*] Stopped during the %1$s step. Anything already started may still be running. The next run will check it again.</string>
+    <string name="log_run_stopped">[*] Stopped during the %1$s step. Anything already started may still be running. The plusplus run will check it again.</string>
     <string name="log_run_interrupted">[*] Run cancelled during the %1$s stage</string>
     <string name="retry_choice_title">Retry</string>
     <string name="retry_after_reboot">Reboot and retry</string>
@@ -441,7 +441,7 @@
     -->
     <string name="faq_title">F.A.Q.</string>
     <string name="faq_keep_q">Does this change the phone for good?</string>
-    <string name="faq_keep_a">No. Root lasts until the next restart, and nothing on the phone is re-signed or unlocked.</string>
+    <string name="faq_keep_a">No. Root lasts until the plusplus restart, and nothing on the phone is re-signed or unlocked.</string>
     <string name="faq_again_q">Do I have to do it again after a restart?</string>
     <string name="faq_again_a">Yes. KernelSU is loaded into the kernel again every boot, so run it again to get root back.</string>
     <string name="faq_fails_q">Why does a run fail sometimes?</string>
@@ -512,7 +512,7 @@
     <string name="step_guide_restart">After a restart: %1$s</string>
     <string name="guide_step_support_meaning">The app checks that this phone\'s model and kernel are ones it has a payload for.</string>
     <string name="guide_step_download_meaning">The app downloads the payload and checks its size and file fingerprint against the ones the list states.</string>
-    <string name="guide_step_download_restart">The payload is saved on the phone, so a reboot keeps it and the next run does not download it again.</string>
+    <string name="guide_step_download_restart">The payload is saved on the phone, so a reboot keeps it and the plusplus run does not download it again.</string>
     <string name="guide_step_exploit_meaning">The exploit uses a bug in the kernel to get root, and it can take several tries.</string>
     <string name="guide_step_exploit_restart">Root lives only in memory, so a reboot clears it. Rebooting Android alone may not be enough, and the app asks for a full reboot when that is what it needs.</string>
     <string name="guide_step_ksu_meaning">The app loads KernelSU with the root it just got and checks that KernelSU answers.</string>
@@ -609,14 +609,14 @@
     <string name="log_ksu_modules_absent">[*] Nothing to move from %1$s</string>
     <string name="log_ksu_modules_move_failed">[!] KernelSU modules could not be moved (%1$s)</string>
     <string name="log_ksu_modules_restore_failed">[!] KernelSU modules are still at %1$s. Move them back to %2$s (%3$s).</string>
-    <string name="log_ksu_staged">[+] KernelSU staged for the next boot</string>
+    <string name="log_ksu_staged">[+] KernelSU staged for the plusplus boot</string>
     <!--
       The run's own copy of a line the app also logs when it finds root on a screen: the late-load renamed
-      the service out of the stage file, and the file the next boot reads has to be written back before this
+      the service out of the stage file, and the file the plusplus boot reads has to be written back before this
       phone is Rebooted.
     -->
-    <string name="log_ksu_stage_for_next_boot">[+] KernelSU service written back for the next boot</string>
-    <string name="log_ksu_stage_for_next_boot_failed">[!] The KernelSU service could not be saved for the next boot. Without it, KernelSU could not start after a restart.</string>
+    <string name="log_ksu_stage_for_plusplus_boot">[+] KernelSU service written back for the plusplus boot</string>
+    <string name="log_ksu_stage_for_plusplus_boot_failed">[!] The KernelSU service could not be saved for the plusplus boot. Without it, KernelSU could not start after a restart.</string>
     <string name="log_ksu_staged_early">[+] KernelSU service prepared before the exploit. It must be ready for KernelSU to load after temporary root is gained.</string>
     <string name="log_local_adb_shell_ready">[+] Local ADB shell connection method ready: u:r:shell:s0</string>
     <string name="log_restart_after_root">[*] Rebooting userspace so KernelSU can load the modules.</string>
@@ -628,8 +628,8 @@
     <string name="autoroot_retry_title">Retry install</string>
     <string name="retry_armed_pending_title">Retry is scheduled</string>
     <string name="retry_armed_pending_body">The install scheduled before the reboot hasn\'t run yet. Start it now or cancel it.</string>
-    <string name="retry_armed_next_boot_title">Retry scheduled for the next restart</string>
-    <string name="retry_armed_next_boot_body">The next reboot will try the install once, even with Root on boot switched off. Cancel if you don\'t want that.</string>
+    <string name="retry_armed_plusplus_boot_title">Retry scheduled for the plusplus restart</string>
+    <string name="retry_armed_plusplus_boot_body">The plusplus reboot will try the install once, even with Root on boot switched off. Cancel if you don\'t want that.</string>
     <string name="retry_armed_start">Start now</string>
     <string name="retry_armed_payload">Retry will run: %1$s</string>
     <string name="retry_armed_payload_from">From %1$s</string>
@@ -714,7 +714,7 @@
         guessed - so anything longer breaks with a word orphaned on the second line.
     -->
     <string name="flavor_kernelsu_summary">Official KernelSU by Weishu.</string>
-    <string name="flavor_kernelsu_next_summary">KernelSU-Next by Rifsxd.</string>
+    <string name="flavor_kernelsu_plusplus_summary">KernelSU-PlusPlus by Rifsxd.</string>
     <string name="flavor_resukisu_summary">BakaSU, formerly ReSukiSU (a SukiSU-Ultra fork).</string>
     <string name="repo_no_profile">No payload in the catalog matches %1$s</string>
     <string name="repo_no_profile_closest">Closest: %1$s</string>
@@ -739,7 +739,7 @@
     <string name="github_card_title">Explore RootMyGalaxy++</string>
     <string name="github_card_description">View the source code and usage instructions.</string>
     <string name="action_continue">Continue anyway</string>
-    <string name="action_next">Next</string>
+    <string name="action_plusplus">PlusPlus</string>
     <string name="advanced">Advanced</string>
     <string name="disable_ksu_modules">Disable KernelSU modules</string>
     <string name="disable_ksu_modules_description">Temporarily disable modules while KernelSU loads</string>
@@ -812,7 +812,7 @@
     <string name="payload_source_device_none">No payload for this device (%1$s)</string>
     <string name="action_save">Save</string>
     <string name="run_plan">Run plan</string>
-    <string name="run_plan_description">Settings for the next run.</string>
+    <string name="run_plan_description">Settings for the plusplus run.</string>
     <string name="run_plan_title">Run plan</string>
     <string name="run_plan_device">Device</string>
     <string name="run_plan_target">Target</string>
@@ -933,7 +933,7 @@
     <string name="dfr_stage_armed">Valid</string>
     <string name="dfr_stage_armed_detail">The file is there, and it is the service this device is running.</string>
     <string name="dfr_stage_absent">Absent</string>
-    <string name="dfr_stage_absent_detail">KernelSU\'s service file is missing, so rooting after the next reboot would fail.</string>
+    <string name="dfr_stage_absent_detail">KernelSU\'s service file is missing, so rooting after the plusplus reboot would fail.</string>
     <string name="dfr_stage_different">Another build\'s service</string>
     <string name="dfr_stage_different_detail">The file is another KernelSU version. A reboot could load the wrong one.</string>
     <string name="dfr_stage_uncompared">Not compared</string>
@@ -943,7 +943,7 @@
     <string name="dfr_no_helper">This build has no helper APK. Nothing was written to the device.</string>
     <string name="dfr_helper_unwritable">The helper APK could not be written to the app\'s storage, usually because the phone is out of space. Nothing was changed on the device.</string>
 
-    <!-- The flow's step list. Each step is a row, and the one the phone is on says why it is next. -->
+    <!-- The flow's step list. Each step is a row, and the one the phone is on says why it is plusplus. -->
     <string name="dfr_step_no_helper">This build has no helper</string>
     <string name="dfr_step_no_helper_detail">This build does not include a helper APK, so there is nothing to install or inject.</string>
     <string name="dfr_step_helper_unwritable">The helper could not be unpacked</string>
@@ -953,8 +953,8 @@
     <string name="dfr_clean_up_confirm_title">Remove what this flow put on the phone?</string>
     <string name="dfr_clean_up_key">This app\'s certificate, added to the system user\'s list in /data/system/packages.xml. The removal takes effect after a restart.</string>
     <string name="dfr_clean_up_key_unread">This app\'s certificate is removed if it is in the system user\'s list.</string>
-    <string name="dfr_clean_up_helper">The RMG-NEXT helper app, installed as a system app.</string>
-    <string name="dfr_clean_up_helper_waiting">The RMG-NEXT helper app, installed as a system app. It is removed after the restart, when Android has read the file without the certificate.</string>
+    <string name="dfr_clean_up_helper">The RMG-PlusPlus helper app, installed as a system app.</string>
+    <string name="dfr_clean_up_helper_waiting">The RMG-PlusPlus helper app, installed as a system app. It is removed after the restart, when Android has read the file without the certificate.</string>
     <string name="dfr_clean_up_nothing">Neither the certificate nor the helper is on the phone, so there is nothing to remove.</string>
     <string name="dfr_clean_up_note">Two files this flow leaves in /data/system are not touched here. They are listed under Files left on the device.</string>
     <string name="dfr_clean_up_helper_waiting_run">The helper stays installed for now. It is removed in the step after the restart.</string>

@@ -97,7 +97,7 @@ class ResidueScopesTest {
             scope = ResidueScope.SystemDirectory,
             named = listOf(
                 ResidueFinding(StagedPath(SYSTEM_STAGED_DAEMON, ResidueRole.Daemon), present(6_014_920L)),
-                ResidueFinding(StagedPath("$SYSTEM_DIRECTORY/packages.xml.bak-rmgnext", ResidueRole.Backup), absent()),
+                ResidueFinding(StagedPath("$SYSTEM_DIRECTORY/packages.xml.bak-rmgplusplus", ResidueRole.Backup), absent()),
                 ResidueFinding(StagedPath(DFREROOT_PACKAGES_BACKUP, ResidueRole.OtherInstall), unreadable()),
             ),
         )
@@ -150,7 +150,7 @@ class ResidueScopesTest {
             scope = ResidueScope.SystemDirectory,
             named = listOf(
                 ResidueFinding(StagedPath(SYSTEM_STAGED_DAEMON, ResidueRole.Daemon), present(6_014_920L)),
-                ResidueFinding(StagedPath("$SYSTEM_DIRECTORY/packages.xml.bak-rmgnext", ResidueRole.Backup), absent()),
+                ResidueFinding(StagedPath("$SYSTEM_DIRECTORY/packages.xml.bak-rmgplusplus", ResidueRole.Backup), absent()),
             ),
         )
         assertEquals(R.string.residue_folder_tally, holds.folderSummary().res)
@@ -178,7 +178,7 @@ class ResidueScopesTest {
             scope = ResidueScope.SystemDirectory,
             named = listOf(
                 ResidueFinding(StagedPath(SYSTEM_STAGED_DAEMON, ResidueRole.Daemon), absent()),
-                ResidueFinding(StagedPath("$SYSTEM_DIRECTORY/packages.xml.bak-rmgnext", ResidueRole.Backup), absent()),
+                ResidueFinding(StagedPath("$SYSTEM_DIRECTORY/packages.xml.bak-rmgplusplus", ResidueRole.Backup), absent()),
             ),
         )
         assertEquals(R.string.residue_scope_clean, byName.folderSummary().res)

@@ -12,7 +12,7 @@ ways to root an unattended boot (the payload flow, the system-uid helper, and a 
 neither), wireless ADB pairing as a shell transport, Shizuku started at
 boot, a logs tab, filterable run history, and the repair actions once the kernel is loaded.
 
-It installs as its own app (`dev.rushiranpise.rmgnext`), so it can sit beside the original:
+It installs as its own app (`dev.rushiranpise.rmgplusplus`), so it can sit beside the original:
 neither upgrades the other, and this one starts with no settings, no history and no superuser
 grant of its own.
 
@@ -318,7 +318,7 @@ you pick it, not referenced by document URI: a run can be started by the boot se
 activity's grant on a picked document does not exist, and a persisted URI grant can be revoked
 or its provider uninstalled long after the payload was chosen. Importing validates the file —
 `.so` name, a 16 MiB cap, and an ELF header read from the copy and a rejected file leaves the
-previously imported payload in place, so a bad pick cannot leave the next run without an
+previously imported payload in place, so a bad pick cannot leave the plusplus run without an
 exploit.
 
 While a payload is imported, every run uses it in place of the downloaded exploit; KernelSU
@@ -410,10 +410,10 @@ manual run does.
 ## Run plan
 
 <details>
-<summary>What the next run will be handed, and which side chose each number.</summary>
+<summary>What the plusplus run will be handed, and which side chose each number.</summary>
 
 
-**Settings → Run Management → Run plan** shows what the next run will be handed before it starts:
+**Settings → Run Management → Run plan** shows what the plusplus run will be handed before it starts:
 the target the catalog resolves for this device and which source it came from, whether that
 profile needs a fresh P0 session, the transport, the exact environment variables set for the
 payload, the arguments only the Shizuku transport adds, whether a slide offset is already cached
@@ -513,7 +513,7 @@ owner is writing, which is what lets a reader - the notification, the Trash scre
 tell *which* run is in flight rather than only that somebody is.
 
 The refusal is reported as a failure with no history entry behind it: nothing was attempted, so there is
-nothing to record and the next run's history is not this one's. What the card offers is the app's ordinary
+nothing to record and the plusplus run's history is not this one's. What the card offers is the app's ordinary
 three answers, and all three mean something here: waiting until that run finishes, retrying straight away
 if it has, or restarting, which takes the device over from it. The boot gate asks the same question twice -
 once in its decision, which stands the automatic attempt down without spending it, and once after its settle
@@ -543,7 +543,7 @@ obtained, over the same post-root shell the rest of the app uses. That permissio
 development-flagged and otherwise needs a cable, and it is what lets wireless debugging be turned on
 for a later run; without it the wireless transport only works when the user has already switched
 wireless debugging on by hand. A grant that does not happen is a line in the log and nothing more: the
-root that was obtained is the result, and the cable (or the next boot, which has root of its own) is
+root that was obtained is the result, and the cable (or the plusplus boot, which has root of its own) is
 still there.
 
 </details>
@@ -555,7 +555,7 @@ still there.
 
 
 The app drives one KernelSU at a time: KernelSU (`me.weishu.kernelsu`, releases from `tiann/KernelSU`),
-KernelSU-PlusPlus (`com.rifsxd.ksunext`, releases from `KernelSU-PlusPlus/KernelSU-PlusPlus`) or ReSukiSU
+KernelSU-PlusPlus (`com.rifsxd.ksuplusplus`, releases from `KernelSU-PlusPlus/KernelSU-PlusPlus`) or ReSukiSU
 (`com.resukisu.resukisu`, releases from `ReSukiSU/ReSukiSU`). They are
 separate projects with separate kernels, separate managers and separate daemons, and they **cannot both
 be in the kernel at once** each hooks the same syscall paths so a boot carries one of them or neither.
@@ -576,7 +576,7 @@ a payload of a kind rather than a setting a sheet that reopened filtered would h
 came back for. Picking a payload of another flavour is the override, and it is the only one: there is no
 second switch to forget. **Settings → Root Management → KernelSU build** is a readout of that decision
 ("Comes from the payload for this phone.") rather than a picker, and it takes no tap: the only thing a tap
-could do is open the sheet where a payload is picked, and that is a choice about the *next* run, made where
+could do is open the sheet where a payload is picked, and that is a choice about the *plusplus* run, made where
 that run is started.
 
 A flavour that differs from what this boot loaded takes effect after a restart, and the row says so with
@@ -584,7 +584,7 @@ the reason which flavour this boot is actually holding rather than only that a r
 because "after a restart" on its own leaves the reason to be guessed.
 
 The flavour is the feed's word too, not only the app's. A payload entry declares `"flavor":
-"kernelsu-next"`, an entry that declares nothing is KernelSU which is what keeps every manifest written
+"kernelsu-plusplus"`, an entry that declares nothing is KernelSU which is what keeps every manifest written
 before flavours existed readable and an id that is neither is refused rather than read as the default,
 since a manifest that says `"kernel-su"` was written for something and installing the other project's
 kernel on a phone that asked for this one is not a repair.
@@ -728,14 +728,14 @@ instead, and the log keeps enough room for the tail that says why the run stoppe
 One failure is not the exploit's judgement but the kernel's budget, and it is reported as its own
 cause. The race is built on a pipe buffer whose pages are charged to the user's pipe page budget
 (`fs.pipe-user-pages-soft` and `-hard`), and that budget is **per boot, not per process**: an attempt
-that spends it leaves the next one unable to allocate at all, so the symptom is a phone that "stopped
+that spends it leaves the plusplus one unable to allocate at all, so the symptom is a phone that "stopped
 working" after one failure rather than a run that failed once. The payload reports it as a refusal on
 its sizing call `F_SETPIPE_SZ` beside `EPERM` and the diagnosis is read from those two facts in the
 *same line*, never from either alone: a payload also prints its pipe limits as ordinary information, and
 a diagnosis that fired on those would send someone to restart a phone with nothing wrong with it.
 
 A spent budget is remembered for the boot it was spent in, keyed to the boot token rather than to a flag
-something has to clear, so a restart ends it without anything having to remember. The next run then
+something has to clear, so a restart ends it without anything having to remember. The plusplus run then
 refuses before it waits or downloads anything before the boot-settle floor, deliberately, since
 settling for minutes only to be refused is the wait the refusal exists to save and offers a restart as
 the answer instead of another attempt.
@@ -892,7 +892,7 @@ starts, so one that was already running keeps showing what it read *before* the 
 modules, "KernelSU not installed" which is the same picture as a load that failed and is the report
 this app keeps being handed when the load worked. It is deliberately not relaunched, because pulling
 another app to the front the moment a run finishes would take the screen away from the result being read;
-the stale state is cured by the next open either way. A run of the old kind the
+the stale state is cured by the plusplus open either way. A run of the old kind the
 helper exited cleanly and nothing answered afterwards is now reported as `KernelSU loaded but no
 control channel answered` rather than as a success.
 
@@ -935,7 +935,7 @@ That row reports Shizuku's state rather than being a command it hopes still appl
 start attempt was in flight, so a running Shizuku looked exactly like a stopped one, and a tap on a
 service that was already up produced a dialog saying so the row's own missing state, delivered to one
 person, once, instead of shown on the screen. It now reads the state live through Shizuku's own sticky
-binder listener (which fires immediately with the current state, not only on the next change, because a
+binder listener (which fires immediately with the current state, not only on the plusplus change, because a
 snapshot taken while the screen is being built can predate a binder that is already there), re-reads the
 permission before acting since Shizuku offers no callback for a grant this app did not request, and then
 offers the one action still worth taking: start it, ask for the grant, or nothing at all.
@@ -1000,7 +1000,7 @@ one Shizuku sends no callback for, and revoking does not kill the binder either.
 Root is always preferred when it exists, because the native starter's result can be checked while a
 request to another app can only be answered by waiting for a binder. If your Shizuku build starts
 itself on boot, the app notices and reports that rather than racing it. Switching the setting on
-starts Shizuku there and then, so the setting is proven on the device instead of at the next reboot.
+starts Shizuku there and then, so the setting is proven on the device instead of at the plusplus reboot.
 
 </details>
 
@@ -1172,7 +1172,7 @@ present at `/system/bin/su` with bytes in it, or nothing readable. A phone an ap
 on is exactly the phone where the chain's own word is not the verdict.
 
 What it leaves is the daemon at `/data/adb/ksud` and that `su`; the module it loaded is in RAM, so the
-next boot needs the chain again, which is what its boot gate below is for. A run of this flow is named by
+plusplus boot needs the chain again, which is what its boot gate below is for. A run of this flow is named by
 the exploit and its CVE, **Dirty Frag (CVE-2026-43284)**, in the history row it writes, under its
 notification, and over its rows in the payload sheet; the payload flow is named **CVE-2026-43499** in
 the same places. One name per flow, read from the flow itself, so a record and the screen it is opened
@@ -1198,7 +1198,7 @@ than companions, because each one decides what a boot with no root does:
 | Auto root via Dirty Frag | the chain, from this app alone | a daemon staged by an earlier run, or the feed when none has been |
 
 Coming on, each switch turns the other two off, and stops a gate that is already waiting rather than
-only the next boot. The Dirty Frag gate stages the daemon the phone already has, recorded when it was
+only the plusplus boot. The Dirty Frag gate stages the daemon the phone already has, recorded when it was
 staged and checked against the digest the feed declared, so a boot needs no network; a phone that has
 never staged one resolves the sources exactly as a hand run does, and a record that names another
 KernelSU or the other tier is refused with the reason instead of being downloaded over.
@@ -1402,7 +1402,7 @@ minutes), where the watchdog cannot fire before the deadline that already exists
 above the value that was measured killing runs rather than at it. A test pins the default, so it cannot
 quietly drift back.
 
-**Ported: the updater stands down during a run.** A check or a download next to an exploit is network,
+**Ported: the updater stands down during a run.** A check or a download plusplus to an exploit is network,
 CPU and possibly a package install prompt that the run did not ask for. Extended's production build went
 further and made its updater inert outright; this app keeps the feature and refuses it while a run is in
 flight, which is the narrower version of the same rule the automatic check is not made, the update card
@@ -1490,7 +1490,7 @@ key is generated per machine: a debug APK built on a CI runner could not be inst
 previous one, or over the signed release APK, without an uninstall.
 
 This fork is its own app, and that is what those lines stop applying at: it carries its own
-package id (`dev.rushiranpise.rmgnext`) and its own signature, so it installs *beside* Root My
+package id (`dev.rushiranpise.rmgplusplus`) and its own signature, so it installs *beside* Root My
 Galaxy rather than over it. The original keeps working if you leave it installed, neither build
 can upgrade the other, and a phone that has already allowed the original's superuser request has
 allowed nothing for this one.
@@ -1540,7 +1540,7 @@ open a release request with nothing left in it reads as work waiting to be done.
 ### `main` back into `dev`
 
 The other direction is its own workflow, **`Back-merge`**, run on every push to `main` (and on demand
-from the Actions tab). A `dev` that is behind is a `dev` whose next build tests a state `main` has
+from the Actions tab). A `dev` that is behind is a `dev` whose plusplus build tests a state `main` has
 already passed, so each run levels the two, and which way it does that is the whole of its logic:
 
 | state | what it does |

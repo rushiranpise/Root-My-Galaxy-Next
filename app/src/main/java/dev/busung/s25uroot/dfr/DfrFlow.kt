@@ -15,7 +15,7 @@ import dev.busung.s25uroot.R
  *
  * Two of the steps are things only the user can do (a reboot), and the rest are one command each, which
  * the app has the shell for. So the model's job is the *decision* - given what was observed, what is
- * next - and the callers' job is to press it.
+ * plusplus - and the callers' job is to press it.
  *
  * ## What it reads, and what it cannot
  *
@@ -246,7 +246,7 @@ internal object DfrFlow {
     }
 
     /** The step the phone is on, given what was observed. */
-    fun next(state: DfrState): DfrStep {
+    fun plusplus(state: DfrState): DfrStep {
         // First, and before the armed check that would otherwise answer Ready: a build whose helper cannot
         // be produced can install nothing, so "rooted without the exploit" is not a state it can be in,
         // and the honest answer is the refusal rather than a step that reads as success. It is also the
@@ -292,7 +292,7 @@ internal object DfrFlow {
         // Armed means root is live this boot, and "root is live" is not a reason to leave a wrong helper
         // in place: the install is a shell command, and a boot with no root has one only once somebody has
         // started Shizuku - so the moment root is live is the moment this costs nothing. Waiting would
-        // leave the wrong copy for the next rerun to fail with, which is the very failure this reading
+        // leave the wrong copy for the plusplus rerun to fail with, which is the very failure this reading
         // exists to catch.
         //
         // It needs no other condition, which is not obvious: the key and the reboot are settled by the
@@ -343,7 +343,7 @@ internal object DfrFlow {
      * The state of a refusal, for the caller that can name one before it measures anything.
      *
      * Every field but [DfrState.helper] is written as the emptiest value there is, and none of them is ever
-     * read: [next] answers on the first line. They are empty rather than plausible on purpose - a later
+     * read: [plusplus] answers on the first line. They are empty rather than plausible on purpose - a later
      * step that looked at one would find "nothing measured" rather than a device that looks real.
      */
     fun refusalState(helper: DfrHelperAvailability): DfrState = DfrState(

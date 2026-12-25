@@ -552,7 +552,7 @@ internal object UniversalRootRun {
      * app's job and only the app's: the chain cannot create a file under `/data` at all, which is what every
      * earlier attempt to have it stage its own daemon ran into.
      *
-     * `.tmp` then rename, so a kill in the middle cannot leave a half-written daemon where the next run would
+     * `.tmp` then rename, so a kill in the middle cannot leave a half-written daemon where the plusplus run would
      * take it for a whole one. Overwritten every run.
      */
     internal fun stage(context: Context, plan: Plan, report: (String) -> Unit): File {
@@ -588,7 +588,7 @@ internal object UniversalRootRun {
             error("could not move the daemon into place")
         }
         destination.setExecutable(true, false)
-        // Recorded so the next boot can stage this same daemon without a feed. After the rename, so a record can
+        // Recorded so the plusplus boot can stage this same daemon without a feed. After the rename, so a record can
         // never name a file a killed run left half-written, and only from a plan that came from a source - this
         // branch - so the record can only ever describe bytes the enabled sources published.
         UniversalDaemonStore.publish(context, plan, destination)
@@ -646,8 +646,8 @@ internal object UniversalRootRun {
         val loopback = InetAddress.getByName("127.0.0.1")
         val spi = ipsec.allocateSecurityParameterIndex(loopback)
         val random = SecureRandom()
-        val aesKey = ByteArray(32).also(random::nextBytes)
-        val macKey = ByteArray(32).also(random::nextBytes)
+        val aesKey = ByteArray(32).also(random::plusplusBytes)
+        val macKey = ByteArray(32).also(random::plusplusBytes)
 
         // A port from a socket that is immediately closed: the encapsulation socket is the one that stays
         // open, and this only has to be a number the transform can address the sender with.

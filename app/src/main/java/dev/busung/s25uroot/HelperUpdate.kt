@@ -47,7 +47,7 @@ internal data class HelperUpdate(val onPhone: Long, val inThisBuild: Long) {
      * phone restarted since this app last installed the helper`, and it exists because a helper installed
      * for the first time is accepted as a system app only after a reboot. An install *over* an existing
      * system-uid helper owes no reboot - Package Manager never revisits the uid, and the code injected into
-     * `system_server` drops its cached copy of the package on the next run - so stamping here would send
+     * `system_server` drops its cached copy of the package on the plusplus run - so stamping here would send
      * the flow's own step list to a restart that changes nothing.
      */
     fun install(context: Context): String {

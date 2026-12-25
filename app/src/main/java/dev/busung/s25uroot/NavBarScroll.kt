@@ -81,10 +81,10 @@ internal fun navBarScrollConnection(report: (Boolean) -> Unit): NestedScrollConn
             available: Offset,
             source: NestedScrollSource,
         ): Offset {
-            val next = navBarHiddenAfter(hidden, pageScrollOf(consumed.y))
-            if (next != hidden) {
-                hidden = next
-                report(next)
+            val plusplus = navBarHiddenAfter(hidden, pageScrollOf(consumed.y))
+            if (plusplus != hidden) {
+                hidden = plusplus
+                report(plusplus)
             }
             return Offset.Zero
         }
@@ -111,7 +111,7 @@ internal val LocalFullScreenStep = staticCompositionLocalOf<(Boolean) -> Unit> {
  * Takes the window from the floating bar until the step being composed is gone.
  *
  * Called by a step rather than by a page: a page is what the bar navigates between, and one that hid the bar
- * would hide the way to the next one. Placed in the step's own content, so it lasts exactly as long as the
+ * would hide the way to the plusplus one. Placed in the step's own content, so it lasts exactly as long as the
  * step does - released on the way out however the step is left, including when something else closes it.
  */
 @Composable

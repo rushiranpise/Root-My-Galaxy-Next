@@ -74,7 +74,7 @@ class StagingSweepTest {
             )
             assertFalse(
                 "$shared carries the fork's own prefix, so it is ours to name and should be swept",
-                shared.startsWith("rmgnext-"),
+                shared.startsWith("rmgplusplus-"),
             )
         }
         // The socket is nobody's to rename: the payload's daemon creates it, under that name, on both
@@ -140,15 +140,15 @@ class StagingSweepTest {
     fun `everything a detector names as temp-root residue is in the list`() {
         val swept = StagedResidue.catalog.map { it.name }
 
-        assertTrue(swept.contains("rmgnext-helper"))
-        assertTrue(swept.contains("rmgnext-shizuku-payload"))
+        assertTrue(swept.contains("rmgplusplus-helper"))
+        assertTrue(swept.contains("rmgplusplus-shizuku-payload"))
         assertTrue(swept.contains("temp_su.sock"))
         assertTrue(swept.contains("ksud-s25u-kdp"))
-        assertTrue(swept.contains("rmgnext-ksud-helper"))
-        assertTrue(swept.contains("rmgnext-payload"))
-        assertTrue(swept.contains("rmgnext-shizuku-exploit.log"))
-        assertTrue(swept.contains("rmgnext-soft-reboot-keeper.sh"))
-        assertTrue(swept.contains(".rmgnext-soft-reboot-accepted"))
+        assertTrue(swept.contains("rmgplusplus-ksud-helper"))
+        assertTrue(swept.contains("rmgplusplus-payload"))
+        assertTrue(swept.contains("rmgplusplus-shizuku-exploit.log"))
+        assertTrue(swept.contains("rmgplusplus-soft-reboot-keeper.sh"))
+        assertTrue(swept.contains(".rmgplusplus-soft-reboot-accepted"))
         // The names this fork no longer writes are swept too, and that is deliberate: a device that ran
         // one of its earlier builds still has them, and the older app's names are the ones detectors
         // were reading when they reported this app.
@@ -380,7 +380,7 @@ class StagingSweepTest {
         assertEquals(
             listOf(DfrInstall.DAEMON_STAGE_PATH),
             StagingSweep.pathsIn(
-                "kept ${DfrInstall.DAEMON_STAGE_PATH}\nhad /data/local/tmp/rmgnext-payload\n",
+                "kept ${DfrInstall.DAEMON_STAGE_PATH}\nhad /data/local/tmp/rmgplusplus-payload\n",
                 StagingSweep.KEPT_PREFIX,
             ),
         )
@@ -392,7 +392,7 @@ class StagingSweepTest {
         // that has staged a run, so it has to read as the clear working - a "2 could not be deleted" line
         // on every cleanup would teach a person to ignore the line that means it.
         val outcome = SweepOutcome.Done(
-            found = listOf("/data/local/tmp/rmgnext-payload"),
+            found = listOf("/data/local/tmp/rmgplusplus-payload"),
             left = emptyList(),
             complaint = "",
             kept = listOf(DfrInstall.DAEMON_STAGE_PATH, DfrInstall.PAYLOAD_STAGED_DAEMON),

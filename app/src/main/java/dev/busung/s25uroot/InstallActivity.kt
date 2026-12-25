@@ -379,7 +379,7 @@ private fun InstallScreen(
     onRetry: () -> Unit,
     onSkipBootSettle: () -> Unit,
     onStop: () -> Unit,
-    /** Arms one retry for the next boot and reboots; reports whether the reboot was requested. */
+    /** Arms one retry for the plusplus boot and reboots; reports whether the reboot was requested. */
     onRebootAndRetry: suspend () -> Boolean,
     /**
      * The same answer for the universal root, which arms a run of *that* flow rather than the payload gate's.
@@ -398,7 +398,7 @@ private fun InstallScreen(
     val pageScrollState = rememberScrollState()
     val view = LocalView.current
     var showRetryChoice by remember { mutableStateOf(false) }
-    // For the bar's one answer that is not instantaneous: arming a retry for the next boot writes a preference
+    // For the bar's one answer that is not instantaneous: arming a retry for the plusplus boot writes a preference
     // and asks the system for a restart, so it is a suspend call rather than a tap handler.
     val scope = rememberCoroutineScope()
     // Whether a reboot was *asked for*, which is all the app can know: null while nothing has been
@@ -436,9 +436,9 @@ private fun InstallScreen(
         logScrollState.animateScrollTo(logScrollState.maxValue)
     }
     LaunchedEffect(installState.log) {
-        val next = follow.onNewLines()
-        follow = next
-        if (!next.following) return@LaunchedEffect
+        val plusplus = follow.onNewLines()
+        follow = plusplus
+        if (!plusplus.following) return@LaunchedEffect
         // After the frame that laid the new text out, which is when `maxValue` includes it.
         delay(40)
         logScrollState.scrollTo(logScrollState.maxValue)
@@ -716,7 +716,7 @@ private fun InstallScreen(
 
     // All three answers are named where they are offered, in the order they are offered, because what
     // separates them is what each one buys rather than how it feels: the restart puts everything this
-    // boot has done out of the way of the next attempt, the wait lets the state a failed attempt leaves
+    // boot has done out of the way of the plusplus attempt, the wait lets the state a failed attempt leaves
     // behind clear itself without one, and trying again at once buys only speed. The restart is first
     // because it is the best odds.
     //
@@ -1048,7 +1048,7 @@ private fun InstallerStatusCard(
             installState.failure?.let { failure -> FailureReport(failure) }
             // The one failure whose fix is a switch in this app: it is named here, beside the failure,
             // with the way to it - and only when it is this run's own protection that refused the write.
-            // The other fact that changes what comes next: something may still be running. Beside the
+            // The other fact that changes what comes plusplus: something may still be running. Beside the
             // failure rather than only in the log, because it is the reason the retry question below
             // keeps one answer instead of three.
             installState.failure?.inBootRetryBlocked?.let { block -> InBootRetryNotice(block) }

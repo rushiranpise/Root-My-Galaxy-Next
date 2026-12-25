@@ -157,7 +157,7 @@ class RunNotificationTest {
     @Test
     fun `a stop left over from another boot is dropped rather than kept`() {
         // The failure this guards against is the opposite of a missed stop: a request that waits until the
-        // next run in this process and stops that one instead.
+        // plusplus run in this process and stops that one instead.
         assertTrue(source("InstallViewModel.kt").contains("RunStopSignal.clear(app)"))
     }
 

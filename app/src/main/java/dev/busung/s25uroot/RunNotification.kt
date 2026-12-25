@@ -130,7 +130,7 @@ internal object RunNotification {
      * Says something in the notification's own place, without the progress bar.
      *
      * Used by the two actions: the run is at some stage, and what a person needs after tapping is that the tap
-     * was taken. The next phase posts the bar again, so the bar being absent for a moment says nothing wrong.
+     * was taken. The plusplus phase posts the bar again, so the bar being absent for a moment says nothing wrong.
      */
     fun note(context: Context, message: String, runId: String?, kind: RunKind) {
         ensureChannel(context)

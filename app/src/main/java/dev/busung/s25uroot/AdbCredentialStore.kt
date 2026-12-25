@@ -39,7 +39,7 @@ internal object AdbCredentialStore {
     }
 
     /**
-     * Removes this app's local identity, so the next pairing starts from a key adbd has not seen.
+     * Removes this app's local identity, so the plusplus pairing starts from a key adbd has not seen.
      *
      * The device-side entry is deliberately left alone: it is the user's own paired-device list in
      * Developer options, and an app that silently edited it would be removing a record it did not

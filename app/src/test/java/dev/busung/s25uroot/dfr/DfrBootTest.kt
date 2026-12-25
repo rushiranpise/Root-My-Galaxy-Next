@@ -222,7 +222,7 @@ class DfrBootTest {
     }
 
     @Test
-    fun `the stage file for the next boot is written back once root is live`() {
+    fun `the stage file for the plusplus boot is written back once root is live`() {
         val service = serviceSource()
         val afterRoot = service.indexOf("if (awaitRoot())")
         val staged = service.indexOf("DfrInstall.stageDaemon")
@@ -230,7 +230,7 @@ class DfrBootTest {
         assertTrue("the gate no longer writes the daemon stage file back", staged > 0)
         assertTrue(
             "the stage file is written before there is a root shell to write it with, and the daemon's " +
-                "late-load consumes it - so the next boot would start the helper and abort on a missing file",
+                "late-load consumes it - so the plusplus boot would start the helper and abort on a missing file",
             staged > afterRoot,
         )
     }
@@ -359,16 +359,16 @@ class DfrBootTest {
         ?: throw AssertionError("$relativeToApp was not found from ${File(".").absolutePath}")
 
     /**
-     * One declaration's own text: the function at [signature], up to the next thing declared beside it.
+     * One declaration's own text: the function at [signature], up to the plusplus thing declared beside it.
      *
      * Position assertions are what the rest of this file is made of, and they are only worth anything if the
      * text between them is the function: `indexOf` over the whole file happily finds a call in the wrong
      * function, which is exactly the mistake these guards exist to catch.
      *
-     * The boundary is the next declaration at the *same indentation* rather than the function's closing
+     * The boundary is the plusplus declaration at the *same indentation* rather than the function's closing
      * brace, and the reason is a shape several of these have: an expression-bodied one-liner has no braces of
-     * its own, and a search for its first `{` would run on into the next function and assert about the wrong
-     * code while looking like it passed. It is not simply "the next line that is not indented further"
+     * its own, and a search for its first `{` would run on into the plusplus function and assert about the wrong
+     * code while looking like it passed. It is not simply "the plusplus line that is not indented further"
      * either, because a signature wrapped over several lines ends with a line at the same indentation.
      */
     private fun declaration(source: String, signature: String): String {

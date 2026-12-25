@@ -115,7 +115,7 @@
     <string name="github_card_title">Explorar o Root My Galaxy</string>
     <string name="github_card_description">Ver o código-fonte e instruções de uso.</string>
     <string name="action_continue">Continuar mesmo assim</string>
-    <string name="action_next">Próximo</string>
+    <string name="action_plusplus">Próximo</string>
     <string name="advanced">Avançado</string>
     <string name="repo_profile_missing">O perfil de suporte %1$s não está mais disponível</string>
     <string name="select_device_title">Escolha um payload</string>

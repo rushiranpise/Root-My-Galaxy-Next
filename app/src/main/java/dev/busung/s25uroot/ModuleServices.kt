@@ -14,7 +14,7 @@ internal data class ModuleService(val moduleId: String, val processName: String)
  * The module services a Zygote restart has to wait for.
  *
  * These are the modules that install themselves *into* Zygote, which is what makes the ordering
- * matter: Zygisk Next provides the injection layer and LSPosed runs inside it, so creating a Zygote
+ * matter: Zygisk PlusPlus provides the injection layer and LSPosed runs inside it, so creating a Zygote
  * before their services are up produces a framework that comes back without them - and a restart
  * meant to load modules would quietly unload them instead.
  */

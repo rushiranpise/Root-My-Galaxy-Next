@@ -52,7 +52,7 @@ import java.util.concurrent.atomic.AtomicBoolean
  * ## What is on the screen, and what is in the log
  *
  * Four actions, and they are the four things that are worth doing from here: **Run**, which is the one that
- * costs the boot; **Open Manager**, which is the app that can act on the root this loaded; **Open RMG-NEXT**,
+ * costs the boot; **Open Manager**, which is the app that can act on the root this loaded; **Open RMG-PlusPlus**,
  * which owns the boot settings; and **Soft reboot**, which is the userspace restart a loaded KernelSU needs
  * before it does anything. Everything else this screen used to say - the process identity, the hook and
  * daemon readings, the manager table, the setting behind the launch - is read into the log instead and stays
@@ -298,7 +298,7 @@ class Stage2Activity : Activity() {
                 val success = result == 0
                 runOnUiThread { progress.visibility = View.GONE }
                 // The verdict goes to the log and the screen goes back to being a reading of the phone: what
-                // the state word says after a run is the fact that decides the next press - rooted, or spent -
+                // the state word says after a run is the fact that decides the plusplus press - rooted, or spent -
                 // and a line about the run itself would overwrite that with news that is already in the log.
                 append(
                     if (success) {
@@ -559,7 +559,7 @@ class Stage2Activity : Activity() {
      *
      * Both halves are on the line, because either one alone is misleading: the vault's own three bytes say
      * what the phone will do at download mode right now, and whether the fix is armed says whether this
-     * helper will keep it that way after the next reboot. A phone with `Odin allowed` and the fix off is a
+     * helper will keep it that way after the plusplus reboot. A phone with `Odin allowed` and the fix off is a
      * phone that will lose it; a phone with the fix on and `Odin locked` is one where the write is being
      * refused, and the reason is in the byte readings.
      */
@@ -655,7 +655,7 @@ class Stage2Activity : Activity() {
      * Adds a line, and follows the run only when the log was already at its end.
      *
      * Following unconditionally is the other half of what made this pane look broken: the exploit prints for
-     * minutes, and a person who scrolled back to read an earlier line was dragged to the bottom by the next
+     * minutes, and a person who scrolled back to read an earlier line was dragged to the bottom by the plusplus
      * one. At the end, follow; anywhere else, leave the reading where it was put.
      */
     private fun append(text: String) {
@@ -669,7 +669,7 @@ class Stage2Activity : Activity() {
 
     private fun copyLog() {
         val clipboard = getSystemService(ClipboardManager::class.java) ?: return
-        clipboard.setPrimaryClip(ClipData.newPlainText("RMG-NEXT helper log", logView.text))
+        clipboard.setPrimaryClip(ClipData.newPlainText("RMG-PlusPlus helper log", logView.text))
     }
 
     // ------------------------------------------------------------------------------- the view itself
@@ -680,7 +680,7 @@ class Stage2Activity : Activity() {
             setPadding(dip(20), dip(20), dip(20), dip(28))
             setBackgroundColor(palette.surface)
         }
-        column.addView(text("RMG-NEXT Helper", 32f, palette.onSurface, Typeface.DEFAULT))
+        column.addView(text("RMG-PlusPlus Helper", 32f, palette.onSurface, Typeface.DEFAULT))
 
         stateView = pill("Ready")
         summaryView = text("", 13f, palette.onSurfaceVariant, Typeface.DEFAULT, 10)
@@ -719,13 +719,13 @@ class Stage2Activity : Activity() {
         openManagerButton = answer("Open Manager", loud = false).apply {
             setOnClickListener { openManager() }
         }
-        openAppButton = answer("Open RMG-NEXT", loud = false).apply {
+        openAppButton = answer("Open RMG-PlusPlus", loud = false).apply {
             setOnClickListener { openTheApp() }
         }
         softRebootButton = answer("Soft reboot", loud = false).apply {
             setOnClickListener { softReboot() }
         }
-        column.addView(card(sectionLabel("Next"), openManagerButton, openAppButton, softRebootButton))
+        column.addView(card(sectionLabel("PlusPlus"), openManagerButton, openAppButton, softRebootButton))
 
         column.addView(logCard())
 
@@ -839,7 +839,7 @@ class Stage2Activity : Activity() {
     private fun openTheApp() {
         val launch = packageManager.getLaunchIntentForPackage(MAIN_PACKAGE)
         if (launch == null) {
-            summaryView.text = "RMG-NEXT is not installed under $MAIN_PACKAGE"
+            summaryView.text = "RMG-PlusPlus is not installed under $MAIN_PACKAGE"
             summaryView.setTextColor(palette.error)
             return
         }
@@ -1010,7 +1010,7 @@ class Stage2Activity : Activity() {
          * app that answers them - so the name is held to the app's own build file by
          * `StageTwoIdentityTest`, which reads both.
          */
-        const val MAIN_PACKAGE = "dev.rushiranpise.rmgnext"
+        const val MAIN_PACKAGE = "dev.rushiranpise.rmgplusplus"
 
         /** Enough for the hop and the first report; the run itself is not time-limited after that. */
         const val CONTROLLER_TIMEOUT_MS = 30_000L
@@ -1180,7 +1180,7 @@ private class Palette(private val activity: Activity, private val tint: Map<Stri
  * This screen scrolls and so does the log inside it, and a plain `ScrollView` in that position loses every
  * gesture to the page: a parent intercepts a drag once it passes its own slop, whatever the child was about
  * to do with it, and the pane that came out of that drew a scrollbar and could not be moved. Disallowing the
- * parent for the length of the gesture is the whole of the fix; the framework resets the flag on the next
+ * parent for the length of the gesture is the whole of the fix; the framework resets the flag on the plusplus
  * `ACTION_DOWN`, so nothing has to be handed back.
  *
  * A nested-scrolling `NestedScrollView` would settle the same argument by protocol, and the page here is a

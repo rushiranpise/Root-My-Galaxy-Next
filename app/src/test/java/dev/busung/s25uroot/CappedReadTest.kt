@@ -37,7 +37,7 @@ class CappedReadTest {
 
     @Test
     fun `a listing is not held to one release's ceiling`() {
-        // Ten releases of KernelSU-Next measured 2.1 MB - every entry carries its changelog - and thirty
+        // Ten releases of KernelSU-PlusPlus measured 2.1 MB - every entry carries its changelog - and thirty
         // of KernelSU measured 5.2 MB. The listing ceiling has to leave room for the page it asks for,
         // which is why the two ceilings are separate and why this ratio is asserted rather than assumed.
         assertTrue(MAX_LISTING_BYTES >= MAX_RELEASE_BYTES * 5)

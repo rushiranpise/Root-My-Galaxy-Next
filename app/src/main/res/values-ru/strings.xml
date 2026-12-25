@@ -117,7 +117,7 @@
     <string name="github_card_title">О проекте Root My Galaxy</string>
     <string name="github_card_description">Просмотреть исходный код и инструкции по использованию.</string>
     <string name="action_continue">Всё равно продолжить</string>
-    <string name="action_next">Далее</string>
+    <string name="action_plusplus">Далее</string>
     <string name="advanced">Дополнительно</string>
     <string name="shizuku_mode">Использовать Shizuku</string>
     <string name="shizuku_mode_description">Использовать Shizuku для запуска payload. Это может повысить надёжность.</string>

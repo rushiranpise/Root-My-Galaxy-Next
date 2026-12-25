@@ -105,12 +105,12 @@ class DfrBuildEvidenceTest {
         )
         assertTrue(
             "the app log no longer records which step the readings came to",
-            ui.contains("-> \${DfrFlow.next(state)}"),
+            ui.contains("-> \${DfrFlow.plusplus(state)}"),
         )
     }
 
     /**
-     * The build reading's own lines, up to whatever the panel holds next to it - which ranges over the
+     * The build reading's own lines, up to whatever the panel holds plusplus to it - which ranges over the
      * whole panel in [DfrPanelTest], and is deliberately not this test's business.
      */
     private fun buildLines() = between(

@@ -100,7 +100,7 @@ class DfrDaemonPathTest {
 
     @Test
     fun `a copy that is not the payload's own is named and refused, not staged`() {
-        // The failure this is written from: /data/adb/ksud held a vanilla KernelSU-Next 3.4.0 daemon of
+        // The failure this is written from: /data/adb/ksud held a vanilla KernelSU-PlusPlus 3.4.0 daemon of
         // 5,518,544 bytes while the payload's own was 6,407,096, both answering a 3.4.0-family version, and
         // staging the first one ended the run in a kernel panic. So a candidate that is merely present has
         // to be *said* before the run - or the only report of it is a kernel that does not come back.
@@ -149,7 +149,7 @@ class DfrDaemonPathTest {
 
     @Test
     fun `the stage two no longer takes a daemon out of an installed manager`() {
-        // The measurement that put this rule here: a KernelSU-Next 3.4.0 kernel, and a daemon staged
+        // The measurement that put this rule here: a KernelSU-PlusPlus 3.4.0 kernel, and a daemon staged
         // byte-for-byte from me.weishu.kernelsu's bundle. Reading a manager's own libksud.so is how that
         // happened, so the read is gone and the list it used is kept only to name what was refused.
         val source = stageTwoSource()
@@ -235,7 +235,7 @@ class DfrDaemonPathTest {
     fun `the stage two stages the app's copy or nothing, and never the installed daemon`() {
         // The helper's half, and the half that runs first on a phone with no root: it used to read the
         // installed daemon as its first source and to keep whatever was already at the path the exploit
-        // execs. Both are how a KernelSU-Next daemon the *installed manager* had written got handed to a
+        // execs. Both are how a KernelSU-PlusPlus daemon the *installed manager* had written got handed to a
         // run whose payload was another project's build - and the kernel panicked, six boots in one morning.
         val source = stageTwoSource()
         assertTrue("the helper no longer reads the app's own copy", source.contains("File(STAGED_BY_THE_APP)"))
@@ -333,8 +333,8 @@ class DfrDaemonPathTest {
     @Test
     fun `the shellcode passes the daemon no argument its cli does not declare`() {
         // The failure this pins, measured on the device: the shellcode exec'd
-        //   late-load --package-name me.weishu.kernelsu --stage-from /data/system/rmgnext-ksud
-        // against a ReSukiSU/Next daemon, which answered
+        //   late-load --package-name me.weishu.kernelsu --stage-from /data/system/rmgplusplus-ksud
+        // against a ReSukiSU/PlusPlus daemon, which answered
         //   error: unexpected argument '--stage-from' found
         // and exited at argument parsing, before loading anything - while the exploit still reported
         // "Done. Check KSU Manager.", because its success marker only says the daemon was exec'd.

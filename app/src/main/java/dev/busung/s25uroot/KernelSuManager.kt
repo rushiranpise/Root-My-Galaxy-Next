@@ -46,7 +46,7 @@ internal data class ManagerIdentity(
  *
  * It does not for the manager a flavour publishes: its label is the flavour's own name, which the row
  * above the version already carries, so printing it under the title would be the version's duplication
- * moved to a different word. It does for a manager that does not publish this name - KernelSU-Next's
+ * moved to a different word. It does for a manager that does not publish this name - KernelSU-PlusPlus's
  * spoofed build rewrites its package to three random words per release, and its label is then the only
  * thing on the phone that identifies it.
  *
@@ -77,7 +77,7 @@ internal fun managerRowValue(installed: InstalledManager?): String = installed?.
  * than guessed: a package that carries a KernelSU daemon is still a manager worth offering, and
  * attributing it to the wrong project would put it in the wrong flavour's row.
  *
- * Pure, because the case this exists for is the odd one. KernelSU-Next's spoofed manager build
+ * Pure, because the case this exists for is the odd one. KernelSU-PlusPlus's spoofed manager build
  * rewrites its package to three random words every time it is built, so that name can never be a
  * constant in this app and the label is what is left.
  */
@@ -89,7 +89,7 @@ internal fun identifyManager(packageName: String, label: String): ManagerIdentit
 
     val words = label.lowercase().replace('-', ' ').replace('_', ' ')
     return when {
-        "next" in words -> ManagerIdentity(KernelSuFlavor.KernelSuNext, spoofed = true)
+        "plusplus" in words -> ManagerIdentity(KernelSuFlavor.KernelSuPlusPlus, spoofed = true)
         // Ahead of the KernelSU test because the two share a substring: `resukisu` contains `su`, and
         // reading this project's manager as KernelSU's would put it in the wrong row.
         "resukisu" in words || "re suki su" in words ->
@@ -321,7 +321,7 @@ internal object KernelSuManager {
         return runCatching {
             managerVersionsInReleases(downloadText(releasesApiUrl(flavor), MAX_LISTING_BYTES))
         }.onFailure { error ->
-            // The screen already says this; the tab says it next to everything else that was happening,
+            // The screen already says this; the tab says it plusplus to everything else that was happening,
             // which is what makes a rate limit look like a rate limit rather than a broken project.
             AppLog.warn(
                 AppLogTags.KERNEL_SU,
@@ -430,7 +430,7 @@ internal object KernelSuManager {
      * where `connect()` throws `NetworkOnMainThreadException` instead of connecting. The consequence
      * was not a crash or an error screen but a specific, plausible-looking sentence: naming 3.4.0, a
      * release that was published and reachable the whole time, produced "could not read the
-     * KernelSU-Next 3.4.0 release" and sent the user to the releases page. The versions that always
+     * KernelSU-PlusPlus 3.4.0 release" and sent the user to the releases page. The versions that always
      * worked were the ones whose asset name this app already knows, because those never ask at all -
      * so the failure looked like it was about the version named rather than about where it was read
      * from, and the listing beside it (which does run on `Dispatchers.IO`) showed that version in the
@@ -502,7 +502,7 @@ internal const val MAX_RELEASE_BYTES = 1024 * 1024
  * How much of a *listing* this app will read, which is not one release's worth.
  *
  * Every entry in a listing carries its changelog, so ten releases of these two projects measured
- * 0.7 MB (KernelSU) and 2.1 MB (KernelSU-Next), and thirty measured 5.2 MB. Reading them under the
+ * 0.7 MB (KernelSU) and 2.1 MB (KernelSU-PlusPlus), and thirty measured 5.2 MB. Reading them under the
  * single-release ceiling refused both projects at once, which is exactly how it reached the screen: two
  * flavours that could not be read, and no way for the screen to tell that the app had refused its own
  * answer.

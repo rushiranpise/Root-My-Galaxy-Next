@@ -43,7 +43,7 @@
         tools:ignore="ProtectedPermissions" />
 
     <!--
-        KernelSU-Next's spoofed manager build rewrites its package to three random words, so no name
+        KernelSU-PlusPlus's spoofed manager build rewrites its package to three random words, so no name
         in this list can cover it and the app has to look for one by what it carries instead. Needs
         this app to see packages it has not asked about by name; it is a sideloaded root tool, so
         nothing here is subject to a store's policy on it.
@@ -53,11 +53,11 @@
     <queries>
         <package android:name="me.weishu.kernelsu" />
         <!--
-            KernelSU-Next's manager. The spoofed build of it renames its package to three random
+            KernelSU-PlusPlus's manager. The spoofed build of it renames its package to three random
             words, so a fixed list cannot cover that one - see KernelSuManager, which finds it by the
             daemon it carries instead.
         -->
-        <package android:name="com.rifsxd.ksunext" />
+        <package android:name="com.rifsxd.ksuplusplus" />
         <!--
             ReSukiSU's manager, which publishes this one name and does not rewrite it per build. It is
             still validated inside the kernel by its signature, so a repacked copy is a separate

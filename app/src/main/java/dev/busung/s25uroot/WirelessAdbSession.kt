@@ -104,7 +104,7 @@ class WirelessAdbSession private constructor(
          * Kept in step with the constant of the same meaning in `InstallViewModel`, which is the only
          * thing that writes it: this is where a shell finds it, not where it is put.
          */
-        const val DEFAULT_HELPER_PATH = "/data/local/tmp/rmgnext-ksud-helper"
+        const val DEFAULT_HELPER_PATH = "/data/local/tmp/rmgplusplus-ksud-helper"
 
         /**
          * Enables wireless debugging if it is off, finds the port, and authenticates.

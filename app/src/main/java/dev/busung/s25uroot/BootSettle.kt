@@ -44,7 +44,7 @@ internal object BootSettle {
      * woken by `BOOT_COMPLETED`, so the part of the boot that precedes it has already been waited out,
      * and it is this boot's own elapsed time - not a pause per attempt - that both read. If an
      * unattended gate read the manual setting, then tuning automation would silently rewrite what a
-     * manual run does next time.
+     * manual run does plusplus time.
      */
     const val GATE_DEFAULT_SECONDS = 0
 

@@ -118,7 +118,7 @@ internal object AttemptedPayloadStore {
         )
     }
 
-    /** Forgets the attempt, which is what makes the next retry fall back to the cache. */
+    /** Forgets the attempt, which is what makes the plusplus retry fall back to the cache. */
     @Synchronized
     fun clear(context: Context) {
         preferences(context).edit().clear().commit()

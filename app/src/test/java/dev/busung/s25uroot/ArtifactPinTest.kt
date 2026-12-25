@@ -13,7 +13,7 @@ import org.junit.Test
  * screen the app shows says "Support check failed" about a source that is perfectly reachable. That is
  * what this fork's own default source did - its feed is the upstream catalog with a different owner, so
  * every artifact URL in it names the upstream repository - and nothing but a test on the rule keeps it
- * from happening again the next time a feed is copied.
+ * from happening again the plusplus time a feed is copied.
  */
 class ArtifactPinTest {
     private val source = PayloadSource(PayloadSource.DEFAULT_REPOSITORY, PayloadSource.DEFAULT_BRANCH)

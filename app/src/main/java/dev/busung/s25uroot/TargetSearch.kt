@@ -30,7 +30,7 @@ internal fun visibleTargets(
  *
  * Every field a row shows is searched, plus the flavour, because the sheet's text is the only account
  * of a target at a glance: a model, a kernel release, the source it came from and the KernelSU it
- * stages are all things someone arrives holding - "S928B", "6.1.99", "next", "3.4.0" - and none of
+ * stages are all things someone arrives holding - "S928B", "6.1.99", "plusplus", "3.4.0" - and none of
  * them is the profile's name.
  *
  * The declared KernelSU version is searched as a field rather than left to the display name, which

@@ -7,7 +7,7 @@ import android.content.Context
  *
  * A pipe in this exploit is not a small one: the race is built on a pipe buffer whose pages are
  * charged to the user's budget (`fs.pipe-user-pages-soft` and `-hard`), and the budget is per boot
- * rather than per process. An attempt that spends it leaves the next attempt unable to allocate at
+ * rather than per process. An attempt that spends it leaves the plusplus attempt unable to allocate at
  * all, which the payload reports as a kernel refusal on the sizing call and which the app, until now,
  * reported as a generic exploit failure. Every later attempt in that boot fails the same way, so the
  * symptom is a phone that "stopped working" after the first failure rather than a run that failed
@@ -71,7 +71,7 @@ internal object PipeBudget {
      * Whether a payload has already told this app that the boot's budget is gone.
      *
      * Recorded per boot rather than per run because that is what the budget is, and because it is what
-     * lets the next run refuse before it stages anything: an attempt in a boot whose budget is spent
+     * lets the plusplus run refuse before it stages anything: an attempt in a boot whose budget is spent
      * cannot succeed, so it should not be started. Keyed to the boot token rather than to a flag that
      * is cleared somewhere, so a restart ends it without anything having to remember to clear it.
      */

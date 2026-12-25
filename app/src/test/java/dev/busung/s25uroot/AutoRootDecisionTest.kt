@@ -185,7 +185,7 @@ class AutoRootDecisionTest {
         )
         assertTrue(
             "the skip no longer takes back the request this boot is honouring, so a skipped retry comes " +
-                "back at the next restart",
+                "back at the plusplus restart",
             receiver.contains("skipTakesBackRetry(AppPreferences.retryArmedInBoot(context), bootToken)") &&
                 receiver.contains("AppPreferences.setRetryAfterReboot(context, null)"),
         )
@@ -194,7 +194,7 @@ class AutoRootDecisionTest {
     @Test
     fun `a skip takes back the retry this boot ran, never one armed while it ran`() {
         // The pending case: armed in a boot that is over, so this boot is honouring it and skipping means
-        // giving it up - otherwise it survives and the next restart runs it again.
+        // giving it up - otherwise it survives and the plusplus restart runs it again.
         assertTrue(
             "a pending retry survives the skip",
             skipTakesBackRetry(armedForBoot = LAST_BOOT, bootToken = THIS_BOOT),
@@ -203,7 +203,7 @@ class AutoRootDecisionTest {
         // how the flag waits. Clearing that would take back something just requested, under a button that
         // says it is skipping the run in front of them.
         assertFalse(
-            "a retry armed for the next boot is taken back by a skip of this one",
+            "a retry armed for the plusplus boot is taken back by a skip of this one",
             skipTakesBackRetry(armedForBoot = THIS_BOOT, bootToken = THIS_BOOT),
         )
         assertFalse("nothing armed is nothing to take back", skipTakesBackRetry(null, THIS_BOOT))

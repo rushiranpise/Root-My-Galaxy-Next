@@ -163,7 +163,7 @@ class RunKindTest {
         assertEquals("CVE-2026-43499", RunKind.Payload.flowName)
         assertEquals("DirtyFrag (CVE-2026-43284)", RunKind.Universal.flowName)
 
-        // Distinct, which is the point of naming them at all: the two flows' runs look identical on the next
+        // Distinct, which is the point of naming them at all: the two flows' runs look identical on the plusplus
         // screen - four steps, one bar - and "which one was this" is the question the record has to answer.
         assertNotEquals(
             "the two flows share a name, so a record cannot say which root it was",

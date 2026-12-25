@@ -105,7 +105,7 @@ class StageTwoIdentityTest {
         // and pointed at the package of the flavour this run loads rather than at whichever one answers.
         val activity = stageTwoActivity()
         assertTrue(
-            "the helper's manager reading has no action under it, so the one app a person needs next on " +
+            "the helper's manager reading has no action under it, so the one app a person needs plusplus on " +
                 "that screen is still only reachable from the launcher",
             activity.contains("openManagerButton"),
         )
@@ -264,7 +264,7 @@ class StageTwoIdentityTest {
     fun `the window the app sends is the window the helper paints`() {
         // The helper's own theme is the platform's DeviceDefault - the OEM's palette, and `colorAccent` is
         // not this app's `primary` - so a helper that resolved everything from its theme was a different
-        // app's screen next to this one. What fixes that is the app handing over the values it is drawing
+        // app's screen plusplus to this one. What fixes that is the app handing over the values it is drawing
         // with, which makes an extra spelled differently on the two sides silent: the helper would fall
         // back to its theme and simply look wrong again, with nothing failing.
         assertEquals(

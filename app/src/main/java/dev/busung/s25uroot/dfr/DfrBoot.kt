@@ -123,7 +123,7 @@ internal fun dfrBootDecision(
  * Whether a decision means the helper is about to be started.
  *
  * Written out rather than written as `== Reroot` at the call site, because the service has three things to
- * do about a decision - nothing, report it, or run - and which of the three this is belongs next to the
+ * do about a decision - nothing, report it, or run - and which of the three this is belongs plusplus to the
  * reasons rather than in the code that reacts to them.
  */
 internal fun DfrBootDecision.startsTheHelper(): Boolean = this == DfrBootDecision.Reroot

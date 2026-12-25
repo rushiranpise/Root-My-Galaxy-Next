@@ -9,7 +9,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 private const val BOOT = "0f2a4c6e-1b2d-4f6a-8c0e-2d4f6a8c0e2d"
-private const val REPORT = "/data/user/0/dev.rushiranpise.rmgnext/files/framework-restart-report"
+private const val REPORT = "/data/user/0/dev.rushiranpise.rmgplusplus/files/framework-restart-report"
 
 class ZygoteRestartReportTest {
 
@@ -82,7 +82,7 @@ class ZygoteRestartReportTest {
         assertTrue(script.contains("rmg_mapped=unreadable"))
         assertTrue(script.contains("rmg_mapped=none"))
         // What is looked for is module code in the framework, not one module's library: which module
-        // injects is the device's business, and a name pinned here would be wrong on the next one.
+        // injects is the device's business, and a name pinned here would be wrong on the plusplus one.
         assertTrue(script.contains("'/data/adb/modules(_update)?/[^ ]*/zygisk/'"))
         // And a framework whose process was gone while its maps were being read is unreadable too: an
         // absent process is not an absent module.
@@ -250,4 +250,4 @@ class ZygoteRestartReportTest {
 }
 
 /** The launcher's acknowledgement path, which this file's script checks use for their own reasons. */
-private const val REPORT_PATH_FOR_ACCEPTED = "/data/local/tmp/.rmgnext-restart-zygote-accepted"
+private const val REPORT_PATH_FOR_ACCEPTED = "/data/local/tmp/.rmgplusplus-restart-zygote-accepted"

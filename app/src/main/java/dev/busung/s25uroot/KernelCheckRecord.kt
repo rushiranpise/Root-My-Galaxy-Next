@@ -10,7 +10,7 @@ import android.content.SharedPreferences
  * but the usual restart is the one that takes the app with it. A kernel that panics because the trigger
  * damaged it does not stop our process politely and let us write down what happened: the machine goes down,
  * and this app is one of the things that stops existing. So the observation has to be made *afterwards*, from
- * the next launch, which means the fact that a check was in flight has to be on disk before it starts.
+ * the plusplus launch, which means the fact that a check was in flight has to be on disk before it starts.
  *
  * That is the same shape as [AttemptedPayloadStore] and for the same reason - write the intent before the
  * dangerous part, because a record written on the way out is a record of the attempts that did not need one -
@@ -27,7 +27,7 @@ internal object KernelCheckRecord {
     private const val STARTED_AT = "started_at"
     private const val ATTEMPTS = "attempts"
 
-    /** A check that was left unfinished, as the next launch finds it. */
+    /** A check that was left unfinished, as the plusplus launch finds it. */
     data class Pending(
         /** The boot the check was running in, or null when the kernel's token could not be read. */
         val bootToken: String?,
@@ -52,7 +52,7 @@ internal object KernelCheckRecord {
             .commit()
     }
 
-    /** Forgets the check, which is what makes the next launch see nothing unfinished. */
+    /** Forgets the check, which is what makes the plusplus launch see nothing unfinished. */
     @Synchronized
     fun finish(context: Context) {
         preferences(context).edit().clear().commit()

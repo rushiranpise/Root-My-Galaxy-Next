@@ -169,7 +169,7 @@ internal enum class RegistrationOutcome {
      *
      * Kept apart from [Registered] because it is the one outcome that must never be reported as a
      * success: a registration that landed wrongly is a manager the kernel will still refuse, and the
-     * next attempt would find the same thing.
+     * plusplus attempt would find the same thing.
      */
     NotHeld,
 }

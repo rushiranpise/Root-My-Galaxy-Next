@@ -57,17 +57,17 @@ class ReadinessTest {
             listOf(
                 InstalledManager("me.weishu.kernelsu", "KernelSU", "3.3.0", KernelSuFlavor.KernelSu, false),
                 InstalledManager(
-                    "com.rifsxd.ksunext",
-                    "KernelSU-Next",
+                    "com.rifsxd.ksuplusplus",
+                    "KernelSU-PlusPlus",
                     "3.3.0",
-                    KernelSuFlavor.KernelSuNext,
+                    KernelSuFlavor.KernelSuPlusPlus,
                     false,
                 ),
             ),
         )
 
         assertTrue(presence.installed(KernelSuFlavor.KernelSu))
-        assertTrue(presence.installed(KernelSuFlavor.KernelSuNext))
+        assertTrue(presence.installed(KernelSuFlavor.KernelSuPlusPlus))
     }
 
     @Test
@@ -108,7 +108,7 @@ class ReadinessTest {
 
         assertTrue(presence.installed(KernelSuFlavor.ReSukiSU))
         assertFalse(presence.installed(KernelSuFlavor.KernelSu))
-        assertFalse(presence.installed(KernelSuFlavor.KernelSuNext))
+        assertFalse(presence.installed(KernelSuFlavor.KernelSuPlusPlus))
     }
 
     @Test
@@ -129,12 +129,12 @@ class ReadinessTest {
         )
 
         assertTrue(presence.installed(KernelSuFlavor.KernelSu))
-        assertFalse(presence.installed(KernelSuFlavor.KernelSuNext))
+        assertFalse(presence.installed(KernelSuFlavor.KernelSuPlusPlus))
     }
 
     @Test
     fun `a manager whose package and label say neither flavour is filed under neither`() {
-        // KernelSU-Next's spoofed manager build rewrites its package to three random words, so an
+        // KernelSU-PlusPlus's spoofed manager build rewrites its package to three random words, so an
         // unnameable one is a real state rather than a parse failure - and attributing it to a project
         // would put it in the wrong row.
         val presence = ManagerPresence.of(
@@ -142,12 +142,12 @@ class ReadinessTest {
         )
 
         assertFalse(presence.installed(KernelSuFlavor.KernelSu))
-        assertFalse(presence.installed(KernelSuFlavor.KernelSuNext))
+        assertFalse(presence.installed(KernelSuFlavor.KernelSuPlusPlus))
     }
 
     @Test
     fun `nothing installed reads as neither installed`() {
         assertFalse(ManagerPresence.of(emptyList()).installed(KernelSuFlavor.KernelSu))
-        assertFalse(ManagerPresence().installed(KernelSuFlavor.KernelSuNext))
+        assertFalse(ManagerPresence().installed(KernelSuFlavor.KernelSuPlusPlus))
     }
 }

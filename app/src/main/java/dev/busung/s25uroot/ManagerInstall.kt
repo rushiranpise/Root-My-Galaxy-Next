@@ -119,7 +119,7 @@ internal fun managerOutcomeLine(outcome: ManagerInstallOutcome, versionUnread: S
  * one decision rather than two: the payload's own KernelSU when the resolved entry declares one, a version
  * the user named over that, and the flavour's own release when nothing says. The APK comes from the release
  * the same lookup resolves, so a version whose file name carries a build number the version does not
- * (`KernelSU_Next_v3.4.0_33294-release.apk`) is downloaded by asking for the release rather than by
+ * (`KernelSU_PlusPlus_v3.4.0_33294-release.apk`) is downloaded by asking for the release rather than by
  * guessing a name.
  *
  * ## Every transport, and what each one costs
@@ -163,7 +163,7 @@ internal object ManagerInstall {
      * named from here in [StagedResidue], because the install that reads it and the list that reports it
      * must not be able to disagree.
      */
-    const val SHELL_APK_PATH = "/data/local/tmp/rmgnext-manager.apk"
+    const val SHELL_APK_PATH = "/data/local/tmp/rmgplusplus-manager.apk"
 
     /** The APK this app downloaded for one release, whether or not it still exists. */
     fun apkFor(context: Context, flavor: KernelSuFlavor, version: String): File =
@@ -389,7 +389,7 @@ internal object ManagerInstall {
                     connectTimeout = 15_000
                     readTimeout = 60_000
                     instanceFollowRedirects = true
-                    setRequestProperty("User-Agent", "RootMyGalaxyNext/${BuildConfig.VERSION_NAME}")
+                    setRequestProperty("User-Agent", "RootMyGalaxyPlusPlus/${BuildConfig.VERSION_NAME}")
                     connect()
                     require(responseCode == HttpURLConnection.HTTP_OK) { "HTTP $responseCode" }
                 }
@@ -475,7 +475,7 @@ internal object ManagerInstall {
      *
      * Null on any failure, and the failures are expected rather than exceptional on a phone whose wireless
      * debugging was turned off since it was paired. Every one of them is logged by [WirelessAdbSession]
-     * itself, and the caller's next route is the installer - which always works - so there is nothing here
+     * itself, and the caller's plusplus route is the installer - which always works - so there is nothing here
      * to report twice.
      */
     private fun pushOverWirelessAdb(context: Context, apk: File): String? = runCatching {

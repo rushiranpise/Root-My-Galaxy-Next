@@ -17,7 +17,7 @@ import dev.busung.s25uroot.BuildConfig
  * The app reaches it through its own root shell, with **this app's installed APK as the classpath** -
  * the ported classes are compiled into it, so nothing is staged to the device first. `--check` is also
  * asked through Shizuku's plain shell, because what it answers decides what a phone with no root can do
- * next - see [DfrInstall.checkInjected]. Manual example:
+ * plusplus - see [DfrInstall.checkInjected]. Manual example:
  *   su -c 'CLASSPATH=<this app's base.apk> app_process /system/bin \
  *     --nice-name=rmg_inject dev.busung.s25uroot.dfr.InjectMain \
  *     --apk /sdcard/Download/picked.apk [--xml /data/system/packages.xml] \
@@ -44,7 +44,7 @@ object InjectMain {
         var keyHexArg = ""
         var xml = PackagesXml.PACKAGES_XML
         // Read from the build rather than typed: an install id spelled out in a source file still
-        // compiles after the next rename and then points at an app that is not installed. See
+        // compiles after the plusplus rename and then points at an app that is not installed. See
         // InstallIdentityTest, which holds every Kotlin file to this.
         var pkg = BuildConfig.APPLICATION_ID
         var targets = listOf("android.uid.system")
@@ -111,7 +111,7 @@ object InjectMain {
                 PackagesXml.uninstallDirect(xml, keyHex, targets, log)
                 val rc = Runtime.getRuntime().exec(arrayOf("/system/bin/restorecon", xml)).waitFor()
                 log.appendLine("[*] restorecon rc=$rc")
-                // Removal takes effect on the next framework start
+                // Removal takes effect on the plusplus framework start
                 // (PMS re-reads packages.xml), like the inject path - but only when a removal actually
                 // happened. A file that was already clean needs no restart, and this line is the last
                 // thing the user reads before deciding whether to restart the phone.
@@ -134,7 +134,7 @@ object InjectMain {
                 // This is the last line a user reads at the end of an inject, so it names this project's
                 // helper rather than the one this was ported from: the APK to install after the reboot is
                 // the one the app carries in its assets.
-                log.appendLine("[+] DONE. next: reboot, THEN install the RMG-NEXT helper APK")
+                log.appendLine("[+] DONE. plusplus: reboot, THEN install the RMG-PlusPlus helper APK")
             }
             System.out.println(log.toString())
         } catch (e: Exception) {

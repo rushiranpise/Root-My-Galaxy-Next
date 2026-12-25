@@ -10,7 +10,7 @@ import java.io.File
  * kernel still holds, attempt after attempt, and the number it wins is the same for the whole boot - so
  * a run that is handed it skips the lottery outright. The payload prints the number on its
  * `slide-kaslr-ok` line, the app reads it back out of the log, and this is where it goes: a number has to
- * survive from one run to the next, and the only thing running in both is the app.
+ * survive from one run to the plusplus, and the only thing running in both is the app.
  *
  * ## Why it is keyed by the boot token, and why that is not enough
  *
@@ -32,7 +32,7 @@ internal object P0Cache {
      * The preferences file, named here and nowhere else.
      *
      * A file of its own rather than a key in the app's settings, because it is not a setting: it is what
-     * a run on this boot produced, it is replaced by the next run that wins the stage, and the one action
+     * a run on this boot produced, it is replaced by the plusplus run that wins the stage, and the one action
      * that clears it clears the whole thing.
      */
     internal const val PREFERENCES = "p0_cache"

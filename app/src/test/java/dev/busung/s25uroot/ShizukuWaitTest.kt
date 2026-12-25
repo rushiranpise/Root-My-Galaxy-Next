@@ -179,8 +179,8 @@ class ShizukuWaitTest {
 /** A cached descriptor, with nothing in it that a policy could have chosen. */
 private fun payload() = CachedPayload(
     id = knownGoodId("a".repeat(64), "b".repeat(64), "c".repeat(64)),
-    profileId = "pa3q-kernelsu-next-6.6.98",
-    displayName = "Galaxy S25 kernel 6.6.98 (KernelSU-Next)",
+    profileId = "pa3q-kernelsu-plusplus-6.6.98",
+    displayName = "Galaxy S25 kernel 6.6.98 (KernelSU-PlusPlus)",
     models = listOf("SM-S938U1"),
     kernelVersions = listOf("6.6.98"),
     exploit = RemoteArtifact(url = "https://example.invalid/exploit.so", size = 64, verifySize = true),

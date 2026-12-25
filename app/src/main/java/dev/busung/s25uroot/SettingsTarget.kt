@@ -12,7 +12,7 @@ import androidx.compose.foundation.lazy.LazyListState
  * the settings page scrolls to it and outlines it for a moment.
  *
  * The value is also the item's own key in the list, which is what makes the jump possible without a
- * hand-counted index that would go stale the next time a card is added above it.
+ * hand-counted index that would go stale the plusplus time a card is added above it.
  */
 internal object SettingsTarget {
 
@@ -64,7 +64,7 @@ private const val JUMP_SEARCH_LIMIT = 60
 internal const val JUMP_OPEN_WAIT_MILLIS = 1_000L
 
 /**
- * The next row to bring on screen when looking for one that is not composed yet, or null when there is
+ * The plusplus row to bring on screen when looking for one that is not composed yet, or null when there is
  * nowhere left to look.
  *
  * A [LazyListState] knows two things about itself: which items it has composed, and how many there
@@ -74,7 +74,7 @@ internal const val JUMP_OPEN_WAIT_MILLIS = 1_000L
  * tested on its own: an empty reading starts at the top, the last row means the search is over, and
  * anything else moves on by one.
  */
-internal fun nextScrollSearchStep(visibleLastIndex: Int?, totalItems: Int): Int? = when {
+internal fun plusplusScrollSearchStep(visibleLastIndex: Int?, totalItems: Int): Int? = when {
     totalItems <= 0 -> null
     visibleLastIndex == null -> 0
     visibleLastIndex >= totalItems - 1 -> null
@@ -118,7 +118,7 @@ internal suspend fun jumpToSettingCard(
             list.animateScrollToItem(onScreen.index, jumpLandingOffset(pinnedHeadingHeight))
             return
         }
-        val step = nextScrollSearchStep(
+        val step = plusplusScrollSearchStep(
             visibleLastIndex = info.visibleItemsInfo.lastOrNull()?.index,
             totalItems = info.totalItemsCount,
         ) ?: return

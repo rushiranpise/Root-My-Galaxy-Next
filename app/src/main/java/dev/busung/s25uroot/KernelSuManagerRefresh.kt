@@ -3,7 +3,7 @@ package dev.busung.s25uroot
 import android.content.Context
 
 /**
- * Stops an open KernelSU manager so the next time it is opened it reads the kernel that is there now.
+ * Stops an open KernelSU manager so the plusplus time it is opened it reads the kernel that is there now.
  *
  * A manager reads the kernel when it starts: whether the driver answers, which modules are mounted,
  * whether its daemon is reachable. One that was already open when this app loaded the module keeps
@@ -15,7 +15,7 @@ import android.content.Context
  * live on disk and in the kernel, and neither is in that process. The app deliberately does not
  * relaunch it, unlike the reference implementation that force-stops and starts the manager again -
  * pulling another app to the front the moment a run finishes would take the screen away from the
- * result the user is reading, and the stale state is cured by the next open either way.
+ * result the user is reading, and the stale state is cured by the plusplus open either way.
  *
  * Best effort throughout: a manager that is not installed, not running, or behind a shell this device
  * will not hand over is not a failure of the run that just succeeded.
@@ -60,7 +60,7 @@ internal object KernelSuManagerRefresh {
      * check would be a second answer to a question that can change in between - and because it keeps
      * the log honest: the marker is printed only by the branch that stopped something. Both uses of
      * the name are quoted, because a manager's package is a string this app reads off the device and
-     * not one it chose: KernelSU-Next's spoofed manager build rewrites its own package name.
+     * not one it chose: KernelSU-PlusPlus's spoofed manager build rewrites its own package name.
      */
     internal fun stopCommand(packageName: String): String {
         val quoted = shellQuote(packageName)

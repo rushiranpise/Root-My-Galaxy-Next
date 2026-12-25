@@ -7,7 +7,7 @@ import kotlinx.coroutines.delay
  * What is known about a payload process after the app asked it to stop.
  *
  * The distinction is worth a type because a payload that did not stop is a payload that is still
- * writing to the kernel, and everything the app would offer next assumes nothing is. A retry in the
+ * writing to the kernel, and everything the app would offer plusplus assumes nothing is. A retry in the
  * same boot starts a second payload on top of the first; an exit status read from a process that is
  * still alive is not an ending at all; and a failure reported as a verdict is a verdict about a run
  * whose ending nobody watched.

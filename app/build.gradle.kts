@@ -94,7 +94,7 @@ android {
         // action string, both provider authorities and the R class, and moving it would touch the
         // whole tree to change nothing anyone can see - the id below is the install's identity, and it
         // is the only one Android checks.
-        applicationId = "dev.rushiranpise.rmgnext"
+        applicationId = "dev.rushiranpise.rmgplusplus"
         minSdk = 33
         targetSdk = 36
         versionCode = appVersionCode
@@ -298,7 +298,7 @@ val verifyR8Keeps = tasks.register("verifyR8Keeps") {
         ZipFile(apk).use { zip ->
             val entries = zip.entries()
             while (entries.hasMoreElements()) {
-                val entry = entries.nextElement()
+                val entry = entries.plusplusElement()
                 if (!entry.name.startsWith("classes") || !entry.name.endsWith(".dex")) continue
                 val target = File(dex, File(entry.name).name)
                 zip.getInputStream(entry).use { input ->
@@ -370,7 +370,7 @@ val verifyHelperKeeps = tasks.register("verifyHelperKeeps") {
         ZipFile(helperApk).use { zip ->
             val entries = zip.entries()
             while (entries.hasMoreElements()) {
-                val entry = entries.nextElement()
+                val entry = entries.plusplusElement()
                 if (!entry.name.startsWith("classes") || !entry.name.endsWith(".dex")) continue
                 val target = File(dex, File(entry.name).name)
                 zip.getInputStream(entry).use { input ->

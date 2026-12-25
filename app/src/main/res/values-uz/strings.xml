@@ -131,7 +131,7 @@
     <string name="github_card_title">Root My Galaxy haqida ko\'proq ma\'lumot</string>
     <string name="github_card_description">Dastur manba kodi va foydalanish bo\'yicha ko\'rsatmalarni ko\'rib chiqing.</string>
     <string name="action_continue">Baribir davom etish</string>
-    <string name="action_next">Keyingisi</string>
+    <string name="action_plusplus">Keyingisi</string>
     <string name="advanced">Kengaytirilgan</string>
     <string name="shizuku_mode">Shizuku\'dan foydalanish</string>
     <string name="shizuku_mode_description">Paketni ishga tushirish uchun Shizuku\'dan foydalaning. Bu o\'rnatishning ishonchliligini oshirishi mumkin.</string>

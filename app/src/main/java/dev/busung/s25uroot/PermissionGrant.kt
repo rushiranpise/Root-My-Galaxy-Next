@@ -26,7 +26,7 @@ import kotlinx.coroutines.withContext
  *
  * Every attempt is verified by reading the permission back rather than by its exit code. `pm grant` can
  * report success while granting nothing, and the permission is the only thing that decides whether the
- * next screen works.
+ * plusplus screen works.
  */
 internal object PermissionGrant {
 
@@ -46,7 +46,7 @@ internal object PermissionGrant {
     /**
      * Asks the device to grant the permission, through the first transport that answers.
      *
-     * Never throws: a transport that is missing, or that dies mid-command, is the next one's turn.
+     * Never throws: a transport that is missing, or that dies mid-command, is the plusplus one's turn.
      */
     suspend fun writeSecureSettings(context: Context): GrantOutcome = withContext(Dispatchers.IO) {
         if (hasPermission(context)) {

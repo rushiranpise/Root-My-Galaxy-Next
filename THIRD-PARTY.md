@@ -2,7 +2,7 @@
 
 Two projects are vendored into this repository, both of them for the Dirty Frag root path. Neither
 carries a license, so nothing here is granted on the original authors' behalf this file exists so that
-what came from where is written down rather than inferred from a diff, and so the next person to touch
+what came from where is written down rather than inferred from a diff, and so the plusplus person to touch
 these files knows which parts are theirs to change.
 
 ## DFReroot https://github.com/polygraphene/DFReroot
@@ -26,7 +26,7 @@ revisions - so they date nothing on their own.
 | `app/src/main/java/dev/busung/s25uroot/dfr/SysKey.kt` | `installer/…/SysKey.kt` | Verbatim |
 | `app/src/main/java/dev/busung/s25uroot/dfr/InjectMain.kt` | `installer/…/InjectMain.kt` | Package name and default key package changed |
 | `dfr/src/main/jni/{exp.c,elf_parser.c,include.inc,logging.h,splicehelper.c}` | `app/src/main/jni/…` | Verbatim, and byte-identical to `9edc769` by sha256 |
-| `dfr/src/main/jni/stage1.S` | `app/src/main/jni/stage1.S` | **Not verbatim, and the file to read before any update of this copy.** Its compiled-in data is this project's: the vendor library it patches, the daemon path it execs (`/data/system/rmgnext-ksud`, where upstream's is `/data/system/dfreroot-ksud`), and the `late-load` command line, which is this project's daemon's and takes no `--stage-from` |
+| `dfr/src/main/jni/stage1.S` | `app/src/main/jni/stage1.S` | **Not verbatim, and the file to read before any update of this copy.** Its compiled-in data is this project's: the vendor library it patches, the daemon path it execs (`/data/system/rmgplusplus-ksud`, where upstream's is `/data/system/dfreroot-ksud`), and the `late-load` command line, which is this project's daemon's and takes no `--stage-from` |
 | `dfr/src/main/jni/dirtyfrag-android*.ko` | `app/src/main/jni/…` | Bytes, unchanged: identical at `274b0ef` and at `9edc769` |
 | `dfr/src/main/jni/splicehelper` | built by `build-splice.sh` | Upstream does not commit this binary, so there is nothing to compare it against: it is the file that recipe produces, and this repository's copy is the only one either project has |
 | `dfr/src/main/jni/CMakeLists.txt` | `app/src/main/jni/CMakeLists.txt` | Verbatim except one added target: `dfr_verified_exec`, from DFReroot-S25U |

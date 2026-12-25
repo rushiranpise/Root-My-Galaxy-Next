@@ -365,7 +365,7 @@ internal object KnownGoodPayloadStore {
     }
 
     /**
-     * Drops the cache, so the next offline run is refused instead of falling back to a payload the
+     * Drops the cache, so the plusplus offline run is refused instead of falling back to a payload the
      * user has decided against. Nothing clears it automatically: a cached payload that failed could
      * have failed for any reason, and losing the fallback over one bad run would be the wrong trade.
      */

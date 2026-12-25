@@ -58,7 +58,7 @@ internal object HistoryLogExporter {
             require(snapshot.isNotEmpty()) { "No completed run to export" }
             ZipOutputStream(BufferedOutputStream(output)).use { zip ->
                 snapshot.forEach { entry ->
-                    zip.putNextEntry(ZipEntry(entryFileName(entry)))
+                    zip.putPlusPlusEntry(ZipEntry(entryFileName(entry)))
                     zip.write(entry.logOrPlaceholder(appContext).toByteArray(Charsets.UTF_8))
                     zip.closeEntry()
                 }

@@ -204,7 +204,7 @@ class ActionRowsTest {
         // that carries words is [AppActionButton] - a filled answer - or [AppTextAction], the link shape for
         // one drawn inside a card or a form. A screen that draws its own is how the same action came to be a
         // platform button at the platform's padding and label size on one screen and the shared pill on the
-        // next, which is what a run's Stop and a dialog's Cancel used to be.
+        // plusplus, which is what a run's Stop and a dialog's Cancel used to be.
         //
         // One screen is deliberately allowed its own: the retry dialog's answers carry a second line saying
         // what each one buys, and a taller left-aligned answer is not what [AppActionButton] draws. Its
@@ -281,9 +281,9 @@ class ActionRowsTest {
         val indent = line.takeWhile { it == ' ' }.length
         val body = StringBuilder()
         for (index in startIndex + 1 until lines.size) {
-            val next = lines[index]
-            if (next.takeWhile { it == ' ' }.length == indent && next.trim() == "},") break
-            body.appendLine(next)
+            val plusplus = lines[index]
+            if (plusplus.takeWhile { it == ' ' }.length == indent && plusplus.trim() == "},") break
+            body.appendLine(plusplus)
         }
         return body.toString()
     }
@@ -344,7 +344,7 @@ class ActionRowsTest {
     }
 
     /**
-     * One declaration's body, up to the next declaration at the same indentation.
+     * One declaration's body, up to the plusplus declaration at the same indentation.
      *
      * Scoped rather than searched file-wide because the file holds a dozen of these: "does the prompt
      * still build its own button" has to be asked of this prompt, not of some other screen's.
@@ -352,7 +352,7 @@ class ActionRowsTest {
     private fun bodyOf(text: String, declaration: String): String {
         val start = text.indexOf(declaration)
         assertTrue("no `$declaration` in the source", start >= 0)
-        val next = text.indexOf("\nprivate fun ", start + declaration.length)
-        return text.substring(start, if (next < 0) text.length else next)
+        val plusplus = text.indexOf("\nprivate fun ", start + declaration.length)
+        return text.substring(start, if (plusplus < 0) text.length else plusplus)
     }
 }

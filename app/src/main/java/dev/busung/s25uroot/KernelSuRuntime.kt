@@ -94,7 +94,7 @@ internal fun parseModuleList(output: String): Boolean =
  *
  * A refusal is only useful if it says which of the three readings answered and which did not, and
  * what the silent one actually printed - "no control channel answered" on its own is a dead end for
- * whoever reads the log next, because the three have nothing in common: the native paths are hidden
+ * whoever reads the log plusplus, because the three have nothing in common: the native paths are hidden
  * by policy on this hardware, `su` answers only the manager KernelSU knows, and the helper prints a
  * report only when the load reached the point of having one.
  */
@@ -168,7 +168,7 @@ internal fun ControlReadings.lookedAtTheKernel(): Boolean =
  * KernelSU's driver fd through the `reboot` magic and then requires a version and two flags, so a
  * load that landed while that route is refused - or while the flags test disagrees - comes back
  * non-zero with the module sitting in the kernel. Judging the run by that code alone is how a
- * successful load became a failed run: nothing was left behind for the next one, and with nothing
+ * successful load became a failed run: nothing was left behind for the plusplus one, and with nothing
  * recorded as loaded there was no manager to hand over either.
  *
  * So the code is compared with the readings rather than instead of them, and a reading outranks it.

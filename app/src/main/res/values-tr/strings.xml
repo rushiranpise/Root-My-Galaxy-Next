@@ -108,7 +108,7 @@
     <string name="github_card_title">Root My Galaxy Hakkında</string>
     <string name="github_card_description">Kaynak kodu ve kullanım talimatlarını görüntüleyin.</string>
     <string name="action_continue">Yine de devam et</string>
-    <string name="action_next">İleri</string>
+    <string name="action_plusplus">İleri</string>
     <string name="advanced">Gelişmiş</string>
     <string name="shizuku_mode">Shizuku kullan</string>
     <string name="shizuku_mode_description">Payload\'ı çalıştırmak için Shizuku kullanın. Bu, güvenilirliği artırabilir.</string>

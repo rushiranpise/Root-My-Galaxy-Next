@@ -83,7 +83,7 @@ internal object DeveloperOptions {
             runCatching { context.startActivity(intent(target)) }
                 .onFailure { error ->
                     // An action with no activity behind it and a component this build does not have
-                    // are both ActivityNotFoundException, and both mean "try the next one".
+                    // are both ActivityNotFoundException, and both mean "try the plusplus one".
                     Log.i(TAG, "Could not open ${target.label}: ${error.message}")
                 }
                 .isSuccess

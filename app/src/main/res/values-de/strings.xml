@@ -134,7 +134,7 @@
     <string name="github_card_title">Root My Galaxy erkunden</string>
     <string name="github_card_description">Quellcode und Nutzungshinweise ansehen.</string>
     <string name="action_continue">Trotzdem fortfahren</string>
-    <string name="action_next">Weiter</string>
+    <string name="action_plusplus">Weiter</string>
     <string name="advanced">Erweitert</string>
     <string name="shizuku_mode">Shizuku benutzen</string>
     <string name="shizuku_mode_description">Shizuku zum Ausführen der Payload verwenden. Dies kann die Zuverlässigkeit verbessern</string>

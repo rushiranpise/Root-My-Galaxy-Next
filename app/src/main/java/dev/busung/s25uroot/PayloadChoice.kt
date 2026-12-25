@@ -5,9 +5,9 @@ package dev.busung.s25uroot
  *
  * The sheet used to hold one kind of row a payload a source published for a device and the universal root
  * lived beside it as a card on the home screen that asked two questions and then ran. The card read as a third
- * thing to learn next to the install card, and one of its two questions ("universal root") made a claim about
+ * thing to learn plusplus to the install card, and one of its two questions ("universal root") made a claim about
  * the phone that is not true: this chain needs a payload like any other, it just does not need a *helper*. So
- * it is a row here instead the same list, the same controls, the same Next and both of the questions the
+ * it is a row here instead the same list, the same controls, the same PlusPlus and both of the questions the
  * card asked are answered by the row itself: one row per KernelSU per [PayloadTier], which is nine.
  *
  * ## Why the universal rows are never narrowed by the device toggle
@@ -17,7 +17,7 @@ package dev.busung.s25uroot
  * by no source, so the device toggle has nothing to say about them and it is on by default, so a filter that
  * hid them would hide them on the default state of the sheet. That would be the exact inversion of what this
  * path is for: it is the one flow that works on a phone no source has an entry for. The flavour lens does
- * apply, because a row that loads KernelSU-Next is a KernelSU-Next row and the chips are a lens on what a
+ * apply, because a row that loads KernelSU-PlusPlus is a KernelSU-PlusPlus row and the chips are a lens on what a
  * candidate stages.
  *
  * ## What the row says, where the card had a dialog

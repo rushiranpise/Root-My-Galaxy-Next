@@ -10,7 +10,7 @@ import org.junit.Test
 /**
  * Finding a manager whose package name is not the published one.
  *
- * KernelSU-Next's spoofed manager build rewrites `com.rifsxd.ksunext` to three random words, freshly
+ * KernelSU-PlusPlus's spoofed manager build rewrites `com.rifsxd.ksuplusplus` to three random words, freshly
  * generated on every release, so the app can never hold that name. What it can hold is the label,
  * which the spoof does not touch, and this is the decision that turns the two into a flavour.
  *
@@ -25,9 +25,9 @@ class KernelSuManagerTest {
         assertEquals(KernelSuFlavor.KernelSu, ksu.flavor)
         assertFalse(ksu.spoofed)
 
-        val next = identifyManager("com.rifsxd.ksunext", "KernelSU-Next")
-        assertEquals(KernelSuFlavor.KernelSuNext, next.flavor)
-        assertFalse(next.spoofed)
+        val plusplus = identifyManager("com.rifsxd.ksuplusplus", "KernelSU-PlusPlus")
+        assertEquals(KernelSuFlavor.KernelSuPlusPlus, plusplus.flavor)
+        assertFalse(plusplus.spoofed)
     }
 
     @Test
@@ -57,8 +57,8 @@ class KernelSuManagerTest {
     @Test
     fun `a rewritten package is attributed by its label`() {
         // What the spoofed build actually looks like: three random words, label untouched.
-        val spoofed = identifyManager("qwerty.asdfgh.zxcvbn", "KernelSU-Next")
-        assertEquals(KernelSuFlavor.KernelSuNext, spoofed.flavor)
+        val spoofed = identifyManager("qwerty.asdfgh.zxcvbn", "KernelSU-PlusPlus")
+        assertEquals(KernelSuFlavor.KernelSuPlusPlus, spoofed.flavor)
         assertTrue(spoofed.spoofed)
 
         val spoofedKsu = identifyManager("qwerty.asdfgh.zxcvbn", "KernelSU")
@@ -69,16 +69,16 @@ class KernelSuManagerTest {
     @Test
     fun `a label is read with its separators normalised`() {
         assertEquals(
-            KernelSuFlavor.KernelSuNext,
-            identifyManager("x.y.z", "KernelSU_Next").flavor,
+            KernelSuFlavor.KernelSuPlusPlus,
+            identifyManager("x.y.z", "KernelSU_PlusPlus").flavor,
         )
         assertEquals(
             KernelSuFlavor.KernelSu,
             identifyManager("x.y.z", "Kernel SU").flavor,
         )
         assertEquals(
-            KernelSuFlavor.KernelSuNext,
-            identifyManager("x.y.z", "kernelsu next manager").flavor,
+            KernelSuFlavor.KernelSuPlusPlus,
+            identifyManager("x.y.z", "kernelsu plusplus manager").flavor,
         )
     }
 
@@ -120,7 +120,7 @@ class KernelSuManagerTest {
         )
         assertTrue(
             "the other flavour's name is not this flavour's name",
-            managerNameWorthShowing(manager("KernelSU-Next"), KernelSuFlavor.KernelSu),
+            managerNameWorthShowing(manager("KernelSU-PlusPlus"), KernelSuFlavor.KernelSu),
         )
     }
 
@@ -150,7 +150,7 @@ class KernelSuManagerTest {
     @Test
     fun `the Manager row's value is never the version the app would install`() {
         // The defect this pins: the band fell back to the offered version, so a phone with no manager had
-        // its next-row number printed on this row - and printed twice, in the value and in the description.
+        // its plusplus-row number printed on this row - and printed twice, in the value and in the description.
         val row = source("src/main/java/dev/busung/s25uroot/MainActivity.kt")
 
         assertTrue(
@@ -166,13 +166,13 @@ class KernelSuManagerTest {
     @Test
     fun `the offered release is the flavour's own default until one is named`() {
         assertEquals(
-            "KernelSU_Next_v3.4.2_33355-release.apk",
-            KernelSuFlavor.KernelSuNext.defaultManagerRelease.assetName,
+            "KernelSU_PlusPlus_v3.4.2_33355-release.apk",
+            KernelSuFlavor.KernelSuPlusPlus.defaultManagerRelease.assetName,
         )
         assertEquals(
-            "https://github.com/KernelSU-Next/KernelSU-Next/releases/download/v3.4.2/" +
-                "KernelSU_Next_v3.4.2_33355-release.apk",
-            KernelSuFlavor.KernelSuNext.defaultManagerRelease.url,
+            "https://github.com/KernelSU-PlusPlus/KernelSU-PlusPlus/releases/download/v3.4.2/" +
+                "KernelSU_PlusPlus_v3.4.2_33355-release.apk",
+            KernelSuFlavor.KernelSuPlusPlus.defaultManagerRelease.url,
         )
     }
 
@@ -180,7 +180,7 @@ class KernelSuManagerTest {
      * The lookup that names a version is a network read, and every caller of it is a tap.
      *
      * A tap handler runs on the main thread, where the read's own socket is refused before it opens -
-     * which is not a crash but a sentence: "could not read the KernelSU-Next 3.4.1 release", for a
+     * which is not a crash but a sentence: "could not read the KernelSU-PlusPlus 3.4.1 release", for a
      * release that was published and reachable. Nothing about the failure points at threading, and the
      * version that appears in the picker beside it comes from the listing, which does run on `IO` - so
      * the one line that decides this is worth a test of its own.

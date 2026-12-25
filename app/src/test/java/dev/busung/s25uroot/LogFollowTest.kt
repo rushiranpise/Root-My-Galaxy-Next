@@ -35,7 +35,7 @@ class LogFollowTest {
     }
 
     @Test
-    fun `once a person has scrolled up, the next line offers the way back`() {
+    fun `once a person has scrolled up, the plusplus line offers the way back`() {
         // The two events arrive from different places - a gesture and a payload's output - so this holds for
         // every state they can be in when it happens.
         listOf(

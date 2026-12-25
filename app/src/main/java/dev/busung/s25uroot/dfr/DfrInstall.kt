@@ -38,7 +38,7 @@ import java.io.File
  * change is not live: a reboot has to happen before an APK declaring
  * `android:sharedUserId="android.uid.system"` is accepted, and installing that APK *before* the
  * reboot does nothing. That ordering is the whole trick and it is why the ported entry point ends
- * with "next: reboot, THEN install".
+ * with "plusplus: reboot, THEN install".
  *
  * Every mode is a dry read except [DfrMode.Inject] and [DfrMode.Uninstall]. `Check` reports whether
  * the key is already in there, `Dump` summarises the file, and `DryRun` performs the whole transform
@@ -82,7 +82,7 @@ internal data class DfrResult(
      * Two lines can say so, and they mean the same thing to this app: the injector removed the certs and
      * its own re-read of the bytes it wrote confirms they are absent, or the key was never there. Anything
      * else is not evidence - a refusal, a failed verification, a mode that does not uninstall at all - and
-     * the app's record of having injected is kept until there is some. The record is what the next reading
+     * the app's record of having injected is kept until there is some. The record is what the plusplus reading
      * of this screen starts from, and "nothing was ever injected" must not be reachable by a clean-up that
      * did not run: a stale stamp is what made the flow skip its own reboot step twice before.
      */
@@ -203,10 +203,10 @@ internal data class DfrProbe(
         }
 
         /**
-         * The text between each marker and the next one.
+         * The text between each marker and the plusplus one.
          *
-         * Each section ends where the *next* marker begins, which is the offset the next marker was found
-         * at rather than the offset just past it - the difference is the next marker's own length, and
+         * Each section ends where the *plusplus* marker begins, which is the offset the plusplus marker was found
+         * at rather than the offset just past it - the difference is the plusplus marker's own length, and
          * taking it off the wrong side truncates the section it belongs to. That is not a hypothetical:
          * the first version of this line cut the last character off a uid (`uid:100` for `uid:1000`), and
          * the section it cut belonged to the answer the whole probe exists for.
@@ -234,17 +234,17 @@ internal data class DfrProbe(
 internal data class DfrAction(val ok: Boolean, val log: String)
 
 /**
- * What an attempt to keep the daemon stage armed for the next boot came to.
+ * What an attempt to keep the daemon stage armed for the plusplus boot came to.
  *
  * Three answers rather than a boolean, because the difference between the two silent ones is the whole
  * reason this is called from somewhere that runs on every return to the foreground: "it was already there"
  * is what an armed phone answers and "this boot has no root" is what an unrooted one answers, and a
  * warning about either would be a line in the log every time the app is opened. Only [Failed] is news - a
- * boot that had root and still could not put the file in place - because that is the phone whose next
+ * boot that had root and still could not put the file in place - because that is the phone whose plusplus
  * restart will find nothing to late-load.
  */
 internal enum class DfrStageArming {
-    /** The daemon is where the next boot's late-load reads it, written now or already there. */
+    /** The daemon is where the plusplus boot's late-load reads it, written now or already there. */
     Armed,
 
     /** No root is live in this boot, so there is nothing to write with - and nothing to report. */
@@ -262,7 +262,7 @@ internal enum class DfrStageArming {
  * differs - nothing, stage it again, stage the *right* daemon, or start Shizuku - and a row that said "not
  * armed" for all four would send every one of them the same way.
  *
- * [DfrStageArming] next door is the other half of the same file and not the same question: that one is what
+ * [DfrStageArming] plusplus door is the other half of the same file and not the same question: that one is what
  * came of trying to *write* it, and it is answered where root is known to be live. This one is what is
  * there now, asked of whichever shell the phone has - which is the question a screen can ask on a phone
  * that has not been rerooted yet.
@@ -276,7 +276,7 @@ internal enum class DfrStageReading(
     /** In place, and it is the daemon this device is running. */
     Armed(R.string.dfr_stage_armed, R.string.dfr_stage_armed_detail),
 
-    /** Nothing there: the next boot would find no daemon to late-load. */
+    /** Nothing there: the plusplus boot would find no daemon to late-load. */
     Absent(R.string.dfr_stage_absent, R.string.dfr_stage_absent_detail),
 
     /** Something there, and it is another build's daemon. */
@@ -308,7 +308,7 @@ internal object DfrInstall {
      * builds the [STAGE_TWO_PACKAGE] artifact, so a change on one side with no change on the other is a
      * download that nothing installs.
      */
-    const val STAGE_TWO_PACKAGE = "dev.rushiranpise.rmgnext.helper"
+    const val STAGE_TWO_PACKAGE = "dev.rushiranpise.rmgplusplus.helper"
     const val STAGE_TWO_ACTIVITY = "dev.busung.s25uroot.dfr.stage2.Stage2Activity"
 
     /**
@@ -337,7 +337,7 @@ internal object DfrInstall {
      * The helper cannot work this out on its own: three managers can be installed at once, they are three
      * different projects' apps, and the only side that knows which one drives the daemon this boot will
      * exec is the app - it is the side that resolved the payload. So it is told, and it is told the feed's
-     * own id (`kernelsu-next`) rather than a package, because the id is the name the extra can be held to
+     * own id (`kernelsu-plusplus`) rather than a package, because the id is the name the extra can be held to
      * by a test while a package is a fact about somebody else's repository.
      */
     const val STAGE_TWO_FLAVOR_EXTRA = "rmg.flavor"
@@ -580,7 +580,7 @@ internal object DfrInstall {
      * Not the payload's own names, because this file is not a run's: a run replaces its staging on every
      * run, and this one may be left there for a while.
      */
-    internal const val SHELL_INSTALL_PATH = "/data/local/tmp/rmgnext-stage2.apk"
+    internal const val SHELL_INSTALL_PATH = "/data/local/tmp/rmgplusplus-stage2.apk"
 
     /**
      * The two files an inject can leave in `/data/system`, for the screen that lists them.
@@ -666,16 +666,16 @@ internal object DfrInstall {
      * 0700 root - is denied to it, and its remaining sources are other apps' copies of *some* KernelSU.
      * Measured on this device, that is what happened: nothing had staged this path, so the helper took
      * `me.weishu.kernelsu`'s bundled `libksud.so` (4,892,712 bytes, byte-for-byte) while the module in
-     * the kernel was KernelSU-Next 3.4.0 - a daemon whose UAPI does not match the module it would be
+     * the kernel was KernelSU-PlusPlus 3.4.0 - a daemon whose UAPI does not match the module it would be
      * asked to drive.
      *
      * Written on every call rather than only when absent, which is the other half of the fix: an existing
      * copy may be a previous flavour's, and the helper keeps whatever it finds. Rewriting it is cheap
-     * next to the run it enables, and it is what makes a flavour change safe.
+     * plusplus to the run it enables, and it is what makes a flavour change safe.
      *
      * **A version is not an identity.** The measurement this is built on: two daemons on this phone both
      * answered `ksud 3.4.0 (uapi: 4)` and were 1.2 MB apart - 5,518,544 bytes for the copy the installed
-     * KernelSU-Next manager had written to `/data/adb/ksud`, 4,230,992 for the payload's own build. A
+     * KernelSU-PlusPlus manager had written to `/data/adb/ksud`, 4,230,992 for the payload's own build. A
      * comparison by version called those the same daemon, and a run that followed handed the exploit the
      * installed one: the log ends at `ksud::late_load: Loading kernelsu.ko for KMI android15-6.6` and the
      * kernel panics - measured here as four reboots in twenty minutes, every one of them from a flow that
@@ -761,7 +761,7 @@ internal object DfrInstall {
         // already succeeded - and what it compares the staged daemon against is not "the device" but the file
         // the phone's own installed KernelSU keeps at [INSTALLED_DAEMON]. That file is written by whichever
         // manager is installed, so on a phone whose payload is this project's it is a *different build*:
-        // measured here as 5,518,544 bytes of vanilla KernelSU-Next 3.4.0 against the payload's own 4,230,992.
+        // measured here as 5,518,544 bytes of vanilla KernelSU-PlusPlus 3.4.0 against the payload's own 4,230,992.
         // Worth saying, because that file being another build is exactly the state that used to be staged by
         // mistake - and worth *not* saying as an `[!]`, which read as a failure that had not happened and sent
         // a reader looking for one; the digest above is what was checked.
@@ -794,7 +794,7 @@ internal object DfrInstall {
 
     /**
      * The staging itself, with the payload and the version already read - so a caller that needs the same
-     * answers for two questions asks the device once. See [armStageForNextBoot], which asks whether the
+     * answers for two questions asks the device once. See [armStageForPlusPlusBoot], which asks whether the
      * staging can be skipped and then stages, and both halves of that are the same digest.
      */
     private fun stageDaemonAs(
@@ -853,14 +853,14 @@ internal object DfrInstall {
      *
      * The staging writes two files and only one of them is read here, because only one of them is
      * *consumed*: the late-load renames [DAEMON_STAGE_PATH] onto `/data/adb/ksud` as its first act, so it
-     * is the file whose absence stops the next boot - while [STAGED_DAEMON] is the copy the exploit execs
+     * is the file whose absence stops the plusplus boot - while [STAGED_DAEMON] is the copy the exploit execs
      * and is rewritten on the way in by whoever is about to run it.
      *
      * A digest and not a version, for the measurement the staging is built on: two daemons on this phone
      * answered the same `ksud 3.4.0 (uapi: 4)` and were 1.2 MB apart, so "the file says the version this
      * boot runs" is answered *yes* by a build that belongs to another KernelSU - and treating that as armed
      * is how a boot comes to exec a module loader its kernel cannot survive. The command copies nothing - it
-     * is the cheap half of [armStageForNextBoot], and the point of it is that an app that already armed this
+     * is the cheap half of [armStageForPlusPlusBoot], and the point of it is that an app that already armed this
      * boot does not move five megabytes twice to find that out.
      */
     internal fun stageArmedCommand(
@@ -878,8 +878,8 @@ internal object DfrInstall {
      * Whether [stageArmedCommand] said the stage file is already this device's daemon.
      *
      * A reader of the marker rather than of the whole answer, because the three ways of being *not* armed
-     * - missing, another build's, and a running daemon that could not be read - all lead to the same next
-     * step. The command distinguishes them anyway, and [armStageForNextBoot] puts its line in the log: on a
+     * - missing, another build's, and a running daemon that could not be read - all lead to the same plusplus
+     * step. The command distinguishes them anyway, and [armStageForPlusPlusBoot] puts its line in the log: on a
      * phone that will not reroot after a restart these four words are the first thing to look at, and
      * "the file was written again" without them is a line that cannot say why it had to be.
      */
@@ -890,7 +890,7 @@ internal object DfrInstall {
      *
      * Read as its own function so the four markers and the two silences can be held apart without a device:
      * the failure this exists to prevent is a row that reads "armed" for a file nobody could see, which is
-     * the one direction of that mistake the next boot cannot recover from on its own.
+     * the one direction of that mistake the plusplus boot cannot recover from on its own.
      */
     internal fun stageReadingOf(output: String?): DfrStageReading = when {
         output == null -> DfrStageReading.Unreadable
@@ -908,9 +908,9 @@ internal object DfrInstall {
      *
      * The check itself needs no root - `test -s` and executing the staged daemon with `-V` are things the
      * `shell` user may do, and the file is mode 0755 in the one directory it owns - so a phone that has just
-     * rebooted into no root can still be told whether its next restart would have a daemon to load. That is
+     * rebooted into no root can still be told whether its plusplus restart would have a daemon to load. That is
      * the state this reading is asked about most often, and the reason it is not taken through
-     * [armStageForNextBoot], which needs root to write what it re-stages.
+     * [armStageForPlusPlusBoot], which needs root to write what it re-stages.
      *
      * The digest it compares against is the payload daemon's - the same one the staging is held to - so "a
      * different build is in there" means the same thing to this row as it does to the write that follows
@@ -925,12 +925,12 @@ internal object DfrInstall {
     )
 
     /**
-     * Makes sure the daemon a late-load reads is in place for the next boot, if this boot has root.
+     * Makes sure the daemon a late-load reads is in place for the plusplus boot, if this boot has root.
      *
      * Called from the places where the app knows it has root - a load that just landed, a screen coming
      * back to the foreground on a rooted phone - because the file it writes is *consumed* by every run that
      * uses it: a payload's late-load and the system-uid helper's both rename it away, and nothing else puts
-     * it back. Without this the sequence "root now, reboot" leaves the next boot with a helper that starts,
+     * it back. Without this the sequence "root now, reboot" leaves the plusplus boot with a helper that starts,
      * looks for a daemon, finds none, and aborts with "Failed to stage ksud" - which reads as the exploit
      * having failed, on a phone whose only real problem is a file nobody rewrote.
      *
@@ -940,7 +940,7 @@ internal object DfrInstall {
      * copying a daemon every time; the copy itself is [stageDaemon]'s, so what is written here is exactly
      * what a screen about to run the helper writes.
      */
-    fun armStageForNextBoot(context: Context): DfrStageArming {
+    fun armStageForPlusPlusBoot(context: Context): DfrStageArming {
         if (!RootStatusProbe.isActive()) return DfrStageArming.NoRoot
         val daemon = payloadDaemon(context)
         val sha = daemon?.let { runCatching { sha256Of(it) }.getOrNull() }
@@ -972,7 +972,7 @@ internal object DfrInstall {
      *
      * What this does not change is the check the flow depends on. Whether the APK is accepted under the
      * shared user is Package Manager's own signature test against that user's certificate list, and it does
-     * not care who asked; an install that lands as an ordinary app anyway is caught by the uid the next
+     * not care who asked; an install that lands as an ordinary app anyway is caught by the uid the plusplus
      * reading reports, with [uninstallStageTwo] and [DfrStep.RemoveStageTwo] as the way back.
      *
      * Root first, so a rooted phone installs from app storage as it always has and stages nothing extra: the
@@ -1057,7 +1057,7 @@ internal object DfrInstall {
         }
         // Quoted, because the value is a list of `role=hex` pairs and the shell is the thing that parses
         // this line: unquoted, a comma would be nothing to a shell and a hex run that began with a digit
-        // would still be a word - but the quoting is what keeps that true of the next value added here.
+        // would still be a word - but the quoting is what keeps that true of the plusplus value added here.
         if (tint != null) {
             append(" --es ").append(STAGE_TWO_TINT_EXTRA).append(" '").append(tint).append('\'')
         }

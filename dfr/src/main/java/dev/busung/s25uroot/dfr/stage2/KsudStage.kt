@@ -14,13 +14,13 @@ import java.io.File
  * ## The daemon is never this APK's own, and that is the point
  *
  * DFReroot bundles a `ksud` in its installer's assets and stages *that*. It cannot be right here: this
- * project installs one of three KernelSUs - KernelSU, KernelSU-Next or ReSukiSU - the user chooses
+ * project installs one of three KernelSUs - KernelSU, KernelSU-PlusPlus or ReSukiSU - the user chooses
  * which, and each has its own daemon built from its own kernel module. A bundled daemon is version-
  * locked to whatever the bundling commit had, so on two of the three flavours it is the wrong binary,
  * and a daemon that does not match the module in the kernel fails in exactly the way that looks like
  * the exploit having failed. So this APK carries none.
  *
- * What it does instead is take the copy this project put there: `/data/system/rmgnext-ksud.src`, which the
+ * What it does instead is take the copy this project put there: `/data/system/rmgplusplus-ksud.src`, which the
  * app writes from the payload it verified for this device, through whichever shell the phone has. That file
  * is the source, and what it holds is what gets staged - nothing is invented, nothing is patched, and
  * nothing is downloaded, because a daemon is version-locked to the kernel module that will load it and a
@@ -37,7 +37,7 @@ import java.io.File
  * `/data/adb/ksud` is deliberately **not** a source any more, and it used to be the first one. It looks like
  * the best source there is - outside every shared directory, mode 0700 root - and it is the worst: it holds
  * whichever KernelSU this *phone* has installed, which is not necessarily the one this project's payload
- * ships. Measured on the device this rule was written from: the copy there was a vanilla KernelSU-Next 3.4.0
+ * ships. Measured on the device this rule was written from: the copy there was a vanilla KernelSU-PlusPlus 3.4.0
  * daemon of 5,518,544 bytes, the payload's own daemon was 6,407,096, and both answered a `3.4.0`-family
  * version string - so a comparison by version called them the same daemon, the exploit exec'd the installed
  * one, and the phone's own dropbox recorded `SYSTEM_LAST_KMSG_*_KP` - a kernel panic - six times in one
@@ -61,7 +61,7 @@ import java.io.File
  * An installed manager bundles a `libksud.so`, and reading *that* was a fourth source here until it was
  * measured doing harm. It looks like a good source and is the worst one: it is a daemon for whichever
  * KernelSU that manager belongs to, which is not necessarily the one in the kernel. On the device this
- * was found on, a KernelSU-Next 3.4.0 kernel had a daemon staged from `me.weishu.kernelsu`'s bundle -
+ * was found on, a KernelSU-PlusPlus 3.4.0 kernel had a daemon staged from `me.weishu.kernelsu`'s bundle -
  * 4,892,712 bytes of the wrong line, whose UAPI is not the module's - and nothing said so, because
  * every step up to the exec had succeeded.
  *
@@ -73,7 +73,7 @@ import java.io.File
 internal object KsudStage {
 
     /** Outside the app sandbox and outside `/data/local/tmp`, both deliberately. */
-    const val DEST = "/data/system/rmgnext-ksud"
+    const val DEST = "/data/system/rmgplusplus-ksud"
 
     /**
      * The path the phone's own installed KernelSU keeps its daemon at - and the copy this refuses.
@@ -93,7 +93,7 @@ internal object KsudStage {
      * name, and that copy is *not* read here - this process' context is denied `shell_data_file`, so the file
      * is visible and cannot be opened. See the object's KDoc.
      */
-    private const val STAGED_BY_THE_APP = "/data/system/rmgnext-ksud.src"
+    private const val STAGED_BY_THE_APP = "/data/system/rmgplusplus-ksud.src"
 
     /**
      * The three flavours, as the app offers them: the id it names one by, what a person calls it, and the
@@ -112,7 +112,7 @@ internal object KsudStage {
      */
     val MANAGER_FLAVORS: List<ManagerFlavor> = listOf(
         ManagerFlavor(id = "kernelsu", label = "KernelSU", packageName = "me.weishu.kernelsu"),
-        ManagerFlavor(id = "kernelsu-next", label = "KernelSU-Next", packageName = "com.rifsxd.ksunext"),
+        ManagerFlavor(id = "kernelsu-plusplus", label = "KernelSU-PlusPlus", packageName = "com.rifsxd.ksuplusplus"),
         // The label is the project's current name; the id is this app's own, and the package is still the
         // one the project builds under (`defaultManagerPackageName` upstream). Held to the app's table, all
         // three fields, by StageTwoIdentityTest.
@@ -247,7 +247,7 @@ internal object KsudStage {
 /**
  * One KernelSU flavour's manager: the id the app names it by, the name people use, and its package.
  *
- * The id is the app's feed id (`kernelsu-next`) rather than a package name, because that is what the app
+ * The id is the app's feed id (`kernelsu-plusplus`) rather than a package name, because that is what the app
  * can send without this APK knowing anything about how a manager is distributed - and it is what the
  * screen holds in its hand when it has been told which flavour this run loads.
  */

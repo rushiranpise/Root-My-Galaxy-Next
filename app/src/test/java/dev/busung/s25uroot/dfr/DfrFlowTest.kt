@@ -54,7 +54,7 @@ class DfrFlowTest {
         // failed, on a phone whose helper installed cleanly and is exactly the system app it says it is.
         assertEquals(
             DfrStep.StaleStageTwo,
-            DfrFlow.next(
+            DfrFlow.plusplus(
                 fresh(
                     keyInjected = true,
                     injectedAtMillis = now - 10 * 60 * 1000L,
@@ -71,10 +71,10 @@ class DfrFlowTest {
     fun `a stale helper is replaced while root is still live`() {
         // The one ordering worth arguing about: the hooks are in this boot's kernel, so the flow used to
         // answer Ready and offer nothing - and Ready is exactly the state that could still fix the helper,
-        // because installing it is a shell command and the next reboot leaves no shell at all.
+        // because installing it is a shell command and the plusplus reboot leaves no shell at all.
         assertEquals(
             DfrStep.StaleStageTwo,
-            DfrFlow.next(
+            DfrFlow.plusplus(
                 fresh(
                     keyInjected = true,
                     injectedAtMillis = now - 10 * 60 * 1000L,
@@ -92,7 +92,7 @@ class DfrFlowTest {
     fun `the helper this app ships is opened the way it always was`() {
         assertEquals(
             DfrStep.OpenStageTwo,
-            DfrFlow.next(
+            DfrFlow.plusplus(
                 fresh(
                     keyInjected = true,
                     injectedAtMillis = now - 10 * 60 * 1000L,
@@ -121,8 +121,8 @@ class DfrFlowTest {
             installedAtMillis = now - 5 * 60 * 1000L,
         )
         val restarted = samePhone.copy(frameworkUptimeMillis = 60_000L)
-        assertEquals(DfrStep.OpenStageTwo, DfrFlow.next(restarted.copy(stageTwoBuild = StageTwoBuild.Unreadable)))
-        assertEquals(DfrStep.OpenStageTwo, DfrFlow.next(restarted.copy(stageTwoBuild = StageTwoBuild.Absent)))
+        assertEquals(DfrStep.OpenStageTwo, DfrFlow.plusplus(restarted.copy(stageTwoBuild = StageTwoBuild.Unreadable)))
+        assertEquals(DfrStep.OpenStageTwo, DfrFlow.plusplus(restarted.copy(stageTwoBuild = StageTwoBuild.Absent)))
     }
 
     @Test
@@ -132,7 +132,7 @@ class DfrFlowTest {
         // removal is what the step sequence is for, and the build comparison waits behind it.
         assertEquals(
             DfrStep.RemoveStageTwo,
-            DfrFlow.next(
+            DfrFlow.plusplus(
                 fresh(
                     keyInjected = true,
                     injectedAtMillis = now - 10 * 60 * 1000L,
@@ -171,7 +171,7 @@ class DfrFlowTest {
     @Test
     fun `a build with no helper refuses on a fresh device`() {
         // The refusal the screen shows before it opens a shell: there is nothing to inject a key for.
-        assertEquals(DfrStep.NoHelper, DfrFlow.next(fresh(helper = DfrHelperAvailability.NotInBuild)))
+        assertEquals(DfrStep.NoHelper, DfrFlow.plusplus(fresh(helper = DfrHelperAvailability.NotInBuild)))
     }
 
     @Test
@@ -181,11 +181,11 @@ class DfrFlowTest {
         // action that works. One sentence for both would tell a full disk that its APK is missing.
         assertEquals(
             DfrStep.HelperUnwritable,
-            DfrFlow.next(fresh(helper = DfrHelperAvailability.Unwritable)),
+            DfrFlow.plusplus(fresh(helper = DfrHelperAvailability.Unwritable)),
         )
         assertNotEquals(
-            DfrFlow.next(fresh(helper = DfrHelperAvailability.NotInBuild)),
-            DfrFlow.next(fresh(helper = DfrHelperAvailability.Unwritable)),
+            DfrFlow.plusplus(fresh(helper = DfrHelperAvailability.NotInBuild)),
+            DfrFlow.plusplus(fresh(helper = DfrHelperAvailability.Unwritable)),
         )
     }
 
@@ -196,17 +196,17 @@ class DfrFlowTest {
         // being decided before the first shell command.
         assertEquals(
             DfrStep.NoHelper,
-            DfrFlow.next(DfrFlow.refusalState(DfrHelperAvailability.NotInBuild)),
+            DfrFlow.plusplus(DfrFlow.refusalState(DfrHelperAvailability.NotInBuild)),
         )
         assertEquals(
             DfrStep.HelperUnwritable,
-            DfrFlow.next(DfrFlow.refusalState(DfrHelperAvailability.Unwritable)),
+            DfrFlow.plusplus(DfrFlow.refusalState(DfrHelperAvailability.Unwritable)),
         )
         // And a refused build never reads as finished whatever the phone looks like: the reason alone is
         // what the answer rests on.
         assertEquals(
             DfrStep.HelperUnwritable,
-            DfrFlow.next(
+            DfrFlow.plusplus(
                 fresh(
                     keyInjected = true,
                     injectedAtMillis = now - 2 * 60 * 60 * 1000L,
@@ -227,7 +227,7 @@ class DfrFlowTest {
         // a system-uid install is otherwise the end of the flow. Neither can be reached from here,
         // because the helper is the APK doing the asking and not a reading of the phone.
         val armed = fresh(stageTwoArmed = true, helper = DfrHelperAvailability.NotInBuild)
-        assertEquals(DfrStep.NoHelper, DfrFlow.next(armed))
+        assertEquals(DfrStep.NoHelper, DfrFlow.plusplus(armed))
         val finished = fresh(
             keyInjected = true,
             injectedAtMillis = now - 2 * 60 * 60 * 1000L,
@@ -237,14 +237,14 @@ class DfrFlowTest {
             helper = DfrHelperAvailability.NotInBuild,
             uptimeMillis = 5 * 60 * 1000L,
         )
-        assertEquals(DfrStep.NoHelper, DfrFlow.next(finished))
+        assertEquals(DfrStep.NoHelper, DfrFlow.plusplus(finished))
     }
 
     @Test
     fun `the state the screen builds without a helper is the refusal`() {
         // What the screen asks for instead of deciding: it can name this state before it measures
         // anything, because the helper is a file in this app's own assets.
-        assertEquals(DfrStep.NoHelper, DfrFlow.next(DfrFlow.refusalState(DfrHelperAvailability.NotInBuild)))
+        assertEquals(DfrStep.NoHelper, DfrFlow.plusplus(DfrFlow.refusalState(DfrHelperAvailability.NotInBuild)))
     }
 
     @Test
@@ -258,7 +258,7 @@ class DfrFlowTest {
             injectedAtMillis = now - 30 * 60 * 1000L,
             uptimeMillis = 5 * 60 * 1000L,
         )
-        assertEquals(DfrStep.InstallStageTwo, DfrFlow.next(state))
+        assertEquals(DfrStep.InstallStageTwo, DfrFlow.plusplus(state))
     }
 
     @Test
@@ -274,7 +274,7 @@ class DfrFlowTest {
             installedAtMillis = now - 20 * 60 * 1000L,
             uptimeMillis = 5 * 60 * 1000L,
         )
-        assertEquals(DfrStep.OpenStageTwo, DfrFlow.next(state))
+        assertEquals(DfrStep.OpenStageTwo, DfrFlow.plusplus(state))
     }
 
     @Test
@@ -284,21 +284,21 @@ class DfrFlowTest {
         // would send somebody to find a root shell for a problem that no shell can fix.
         assertEquals(
             DfrStep.NoHelper,
-            DfrFlow.next(fresh(helper = DfrHelperAvailability.NotInBuild, keyInjected = null)),
+            DfrFlow.plusplus(fresh(helper = DfrHelperAvailability.NotInBuild, keyInjected = null)),
         )
-        assertEquals(DfrStep.ReadState, DfrFlow.next(fresh(keyInjected = null)))
+        assertEquals(DfrStep.ReadState, DfrFlow.plusplus(fresh(keyInjected = null)))
     }
 
     @Test
     fun `a fresh device is asked to inject`() {
-        assertEquals(DfrStep.Inject, DfrFlow.next(fresh()))
+        assertEquals(DfrStep.Inject, DfrFlow.plusplus(fresh()))
     }
 
     @Test
     fun `an unreadable state asks to be read rather than guessing`() {
         // No shell answered, so nothing was observed. Offering the inject here would be offering the one
         // action that refuses when it has already been done.
-        assertEquals(DfrStep.ReadState, DfrFlow.next(fresh(keyInjected = null)))
+        assertEquals(DfrStep.ReadState, DfrFlow.plusplus(fresh(keyInjected = null)))
     }
 
     @Test
@@ -311,7 +311,7 @@ class DfrFlowTest {
         // the reading it waits for is the one a phone with no root cannot take.
         assertEquals(
             DfrStep.OpenStageTwo,
-            DfrFlow.next(
+            DfrFlow.plusplus(
                 fresh(
                     keyInjected = null,
                     stageTwoInstalled = true,
@@ -329,9 +329,9 @@ class DfrFlowTest {
         // leaves the flow with no evidence about the file, and guessing there is what the step exists for.
         assertEquals(
             DfrStep.ReadState,
-            DfrFlow.next(fresh(keyInjected = null, stageTwoInstalled = true)),
+            DfrFlow.plusplus(fresh(keyInjected = null, stageTwoInstalled = true)),
         )
-        assertEquals(DfrStep.ReadState, DfrFlow.next(fresh(keyInjected = null)))
+        assertEquals(DfrStep.ReadState, DfrFlow.plusplus(fresh(keyInjected = null)))
     }
 
     @Test
@@ -342,7 +342,7 @@ class DfrFlowTest {
         // been told about.
         assertEquals(
             DfrStep.RebootAgain,
-            DfrFlow.next(
+            DfrFlow.plusplus(
                 fresh(
                     keyInjected = null,
                     stageTwoInstalled = true,
@@ -360,7 +360,7 @@ class DfrFlowTest {
         // certificate is still an inject, however convincing the helper's uid looks.
         assertEquals(
             DfrStep.Inject,
-            DfrFlow.next(
+            DfrFlow.plusplus(
                 fresh(
                     keyInjected = false,
                     stageTwoInstalled = true,
@@ -375,7 +375,7 @@ class DfrFlowTest {
     fun `an inject with no reboot after it asks for the reboot`() {
         val state = fresh(keyInjected = true, injectedAtMillis = now - 60_000)
         // Up for four hours and injected a minute ago: the phone has not restarted since.
-        assertEquals(DfrStep.Reboot, DfrFlow.next(state))
+        assertEquals(DfrStep.Reboot, DfrFlow.plusplus(state))
     }
 
     @Test
@@ -385,7 +385,7 @@ class DfrFlowTest {
             injectedAtMillis = now - 30 * 60 * 1000L,
             uptimeMillis = 5 * 60 * 1000L,
         )
-        assertEquals(DfrStep.InstallStageTwo, DfrFlow.next(state))
+        assertEquals(DfrStep.InstallStageTwo, DfrFlow.plusplus(state))
     }
 
     @Test
@@ -400,7 +400,7 @@ class DfrFlowTest {
             frameworkUptimeMillis = 2_558_110L,
             uptimeMillis = 7_804_000L,
         )
-        assertEquals(DfrStep.InstallStageTwo, DfrFlow.next(state))
+        assertEquals(DfrStep.InstallStageTwo, DfrFlow.plusplus(state))
     }
 
     @Test
@@ -413,7 +413,7 @@ class DfrFlowTest {
             frameworkUptimeMillis = 4 * 60 * 60 * 1000L,
             uptimeMillis = 5 * 60 * 1000L,
         )
-        assertEquals(DfrStep.Reboot, DfrFlow.next(state))
+        assertEquals(DfrStep.Reboot, DfrFlow.plusplus(state))
     }
 
     @Test
@@ -423,7 +423,7 @@ class DfrFlowTest {
         // rather than inventing one and skipping the reboot the install depends on.
         assertEquals(
             DfrStep.Reboot,
-            DfrFlow.next(
+            DfrFlow.plusplus(
                 fresh(
                     keyInjected = true,
                     injectedAtMillis = now - 60_000L,
@@ -434,7 +434,7 @@ class DfrFlowTest {
         )
         assertEquals(
             DfrStep.InstallStageTwo,
-            DfrFlow.next(
+            DfrFlow.plusplus(
                 fresh(
                     keyInjected = true,
                     injectedAtMillis = now - 30 * 60 * 1000L,
@@ -458,21 +458,21 @@ class DfrFlowTest {
             frameworkUptimeMillis = 5 * 60 * 1000L,
             uptimeMillis = 4 * 60 * 60 * 1000L,
         )
-        assertEquals(DfrStep.OpenStageTwo, DfrFlow.next(state))
+        assertEquals(DfrStep.OpenStageTwo, DfrFlow.plusplus(state))
     }
 
     @Test
     fun `a removal waiting on a restart is applied by a userspace restart too`() {
         // The third place the same clock was asked, and the one with the worst failure: a clean-up whose
-        // restart never counted would keep offering the restart instead of the inject that comes next.
+        // restart never counted would keep offering the restart instead of the inject that comes plusplus.
         val applied = fresh(
             keyInjected = false,
             keyRemovedAtMillis = now - 60_000L,
             frameworkUptimeMillis = 10_000L,
             uptimeMillis = 4 * 60 * 60 * 1000L,
         )
-        assertEquals(DfrStep.Inject, DfrFlow.next(applied))
-        assertNotEquals(DfrStep.ApplyRemoval, DfrFlow.next(applied))
+        assertEquals(DfrStep.Inject, DfrFlow.plusplus(applied))
+        assertNotEquals(DfrStep.ApplyRemoval, DfrFlow.plusplus(applied))
     }
 
     @Test
@@ -486,7 +486,7 @@ class DfrFlowTest {
             stageTwoIsSystemUid = false,
             uptimeMillis = 5 * 60 * 1000L,
         )
-        assertEquals(DfrStep.RemoveStageTwo, DfrFlow.next(state))
+        assertEquals(DfrStep.RemoveStageTwo, DfrFlow.plusplus(state))
     }
 
     @Test
@@ -499,7 +499,7 @@ class DfrFlowTest {
             installedAtMillis = now - 60_000,
             uptimeMillis = 20 * 60 * 1000L,
         )
-        assertEquals(DfrStep.RebootAgain, DfrFlow.next(state))
+        assertEquals(DfrStep.RebootAgain, DfrFlow.plusplus(state))
     }
 
     @Test
@@ -512,7 +512,7 @@ class DfrFlowTest {
             installedAtMillis = now - 30 * 60 * 1000L,
             uptimeMillis = 5 * 60 * 1000L,
         )
-        assertEquals(DfrStep.OpenStageTwo, DfrFlow.next(state))
+        assertEquals(DfrStep.OpenStageTwo, DfrFlow.plusplus(state))
     }
 
     @Test
@@ -520,7 +520,7 @@ class DfrFlowTest {
         // The kernel is the authority on whether the exploit ran, and it outranks every file: a device
         // whose packages.xml was restored or whose app was reinstalled still has the hooks.
         val armed = fresh(keyInjected = null, stageTwoArmed = true)
-        assertEquals(DfrStep.Ready, DfrFlow.next(armed))
+        assertEquals(DfrStep.Ready, DfrFlow.plusplus(armed))
     }
 
     @Test
@@ -528,14 +528,14 @@ class DfrFlowTest {
         // The state a clean-up leaves on this boot: the key is out of the file, and the Package Manager
         // that started before the change is still holding it. Offering the inject here is the mistake this
         // test is named for - it would re-add the key the user just removed, and the running copy's own
-        // next rewrite of packages.xml would put it back anyway.
+        // plusplus rewrite of packages.xml would put it back anyway.
         val afterCleanUp = fresh(keyRemovedAtMillis = now - 60_000)
-        assertEquals(DfrStep.ApplyRemoval, DfrFlow.next(afterCleanUp))
-        assertNotEquals(DfrStep.Inject, DfrFlow.next(afterCleanUp))
+        assertEquals(DfrStep.ApplyRemoval, DfrFlow.plusplus(afterCleanUp))
+        assertNotEquals(DfrStep.Inject, DfrFlow.plusplus(afterCleanUp))
         assertNotEquals(
             "a running exploit does not make a pending removal applied",
             DfrStep.Ready,
-            DfrFlow.next(fresh(keyRemovedAtMillis = now - 60_000, stageTwoArmed = true)),
+            DfrFlow.plusplus(fresh(keyRemovedAtMillis = now - 60_000, stageTwoArmed = true)),
         )
     }
 
@@ -547,7 +547,7 @@ class DfrFlowTest {
             keyRemovedAtMillis = now - 30 * 60 * 1000L,
             uptimeMillis = 5 * 60 * 1000L,
         )
-        assertEquals(DfrStep.Inject, DfrFlow.next(rebooted))
+        assertEquals(DfrStep.Inject, DfrFlow.plusplus(rebooted))
     }
 
     @Test
@@ -559,8 +559,8 @@ class DfrFlowTest {
         // Falling through to the ladder instead is how the screen came to offer a reboot that could not
         // help, because the file it would boot from had the key in it.
         val back = fresh(keyInjected = true, keyRemovedAtMillis = now - 60_000)
-        assertEquals(DfrStep.ApplyRemoval, DfrFlow.next(back))
-        assertNotEquals(DfrStep.Reboot, DfrFlow.next(back))
+        assertEquals(DfrStep.ApplyRemoval, DfrFlow.plusplus(back))
+        assertNotEquals(DfrStep.Reboot, DfrFlow.plusplus(back))
     }
 
     @Test
@@ -575,18 +575,18 @@ class DfrFlowTest {
             installedAtMillis = null,
             uptimeMillis = 5 * 60 * 1000L,
         )
-        assertEquals(DfrStep.RebootAgain, DfrFlow.next(state))
+        assertEquals(DfrStep.RebootAgain, DfrFlow.plusplus(state))
     }
 
     @Test
     fun `an inject with no record of when it happened asks for the reboot`() {
         val state = fresh(keyInjected = true, injectedAtMillis = null)
-        assertEquals(DfrStep.Reboot, DfrFlow.next(state))
+        assertEquals(DfrStep.Reboot, DfrFlow.plusplus(state))
     }
 
     @Test
     fun `a framework younger than the elapsed time is what a restart looks like`() {
-        // The rule [DfrFlow.next] uses, tested where it is defined: it is the kernel's own rule with the
+        // The rule [DfrFlow.plusplus] uses, tested where it is defined: it is the kernel's own rule with the
         // framework's age in place of the kernel's uptime, and it answers for both kinds of restart.
         val restarted = fresh(keyInjected = true, injectedAtMillis = now - 60_000L)
         assertTrue(DfrFlow.restartedSince(now - 60_000L, restarted.copy(frameworkUptimeMillis = 5_000L)))
@@ -675,11 +675,11 @@ class DfrFlowTest {
             installedAtMillis = now - 60 * 60 * 1000L,
             uptimeMillis = 5 * 60 * 1000L,
         )
-        assertEquals(DfrStep.RemoveStageTwoAfterCleanUp, DfrFlow.next(cleanedUp))
+        assertEquals(DfrStep.RemoveStageTwoAfterCleanUp, DfrFlow.plusplus(cleanedUp))
         assertEquals(
             "the helper is not taken off before the restart that makes the removal true",
             DfrStep.ApplyRemoval,
-            DfrFlow.next(
+            DfrFlow.plusplus(
                 cleanedUp.copy(
                     keyRemovedAtMillis = now - 60_000L,
                     frameworkUptimeMillis = 30 * 60 * 1000L,
@@ -689,13 +689,13 @@ class DfrFlowTest {
         assertEquals(
             "without the record of a clean-up the same reading is a phone to re-inject",
             DfrStep.Inject,
-            DfrFlow.next(cleanedUp.copy(keyRemovedAtMillis = null)),
+            DfrFlow.plusplus(cleanedUp.copy(keyRemovedAtMillis = null)),
         )
         assertEquals(
             "armed hooks do not call a half-done clean-up finished: the hooks are the kernel's, and the " +
                 "helper is still installed",
             DfrStep.RemoveStageTwoAfterCleanUp,
-            DfrFlow.next(cleanedUp.copy(stageTwoArmed = true)),
+            DfrFlow.plusplus(cleanedUp.copy(stageTwoArmed = true)),
         )
     }
 
@@ -706,7 +706,7 @@ class DfrFlowTest {
         // each recorded instant looked like it predated a reboot. The clock is fixed; the shape is worth
         // pinning, because a measurement that fails to zero is the one failure that inverts this rule.
         assertEquals(true, DfrFlow.rebootedSince(now - 60_000, now, 0))
-        assertEquals(DfrStep.InstallStageTwo, DfrFlow.next(
+        assertEquals(DfrStep.InstallStageTwo, DfrFlow.plusplus(
             fresh(keyInjected = true, injectedAtMillis = now - 60_000, uptimeMillis = 0),
         ))
     }
@@ -777,7 +777,7 @@ class DfrFlowTest {
             fresh(helper = DfrHelperAvailability.Unwritable),
             DfrFlow.refusalState(DfrHelperAvailability.NotInBuild),
             DfrFlow.refusalState(DfrHelperAvailability.Unwritable),
-        ).map(DfrFlow::next).toSet()
+        ).map(DfrFlow::plusplus).toSet()
 
         assertEquals(
             "the flow returns a step that is neither on the list nor a named detour, so nothing on " +

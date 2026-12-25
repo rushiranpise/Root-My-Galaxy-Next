@@ -34,7 +34,7 @@ import android.content.SharedPreferences
 internal object DmcGate {
 
     /** This APK's own preferences file, separate from anything the app owns. */
-    private const val PREFERENCES = "rmgnext_dmc"
+    private const val PREFERENCES = "rmgplusplus_dmc"
 
     private const val KEY_ENABLED = "enabled"
 
@@ -51,7 +51,7 @@ internal object DmcGate {
      * What the app just said. Called on the launch that carries the setting, and nowhere else.
      *
      * **Committed and then flushed, not applied.** `apply()` hands the write to a background flush, and the
-     * very next thing a launch that carries this setting may do is ask for the restart it has to survive.
+     * very plusplus thing a launch that carries this setting may do is ask for the restart it has to survive.
      * Losing it is not a lost preference: the reader is the boot receiver, and a value that did not land reads
      * as the default - which is `false` - so the failure is a fix that looks switched off on a phone where it
      * was switched on. That is the exact failure this class exists to avoid, and `apply()` is the one write
@@ -79,7 +79,7 @@ internal object DmcGate {
 
     internal fun record(context: Context, result: String) {
         // Committed for the same reason, though only a screen reads this one back: a value whose whole purpose
-        // is to be read after the next boot should not depend on when a background flush happened to run.
+        // is to be read after the plusplus boot should not depend on when a background flush happened to run.
         store(context).edit().putString(KEY_LAST_RESULT, result).commit()
     }
 }

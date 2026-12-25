@@ -81,7 +81,7 @@ internal data class CachedUniversalDaemon(
  * same reason [cacheRejectionReason] is a function rather than a branch inside the store. Three ways it says no,
  * and they are different answers to the person reading a log:
  *
- * - the record is for another **flavour**: a daemon built for KernelSU-Next staged at a KernelSU run is the
+ * - the record is for another **flavour**: a daemon built for KernelSU-PlusPlus staged at a KernelSU run is the
  *   mix-up the flavour exists to prevent, and the chain's argv names one manager, so a mismatched pair fails
  *   somewhere that looks like the exploit's fault;
  * - the record is from another **tier**: the tiers differ in the module the daemon carries, so a boot that asked
@@ -154,7 +154,7 @@ internal object UniversalDaemonStore {
             .commit()
     }
 
-    /** Forgets it, so the next boot run refuses rather than staging something this phone no longer holds. */
+    /** Forgets it, so the plusplus boot run refuses rather than staging something this phone no longer holds. */
     fun clear(context: Context) {
         context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE).edit()
             .remove(STAGED)

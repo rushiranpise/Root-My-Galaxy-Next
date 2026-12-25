@@ -75,7 +75,7 @@ class HelperUpdateTest {
         // The stamp answers "has the phone restarted since this app last installed the helper", and it
         // exists because a helper installed for the first time is accepted as a system app only after a
         // reboot. An install *over* a system-uid helper owes none: Package Manager never revisits the uid,
-        // and the code injected into system_server drops its cached copy of the package on the next run.
+        // and the code injected into system_server drops its cached copy of the package on the plusplus run.
         assertTrue(
             "the update reads the bundled helper and installs over the one on the phone",
             model.contains("DfrInstall.installStageTwo(apk)"),

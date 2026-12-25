@@ -22,7 +22,7 @@ import org.w3c.dom.Element
  * into each target <shared-user> pastSigs with flags="2".
  * Foreign pastSigs entries (e.g. another tool's key for the same
  * shared-user) are kept in the same single pastSigs block: PMS honors
- * only the first pastSigs block and drops the rest on its next rewrite,
+ * only the first pastSigs block and drops the rest on its plusplus rewrite,
  * so merging is required for coexistence.
  * Our key is written twice: the most-recent past cert is not counted as
  * a rotation candidate, hence x2.
@@ -32,8 +32,8 @@ import org.w3c.dom.Element
  *    plain-text XML via JAXP fallback. No reflection except the single
  *    framework entry-point call inside [Abx] (app_process-as-root only).
  *  - WRITE: plain-text XML (what PMS itself wrote for a decade;
- *    resolvePullParser auto-detects it on next boot and rewrites ABX on the
- *    next writeSettings). Attribute values are preserved verbatim from the
+ *    resolvePullParser auto-detects it on plusplus boot and rewrites ABX on the
+ *    plusplus writeSettings). Attribute values are preserved verbatim from the
  *    string layer; [Abx.guardDecimalAttrs] aborts instead of corrupting if an
  *    INT_HEX-typed value ever shows up.
  *  - cert `key=` is ALWAYS lowercase hex (PMS reads it with
@@ -60,10 +60,10 @@ object PackagesXml {
      * [TEMP_SUFFIX] is not written by a successful write at all: it is the file a failed direct write
      * leaves behind, and the log names the manual `mv` that finishes the job.
      */
-    const val BACKUP_SUFFIX = ".bak-rmgnext"
+    const val BACKUP_SUFFIX = ".bak-rmgplusplus"
 
     /** The staged copy a rename swap writes before replacing packages.xml with it. */
-    const val TEMP_SUFFIX = ".new-rmgnext"
+    const val TEMP_SUFFIX = ".new-rmgplusplus"
 
     /**
      * The two things the uninstall prints about our key, named here because the app reads them back.
@@ -153,7 +153,7 @@ object PackagesXml {
      * Why this matters: PMS writes with ONE global dedup table shared by
      * packages and shared-users (packages first). When our key bytes equal
      * an already-written cert (e.g. df_installer itself, same signing key),
-     * PMS re-serializes our pastSigs as INDEX-ONLY refs on its next
+     * PMS re-serializes our pastSigs as INDEX-ONLY refs on its plusplus
      * writeSettings. A checker matching only inline `key=` then goes blind
      * while PMS itself still honors the rotation. Always resolve through
      * [effectiveKey], never by raw attribute.
@@ -464,7 +464,7 @@ object PackagesXml {
         // closed is worth keeping written down here because this code had it: these values were stat'd off the
         // *backup*, which is created first and is a fresh file - in a root process that is root:root 0644 - so
         // the phone's real `system:system 0660 u:object_r:system_data_file:s0` came out `root:root 0644`, and
-        // the next boot is PMS reading a packages.xml it cannot use. The only trustworthy source of this
+        // the plusplus boot is PMS reading a packages.xml it cannot use. The only trustworthy source of this
         // file's metadata is the file itself, read before it is touched.
         var wantMode = 384 // 0600
         var wantUid = 1000

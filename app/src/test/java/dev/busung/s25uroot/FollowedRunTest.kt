@@ -116,7 +116,7 @@ class FollowedRunTest {
 
         assertTrue("the phase is not written", store.contains("put(\"phase\", entry.phase?.name"))
         assertTrue(
-            "the phase is not read back, so following a run would lose the bar on the next launch",
+            "the phase is not read back, so following a run would lose the bar on the plusplus launch",
             store.contains("value.optionalString(\"phase\")"),
         )
     }

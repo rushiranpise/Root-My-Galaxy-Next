@@ -27,7 +27,7 @@ internal enum class ManagerOfferOrigin {
  * [assetNameKnown] is the reason this is not just a version: a download has two ways to arrive, and the
  * difference is whether the file inside the release can be named without asking. Only the flavour's own
  * release can - the app knows that one file name - while any other version has to be looked up, because
- * the file carries a build number its version does not (`KernelSU_Next_v3.4.0_33294-release.apk`).
+ * the file carries a build number its version does not (`KernelSU_PlusPlus_v3.4.0_33294-release.apk`).
  */
 internal data class ManagerOffer(
     val version: String,
@@ -95,8 +95,8 @@ internal fun offeredManager(context: Context, flavor: KernelSuFlavor): ManagerOf
  * package is offered and looked for, which releases the version picker lists, which module root on boot
  * puts back - is a fact about the KernelSU this payload stages, and a setting that could disagree with the
  * payload is a way to install the manager of a kernel this phone is not running. A phone set to
- * KernelSU while a KernelSU-Next payload resolved for it would offer official KernelSU's manager and
- * list tiann's releases, for a kernel only KernelSU-Next's manager can talk to. Deriving it removes that
+ * KernelSU while a KernelSU-PlusPlus payload resolved for it would offer official KernelSU's manager and
+ * list tiann's releases, for a kernel only KernelSU-PlusPlus's manager can talk to. Deriving it removes that
  * state rather than warning about it.
  *
  * The override is still reachable, and deliberately in one place: the payload sheet, where picking a

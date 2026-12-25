@@ -32,8 +32,8 @@ private fun attempt(
     kernelVersions: List<String> = listOf("6.6.98"),
 ) = CachedPayload(
     id = knownGoodId(ATTEMPT_EXPLOIT_SHA, ATTEMPT_KSUD_SHA, ATTEMPT_HELPER_SHA),
-    profileId = "pa3q-kernelsu-next-6.6.98",
-    displayName = "Galaxy S25 kernel 6.6.98 (KernelSU-Next)",
+    profileId = "pa3q-kernelsu-plusplus-6.6.98",
+    displayName = "Galaxy S25 kernel 6.6.98 (KernelSU-PlusPlus)",
     models = listOf("SM-S938U1"),
     kernelVersions = kernelVersions,
     exploit = RemoteArtifact(

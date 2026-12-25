@@ -114,7 +114,7 @@
     <string name="github_card_title">Explorer Root My Galaxy</string>
     <string name="github_card_description">Voir le code source et les instructions d\'utilisation.</string>
     <string name="action_continue">Continuer quand même</string>
-    <string name="action_next">Suivant</string>
+    <string name="action_plusplus">Suivant</string>
     <string name="advanced">Avancé</string>
     <string name="shizuku_mode">Utiliser Shizuku</string>
     <string name="shizuku_mode_description">Utiliser Shizuku pour exécuter la charge utile. Cela peut améliorer la fiabilité.</string>

@@ -173,7 +173,7 @@ internal object TemporaryWirelessAdb {
         val disabled = runCatching { AdbPairing.disableWirelessAdb(context) }.getOrDefault(false)
         if (disabled) {
             // Cleared only once the setting reads back as off: if it did not, this app still owns the
-            // change and the next cleanup - or the failsafe alarm - has to try again.
+            // change and the plusplus cleanup - or the failsafe alarm - has to try again.
             AppPreferences.setWirelessAdbOwnedByApp(context, false)
             onLog("[+] Wireless debugging disabled")
         } else {

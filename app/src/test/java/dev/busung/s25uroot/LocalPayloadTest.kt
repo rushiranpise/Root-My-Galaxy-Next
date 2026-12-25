@@ -42,7 +42,7 @@ class LocalPayloadTest {
     }
 
     @Test
-    fun capsTheImportedSizeAndRejectsTheNextByte() {
+    fun capsTheImportedSizeAndRejectsThePlusPlusByte() {
         assertTrue(LocalPayload.isWithinLimit(4L))
         assertTrue(LocalPayload.isWithinLimit(LocalPayload.MAX_BYTES))
         assertFalse(LocalPayload.isWithinLimit(LocalPayload.MAX_BYTES + 1))

@@ -38,7 +38,7 @@ Two things have to be in place before the workflow below does anything:
 | *Run workflow* with **seed translations** ticked | uploads the repository's own files as translations, for a language Crowdin does not have yet |
 | That pull request | merged automatically, squashed, if it only touches `values-*/strings.xml` and every file in it holds at least one string |
 
-So the loop is: change a string → push → Crowdin has it → a translator writes it → the next nightly
+So the loop is: change a string → push → Crowdin has it → a translator writes it → the plusplus nightly
 opens a pull request → it merges itself. The two things that remain a person's are the push and the
 translating.
 

@@ -39,8 +39,8 @@ class GenericDaemonFeedTest {
     fun `each of the two generic rows gets its own build`() {
         val daemons = GenericDaemonFeed.parse(
             feed(
-                entry("kernelsu-next"),
-                entry("kernelsu-next", version = "3.4.1", susfs = true),
+                entry("kernelsu-plusplus"),
+                entry("kernelsu-plusplus", version = "3.4.1", susfs = true),
             ).toByteArray(),
         ).entries
 
@@ -50,11 +50,11 @@ class GenericDaemonFeedTest {
         // the one their phone runs rather than a preference applied to the plain row on their behalf.
         assertEquals(
             "3.3.0",
-            daemons.covering(KernelSuFlavor.KernelSuNext, "android15-6.6", hiding = false)?.version,
+            daemons.covering(KernelSuFlavor.KernelSuPlusPlus, "android15-6.6", hiding = false)?.version,
         )
         assertEquals(
             "3.4.1",
-            daemons.covering(KernelSuFlavor.KernelSuNext, "android15-6.6", hiding = true)?.version,
+            daemons.covering(KernelSuFlavor.KernelSuPlusPlus, "android15-6.6", hiding = true)?.version,
         )
     }
 
@@ -63,16 +63,16 @@ class GenericDaemonFeedTest {
         // A source publishing only the hiding feed, which is the state this repository itself is in for every
         // KMI but the one it has built: the plain row stages it rather than refusing, because a daemon carrying
         // the hiding support roots a phone exactly like one that does not.
-        val hidingOnly = GenericDaemonFeed.parse(feed(entry("kernelsu-next", susfs = true)).toByteArray()).entries
+        val hidingOnly = GenericDaemonFeed.parse(feed(entry("kernelsu-plusplus", susfs = true)).toByteArray()).entries
         assertEquals(
             "3.3.0",
-            hidingOnly.covering(KernelSuFlavor.KernelSuNext, "android15-6.6", hiding = false)?.version,
+            hidingOnly.covering(KernelSuFlavor.KernelSuPlusPlus, "android15-6.6", hiding = false)?.version,
         )
         // The other direction there is nothing to fall back to. The hiding row takes a daemon that carries the
         // support or none at all: handing it a plain one would be a row saying SUSFS over a run that hides
         // nothing, which is the one thing that row exists to make visible.
-        val plainOnly = GenericDaemonFeed.parse(feed(entry("kernelsu-next")).toByteArray()).entries
-        assertNull(plainOnly.covering(KernelSuFlavor.KernelSuNext, "android15-6.6", hiding = true))
+        val plainOnly = GenericDaemonFeed.parse(feed(entry("kernelsu-plusplus")).toByteArray()).entries
+        assertNull(plainOnly.covering(KernelSuFlavor.KernelSuPlusPlus, "android15-6.6", hiding = true))
     }
 
     @Test
@@ -97,7 +97,7 @@ class GenericDaemonFeedTest {
     fun `a version written as a tag is read as the release`() {
         // The pair publish writes the run's ref, so `v3.4.0` and `3.4.0` are both in the wild, and the manager
         // rows compare this against a manager's own versionName. A leading `v` left on would match nothing.
-        val parsed = GenericDaemonFeed.parse(feed(entry("kernelsu-next", version = "v3.4.0")).toByteArray())
+        val parsed = GenericDaemonFeed.parse(feed(entry("kernelsu-plusplus", version = "v3.4.0")).toByteArray())
         assertEquals("3.4.0", parsed.entries.single().version)
     }
 
@@ -146,13 +146,13 @@ class GenericDaemonFeedTest {
         // neither does a flavour with no hiding daemon at all.
         val daemons = GenericDaemonFeed.parse(
             feed(
-                entry("kernelsu-next", susfs = true),
+                entry("kernelsu-plusplus", susfs = true),
                 entry("kernelsu", kmis = """["android14-6.1"]""", susfs = true),
                 entry("resukisu"),
             ).toByteArray(),
         ).entries
 
-        assertEquals(setOf(KernelSuFlavor.KernelSuNext), daemons.hidingFlavorsFor("android15-6.6"))
+        assertEquals(setOf(KernelSuFlavor.KernelSuPlusPlus), daemons.hidingFlavorsFor("android15-6.6"))
         // A kernel that could not be read covers nothing, and the caller has to tell that from a feed nobody
         // published: the answer is empty either way, and only the caller knows whether it did the reading.
         assertEquals(emptySet<KernelSuFlavor>(), daemons.hidingFlavorsFor(null))
@@ -183,7 +183,7 @@ class GenericDaemonFeedTest {
         )
         assertNull(
             "an unpublished flavour is not filled in from another",
-            daemons.covering(KernelSuFlavor.KernelSuNext, "android15-6.6", hiding = false),
+            daemons.covering(KernelSuFlavor.KernelSuPlusPlus, "android15-6.6", hiding = false),
         )
     }
 }

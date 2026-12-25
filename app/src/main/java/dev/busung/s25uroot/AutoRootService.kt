@@ -505,7 +505,7 @@ class AutoRootService : Service() {
             if (shizukuUsable()) return ShizukuWaitEnd.Arrived
             // Re-read every pass rather than once: this wait is long enough for the device to change
             // under it - Wi-Fi turned on, a pairing made, a token typed in - and every one of those is a
-            // reason the next attempt would be a different attempt.
+            // reason the plusplus attempt would be a different attempt.
             if (startNeedsNetworkFirst(startRoute(), NetworkReach.connected(this))) {
                 AppLog.warn(
                     AppLogTags.BOOT,
@@ -886,7 +886,7 @@ class AutoRootService : Service() {
         // The way out of an automatic install: it takes back *this boot's* run, whichever of the two ways
         // the boot was asked for. It used to turn root on boot off instead, which is a different thing
         // wearing the label of a way out of one run - the setting governs every boot after this one, and
-        // someone stopping a run they were watching did not ask for their next reboot to change. The two
+        // someone stopping a run they were watching did not ask for their plusplus reboot to change. The two
         // labels differ only in naming which request is being taken back, because that is what the reader
         // is looking at; the action behind them is the same one.
         .addAction(
