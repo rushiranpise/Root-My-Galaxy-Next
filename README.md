@@ -6,8 +6,8 @@
 RootMyGalaxy++ is a one-click installer for explicitly supported Samsung model and
 kernel combinations, and an independent fork of
 [Root My Galaxy](https://github.com/BuSung-dev/Root-My-Galaxy) by BuSung-dev. It keeps that
-app's device feed, payload contract and KernelSU-first approach, and adds to it: KernelSU-Next,
-ReSukiSU and KernelSU-Next+SUSFS payload flavours beside KernelSU, a choice of manager versions, three
+app's device feed, payload contract and KernelSU-first approach, and adds to it: KernelSU-PlusPlus,
+ReSukiSU and KernelSU-PlusPlus+SUSFS payload flavours beside KernelSU, a choice of manager versions, three
 ways to root an unattended boot (the payload flow, the system-uid helper, and a chain that needs
 neither), wireless ADB pairing as a shell transport, Shizuku started at
 boot, a logs tab, filterable run history, and the repair actions once the kernel is loaded.
@@ -52,7 +52,7 @@ Every section below is collapsed. Open the one you are reading for, or follow a 
 <img width="200" alt="The app log" src="docs/screenshots/logs.png" />
 
 From left to right: Home with the live status card, the payload sheet, Settings, and the app log. All
-four are this fork's own build, capturing the KernelSU and KernelSU-Next payload flavours it publishes
+four are this fork's own build, capturing the KernelSU and KernelSU-PlusPlus payload flavours it publishes
 beside the upstream ones.
 
 The app selects a payload whose model list and three-part kernel version match
@@ -555,7 +555,7 @@ still there.
 
 
 The app drives one KernelSU at a time: KernelSU (`me.weishu.kernelsu`, releases from `tiann/KernelSU`),
-KernelSU-Next (`com.rifsxd.ksunext`, releases from `KernelSU-Next/KernelSU-Next`) or ReSukiSU
+KernelSU-PlusPlus (`com.rifsxd.ksunext`, releases from `KernelSU-PlusPlus/KernelSU-PlusPlus`) or ReSukiSU
 (`com.resukisu.resukisu`, releases from `ReSukiSU/ReSukiSU`). They are
 separate projects with separate kernels, separate managers and separate daemons, and they **cannot both
 be in the kernel at once** each hooks the same syscall paths so a boot carries one of them or neither.
@@ -564,12 +564,12 @@ be in the kernel at once** each hooks the same syscall paths so a boot carries o
 which manager is offered and looked for, which releases the version dialog lists, and which module *root
 on boot* puts back every one of those a fact about the KernelSU a payload stages so the payload that
 resolves for this phone is what writes it. The alternative was tried and is the reason for the rule: a
-setting standing beside the payload could disagree with it, and setting KernelSU while a KernelSU-Next
+setting standing beside the payload could disagree with it, and setting KernelSU while a KernelSU-PlusPlus
 payload resolved for this device made the app offer and look for official KernelSU's manager against a
-kernel whose only manager is KernelSU-Next's with nothing on the screen saying so. Deriving it removes
+kernel whose only manager is KernelSU-PlusPlus's with nothing on the screen saying so. Deriving it removes
 that state rather than warning about it.
 
-Where it is chosen, then, is the payload sheet: its **flavour chips** (All, KernelSU, KernelSU-Next,
+Where it is chosen, then, is the payload sheet: its **flavour chips** (All, KernelSU, KernelSU-PlusPlus,
 ReSukiSU) narrow the candidate list to the payloads that stage one KernelSU, and the line under them says
 what the selected name is. All is the default and the filter is not stored, because it is a way to find
 a payload of a kind rather than a setting a sheet that reopened filtered would hide the entry somebody
@@ -603,7 +603,7 @@ at the three moments it decides what this device will run a run resolving its pa
 by hand in the target sheet, and the offline cache being loaded which are also the moments the flavour
 is set, so the settings rows can offer it without re-reading the sources. A version typed into the manager field still wins over everything; an
 entry that declares none, which is every entry written before the field existed, falls back to the
-flavour's own release (3.4.0 for KernelSU-Next, 3.3.0 for KernelSU and 4.2.0-rc2 for ReSukiSU, the
+flavour's own release (3.4.0 for KernelSU-PlusPlus, 3.3.0 for KernelSU and 4.2.0-rc2 for ReSukiSU, the
 newest each project has published), and that release is also the only one whose APK file name the app
 knows, so it is the only
 offer that downloads without first asking GitHub for the release. The manager version dialog lists what
@@ -1280,7 +1280,7 @@ name, which is the point.
   restarted without the framework going down and so a failure there is still reportable. It waits for
   two things first, and refuses in words rather than taking the framework down for nothing: the
   modules it is meant to load have to be **mounted** (see [KernelSU readiness](#kernelsu-readiness)),
-  and the modules that inject *into* Zygote Zygisk Next's `zn-daemon` and LSPosed's `lspd`, each
+  and the modules that inject *into* Zygote Zygisk PlusPlus's `zn-daemon` and LSPosed's `lspd`, each
   only when its module is installed and enabled have to be **running**, because a Zygote created
   before those services come up returns without them. That wait is bounded, and the app's own window
   is **sized from that bound** rather than set beside it a wait counted in iterations and a window
