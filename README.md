@@ -1,9 +1,9 @@
-# Root My Galaxy Next
+# RootMyGalaxy++
 
 <img width="108" height="108" alt="sprout_icon_108" src="https://github.com/user-attachments/assets/2ba0e360-0876-489c-b256-f75df7589785" />
 
 
-Root My Galaxy Next is a one-click installer for explicitly supported Samsung model and
+RootMyGalaxy++ is a one-click installer for explicitly supported Samsung model and
 kernel combinations, and an independent fork of
 [Root My Galaxy](https://github.com/BuSung-dev/Root-My-Galaxy) by BuSung-dev. It keeps that
 app's device feed, payload contract and KernelSU-first approach, and adds to it: KernelSU-Next,
@@ -17,7 +17,7 @@ neither upgrades the other, and this one starts with no settings, no history and
 grant of its own.
 
 
-[Latest release](https://github.com/rushiranpise/Root-My-Galaxy-Next/releases)
+[Latest release](https://github.com/rushiranpise/RootMyGalaxyPlusPlus/releases)
 
 The device feed and native payloads used here are maintained in
 [Root-My-Galaxy-Payloads](https://github.com/rushiranpise/Root-My-Galaxy-Payloads), a fork of
