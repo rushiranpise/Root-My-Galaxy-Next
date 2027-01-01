@@ -147,13 +147,36 @@ class DfrStageArmingTest {
         )
         assertTrue("the expected digest is not compared against it", command.contains("RMG-stage=armed"))
 
-        // And with no payload to compare against, the row says so rather than guessing in either
-        // direction: "armed" would leave a foreign daemon in place, and it is the answer nothing checks.
+        // And with no payload digest, the running KernelSU daemon is what the staged file is compared
+        // against: that file is the service this boot is running, so the row answers the question it
+        // claims to answer instead of falling back to "not compared" on every phone without a cached
+        // payload. A phone with neither has nothing to compare against and stays uncompared.
         val unknown = DfrInstall.stageArmedCommand(payloadSha256 = null)
         assertTrue("an empty digest is not reported as uncompared", unknown.contains("want=''"))
         assertTrue(
             "the uncompared branch does not come before the comparison it stands for",
             unknown.indexOf("RMG-stage=uncompared") < unknown.indexOf("RMG-stage=different"),
+        )
+        assertTrue(
+            "the command no longer falls back to the running KernelSU daemon when no payload digest is known",
+            unknown.contains(DfrInstall.INSTALLED_DAEMON),
+        )
+    }
+
+    @Test
+    fun `without a payload digest the staged file is compared with the running daemon`() {
+        val command = DfrInstall.stageArmedCommand(payloadSha256 = null)
+        assertTrue(
+            "the fallback no longer reads the installed daemon: $command",
+            command.contains("if [ -z \"${'$'}want\" ] && [ -s '${DfrInstall.INSTALLED_DAEMON}' ]"),
+        )
+        assertTrue(
+            "the fallback does not hash the installed daemon: $command",
+            command.contains(DfrInstall.INSTALLED_DAEMON),
+        )
+        assertTrue(
+            "the fallback runs after the uncompared branch, so it would never be reached: $command",
+            command.indexOf("elif [ -z \"${'$'}want\" ]") > command.indexOf(DfrInstall.INSTALLED_DAEMON),
         )
     }
 

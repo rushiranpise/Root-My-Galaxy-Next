@@ -7,6 +7,7 @@ import android.net.Uri
 import androidx.core.content.FileProvider
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
 import java.net.HttpURLConnection
@@ -33,11 +34,18 @@ object AppUpdater {
     // decides which APK the app downloads and prompts someone to install, and a name nobody is holding is
     // a name somebody else can. The full name is what the GitHub API reports for the repository's id.
     private const val GITHUB_API = "https://api.github.com/repos/rushiranpise/Root-My-Galaxy-Next"
+    private const val RELEASES_API = "$GITHUB_API/releases?per_page=30"
     private const val RELEASES_PAGE = "$ROOT_MY_GALAXY_URL/releases/latest"
+    private val STABLE_TAG = Regex("""^v?\d+(?:\.\d+)*$""")
 
     suspend fun fetchLatestRelease(): UpdateInfo? = withContext(Dispatchers.IO) {
         try {
-            val connection = URL("$GITHUB_API/releases/latest").openConnection() as HttpURLConnection
+            // Read the release list rather than `/releases/latest`: a CI build can be
+            // published without the prerelease flag (ci-1.0-59 was), and GitHub's
+            // "latest" endpoint then points at it. The list lets us skip that entry
+            // and fall back to the newest stable `v<number>` release instead of
+            // treating an unparseable CI tag as a newer version.
+            val connection = URL(RELEASES_API).openConnection() as HttpURLConnection
             try {
                 connection.requestMethod = "GET"
                 connection.setRequestProperty("User-Agent", "RootMyGalaxyNext/${BuildConfig.VERSION_NAME}")
@@ -47,30 +55,66 @@ object AppUpdater {
                 if (connection.responseCode != HttpURLConnection.HTTP_OK) return@withContext null
                 val body = connection.inputStream.bufferedReader().use { it.readText() }
 
-                val json = JSONObject(body)
-                val tag = json.optString("tag_name").trim().removePrefix("v")
-                if (tag.isBlank()) return@withContext null
-                var apkUrl: String? = null
-                json.optJSONArray("assets")?.let { assets ->
-                    for (i in 0 until assets.length()) {
-                        val asset = assets.getJSONObject(i)
-                        if (asset.optString("name").endsWith(".apk")) {
-                            apkUrl = asset.optString("browser_download_url").ifEmpty { null }
-                            break
-                        }
-                    }
-                }
-                UpdateInfo(
-                    versionName = tag,
-                    apkUrl = apkUrl,
-                    releaseUrl = json.optString("html_url").ifEmpty { RELEASES_PAGE },
-                )
+                parseReleaseList(body)
             } finally {
                 connection.disconnect()
             }
         } catch (_: Exception) {
             null
         }
+    }
+
+    /** A release tag we are willing to offer as an update: `v1.2.3`, not `ci-1.0-59` or `v1.0-rc1`. */
+    internal fun isStableReleaseTag(tag: String): Boolean = STABLE_TAG.matches(tag.trim())
+
+    /**
+     * The APK a release should hand to the updater.
+     *
+     * Release assets publish the debug and release APKs side by side, and GitHub returns them in
+     * upload order; the debug file sorts first. Choosing the first `.apk` therefore downloaded the
+     * ~77 MB debuggable build instead of the ~7 MB release build. Prefer the non-debug asset and
+     * leave the URL null when only a debug build exists, so the caller opens the release page
+     * rather than installing the wrong build.
+     */
+    internal fun pickReleaseApkUrl(assets: JSONArray?): String? {
+        if (assets == null) return null
+        for (index in 0 until assets.length()) {
+            val asset = assets.optJSONObject(index) ?: continue
+            val name = asset.optString("name")
+            val url = asset.optString("browser_download_url")
+            if (!name.endsWith(".apk", ignoreCase = true)) continue
+            if (name.contains("debug", ignoreCase = true)) continue
+            if (url.isNotBlank()) return url
+        }
+        return null
+    }
+
+    /** Parses one release, accepting only stable, non-draft, non-prerelease releases. */
+    internal fun parseStableRelease(release: JSONObject): UpdateInfo? {
+        if (release.optBoolean("draft", false) || release.optBoolean("prerelease", false)) return null
+        val tag = release.optString("tag_name").trim()
+        if (!isStableReleaseTag(tag)) return null
+        return UpdateInfo(
+            versionName = tag.removePrefix("v"),
+            apkUrl = pickReleaseApkUrl(release.optJSONArray("assets")),
+            releaseUrl = release.optString("html_url").ifBlank { RELEASES_PAGE },
+        )
+    }
+
+    /**
+     * Picks the newest stable release from GitHub's newest-first release list.
+     *
+     * GitHub can mark a CI release as latest (ci-1.0-59 was published without the prerelease flag),
+     * so the tag shape is checked here rather than trusted from the endpoint. A mislabelled CI entry
+     * is skipped and the stable release below it is used.
+     */
+    internal fun parseReleaseList(body: String): UpdateInfo? {
+        val releases = runCatching { JSONArray(body) }.getOrNull() ?: return null
+        for (index in 0 until releases.length()) {
+            val release = releases.optJSONObject(index) ?: continue
+            parseStableRelease(release)?.let { return it }
+        }
+        return null
     }
 
     /**
@@ -85,8 +129,9 @@ object AppUpdater {
         if (latestVersion.isEmpty()) return false
         val latest = versionBase(latestVersion)
         val current = versionBase(currentVersion)
-        // A tag that is not a dotted version at all cannot be ordered; fall back to "different".
-        if (latest == null || current == null) return latestVersion != currentVersion
+        // A tag that is not a dotted version at all cannot be ordered. Do not turn it into
+        // "different": a CI tag such as `ci-1.0-59` would then be offered as an update forever.
+        if (latest == null || current == null) return false
         return compareVersions(latest, current) > 0
     }
 

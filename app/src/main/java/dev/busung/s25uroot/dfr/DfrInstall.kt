@@ -868,6 +868,13 @@ internal object DfrInstall {
         stagePath: String = DAEMON_STAGE_PATH,
     ): String = buildString {
         append("want='").append(payloadSha256?.trim().orEmpty()).append("'; ")
+        // With no verified payload cached there is still a digest to compare against: the daemon the
+        // running KernelSU service is using, [INSTALLED_DAEMON], which the late-load put there from
+        // this very stage file on the boot that is running now. The question this row asks is "the
+        // file is there, and it is the service this device is running" - so that file is the answer
+        // when the payload's own digest is not known, and only a phone with neither stays uncompared.
+        append("if [ -z \"${'$'}want\" ] && [ -s '").append(INSTALLED_DAEMON)
+            .append("' ]; then want=").append(hashCommand(INSTALLED_DAEMON)).append("; fi; ")
         append("if [ ! -s '").append(stagePath).append("' ]; then echo '").append(STAGE_ABSENT).append("'; ")
         append("elif [ -z \"${'$'}want\" ]; then echo '").append(STAGE_UNCOMPARED).append("'; ")
         append("else v=").append(hashCommand(stagePath)).append("; if [ \"${'$'}v\" = \"${'$'}want\" ]; then echo '")

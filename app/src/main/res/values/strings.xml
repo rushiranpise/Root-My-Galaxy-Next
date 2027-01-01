@@ -949,7 +949,7 @@
     <string name="dfr_stage_different">Another build\'s service</string>
     <string name="dfr_stage_different_detail">The file is another KernelSU version. A reboot could load the wrong one.</string>
     <string name="dfr_stage_uncompared">Not compared</string>
-    <string name="dfr_stage_uncompared_detail">The file is there, but the running KernelSU service could not be checked.</string>
+    <string name="dfr_stage_uncompared_detail">The file is there, but neither the running KernelSU daemon nor a verified payload was found to compare it with. Complete a verified install first.</string>
     <string name="dfr_stage_unreadable">Not read</string>
     <string name="dfr_stage_unreadable_detail">Nothing was read: no shell answered. Give this app root or start Shizuku, then come back.</string>
     <string name="dfr_no_helper">This build has no helper APK. Nothing was written to the device.</string>
